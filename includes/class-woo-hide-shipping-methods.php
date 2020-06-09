@@ -188,6 +188,13 @@ class Woo_Hide_Shipping_Methods
             10,
             2
         );
+        $this->loader->add_filter(
+            'woocommerce_paypal_args',
+            $plugin_public,
+            'paypal_bn_code_filter_hide_shipping',
+            99,
+            1
+        );
     }
     
     /**

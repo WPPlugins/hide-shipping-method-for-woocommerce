@@ -1,13 +1,13 @@
 === Hide Shipping Method For WooCommerce ===
 Plugin URI: https://www.thedotstore.com/hide-shipping-method-for-woocommerce
-Author: Thedotstore
+Author: theDotstore
 Author URI: https://www.thedotstore.com/
 Contributors: dots, jitendrabanjara1991
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 Tags: free shipping, hide shipping method, free shipping, local pickup, WooCommerce
 Requires PHP: 5.3
 Requires at least: 3.8
-Tested up to: 5.3
+Tested up to: 5.4
 Donate link: https://www.thedotstore.com/
 Copyright: (c) 2015-2019 Thedotstore all rights reserved (support@thedotstore.com)
 Here is a short description of the plugin.  This should be no more than 150 characters. No markup here.
@@ -52,12 +52,10 @@ With a slight improved in the checkout speed and a fair checkout page that is qu
 = Compatibility: =
 
 Hide Shipping Method For WooCommerce Plugin will be compatible with the shipping methods displayed by a third party plugin. It is already tested for the following shipping methods and works perfectly fine.
-<ul>
-<li><a href ="https://wordpress.org/plugins/woo-extra-flat-rate/" target="_blank">Advanced Flat Rate Shipping Method WooCommerce</a></li>
-<li><a href ="https://wordpress.org/plugins/flexible-shipping/" target="_blank">Table Rate for WooCommerce by Flexible Shipping</a></li>
-<li><a href ="https://woocommerce.com/products/table-rate-shipping/" target="_blank">Table Rate Shipping</a></li>
-<li><a href ="https://wordpress.org/plugins/weight-based-shipping-for-woocommerce/" target="_blank">WooCommerce Weight Based Shipping</a> </li>
-</ul>
+* <a href ="https://wordpress.org/plugins/woo-extra-flat-rate/" target="_blank">Advanced Flat Rate Shipping Method WooCommerce</a>
+* <a href ="https://wordpress.org/plugins/flexible-shipping/" target="_blank">Table Rate for WooCommerce by Flexible Shipping</a>
+* <a href ="https://woocommerce.com/products/table-rate-shipping/" target="_blank">Table Rate Shipping</a>
+* <a href ="https://wordpress.org/plugins/weight-based-shipping-for-woocommerce/" target="_blank">WooCommerce Weight Based Shipping</a> 
 
 = Plugin Use Case: =
 
@@ -87,11 +85,10 @@ Well, Hide Shipping Method for WooCommerce Plugin works well for this scenario.
 
 Just add all these rules (basic rules, as per plugin’s terminology) for a hide shipping method and enable the advanced setting ‘Any One Rule Match’ before saving the configuration!
 
-<blockquote>
 = Hide Shipping Method For WooCommerce Pro version: =
 
 Need even more features? upgrade to <a href ="https://www.thedotstore.com/hide-shipping-method-for-woocommerce">Hide Shipping Method For WooCommerce PRO</a> to get all the advanced features.
-<ul>
+
 <li>Hide Specific Shipping Methods when Free Shipping is enabled</li>
 <li>Manage Conditional Hide Shipping Rules</li>
 <li>Hide shipping method by Location Specific Rule - It could be related to the country, state, postal code or custom zone.</li>
@@ -100,8 +97,6 @@ Need even more features? upgrade to <a href ="https://www.thedotstore.com/hide-s
 <li>Hide shipping method by User Specific Rule - It could be related to the user or user role.</li>
 <li>Hide shipping method by Cart Specific Rule - It could be related to cart subtotal (before or after discount), cart quantity, cart weight (in kilograms), shipping class or coupon.</li>
 <li>You can set advanced rules (Min Quantity, Max Quantity & unique hide shipping) related to the following parameters - (Product Qty Product Weight Product Subtotal Category Subtotal Category Weight Total Cart Qty Total Cart Weight Total Cart Subtotal)</li>
-</ul>
-</blockquote>
 
 = Explore our other plugins to supercharge your WordPress website: =
 <ol>
@@ -168,5 +163,9 @@ Yes, you can set by its slug. Kindly please <a href ="https://ibb.co/P50C70x">cl
 Automatic updates should work great for you.  As always, though, we recommend backing up your site prior to making any updates just to be sure nothing goes wrong.
 
 == Changelog ==
+= 1.0.1 -28-04-2019 =
+* Compatible with WooCommerce 4.0.x
+* UpdateCompatible with WordPress 5.4.x
+
 = 1.0.0 - 19-12-2019 =
 * Initial Release

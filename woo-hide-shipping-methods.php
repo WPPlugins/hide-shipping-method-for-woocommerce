@@ -14,9 +14,9 @@
  *
  * @wordpress-plugin
  * Plugin Name: Hide Shipping Method For WooCommerce
- * Plugin URI:        https://www.thedotstore.com/hide-shipping-methods-for-woocommerce
+ * Plugin URI:        https://www.thedotstore.com/hide-shipping-method-for-woocommerce
  * Description:       This is a short description of what the plugin does. It's displayed in the WordPress admin area.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Author:            theDotstore
  * Author URI:        https://www.thedotstore.com/
  * License:           GPL-2.0+
@@ -25,7 +25,7 @@
  * Domain Path:       /languages
  *
  * WC requires at least: 3.3.0
- * WC tested up to: 3.8.0
+ * WC tested up to: 4.0
  */
 // If this file is called directly, abort.
 if ( !defined( 'ABSPATH' ) ) {
@@ -94,7 +94,7 @@ if ( function_exists( 'whsm_fs' ) ) {
 }
 
 if ( !defined( 'WOO_HIDE_SHIPPING_METHODS_VERSION' ) ) {
-    define( 'WOO_HIDE_SHIPPING_METHODS_VERSION', '1.0.0' );
+    define( 'WOO_HIDE_SHIPPING_METHODS_VERSION', '1.0.1' );
 }
 if ( !defined( 'WHSM_PLUGIN_URL' ) ) {
     define( 'WHSM_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -123,6 +123,20 @@ if ( !defined( 'WHSM_FEE_AMOUNT_NOTICE' ) ) {
 if ( !defined( 'WHSM_PERTICULAR_FEE_AMOUNT_NOTICE' ) ) {
     define( 'WHSM_PERTICULAR_FEE_AMOUNT_NOTICE', 'Enable or Disable hide shipping rule using this checkbox.' );
 }
+add_action( 'plugins_loaded', 'whsm__initialize_plugin' );
+/**
+ * Check Initialize plugin in case of WooCommerce plugin is missing.
+ *
+ * @since    1.0.0
+ */
+function whsm__initialize_plugin()
+{
+    $wc_active = in_array( 'woocommerce/woocommerce.php', get_option( 'active_plugins' ), true );
+    if ( current_user_can( 'activate_plugins' ) && $wc_active !== true || $wc_active !== true ) {
+        add_action( 'admin_notices', 'whsm_plugin_admin_notice_required_plugin' );
+    }
+}
+
 /**
  * The code that runs during plugin activation.
  * This action is documented in includes/class-woo-hide-shipping-methods-activator.php
@@ -151,6 +165,10 @@ register_deactivation_hook( __FILE__, 'deactivate_woo_hide_shipping_methods' );
  * admin-specific hooks, and public-facing site hooks.
  */
 require plugin_dir_path( __FILE__ ) . 'includes/class-woo-hide-shipping-methods.php';
+/**
+ * User feedback admin notice
+ */
+require plugin_dir_path( __FILE__ ) . 'includes/class-woo-hide-shipping-methods-user-feedback.php';
 /**
  * Begins execution of the plugin.
  *
@@ -262,4 +280,24 @@ function whsm_main_notice_function()
         <?php 
     }
 
+}
+
+/**
+ * Show admin notice in case of WooCommerce plugin is missing.
+ *
+ * @since    1.0.0
+ */
+function whsm_plugin_admin_notice_required_plugin()
+{
+    $vpe_plugin = esc_html__( 'Hide Shipping Method For WooCommerce', 'woocommerce-product-attachment' );
+    $wc_plugin = esc_html__( 'WooCommerce', 'woocommerce-product-attachment' );
+    ?>
+    <div class="error">
+        <p>
+            <?php 
+    echo  sprintf( esc_html__( '%1$s requires %2$s to be installed & activated!', 'woocommerce-product-attachment' ), '<strong>' . esc_html( $vpe_plugin ) . '</strong>', '<a href="' . esc_url( 'https://wordpress.org/plugins/woocommerce/' ) . '" target="_blank"><strong>' . esc_html( $wc_plugin ) . '</strong></a>' ) ;
+    ?>
+        </p>
+    </div>
+    <?php 
 }
