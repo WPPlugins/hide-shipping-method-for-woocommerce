@@ -16,7 +16,7 @@
  * Plugin Name: Hide Shipping Method For WooCommerce
  * Plugin URI:        https://www.thedotstore.com/hide-shipping-method-for-woocommerce
  * Description:       This is a short description of what the plugin does. It's displayed in the WordPress admin area.
- * Version:           1.0.2
+ * Version:           1.0.3
  * Author:            theDotstore
  * Author URI:        https://www.thedotstore.com/
  * License:           GPL-2.0+
@@ -24,8 +24,8 @@
  * Text Domain:       woo-hide-shipping-methods
  * Domain Path:       /languages
  *
- * WC requires at least: 3.3.0
- * WC tested up to: 4.0
+ * WC requires at least: 4.0
+ * WC tested up to: 4.5
  */
 // If this file is called directly, abort.
 if ( !defined( 'ABSPATH' ) ) {
