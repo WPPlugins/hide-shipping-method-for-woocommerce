@@ -1206,18 +1206,4 @@ class Woo_Hide_Shipping_Methods_Public
         
         return $available_shipping_methods;
     }
-    
-    /**
-     * BN code added
-     *
-     * @param $paypal_args
-     *
-     * @return mixed
-     */
-    function paypal_bn_code_filter_hide_shipping( $paypal_args )
-    {
-        $paypal_args['bn'] = 'Multidots_SP';
-        return $paypal_args;
-    }
-
 }
