@@ -50,12 +50,6 @@ class HideShipping_User_Feedback
      *
      * @var string $date_option
      */
-     /**
-     * Checkout Our Premium Plugin.
-     *
-     * @var string $slug
-     */
-    private  $copp1_option ;
     public  $date_option ;
     /**
      * Class constructor.
@@ -68,9 +62,7 @@ class HideShipping_User_Feedback
         $this->name = $args['name'];
         $this->date_option = $this->slug . '_activation_date';
         $this->nobug_option = $this->slug . '_no_bug';
-        $this->copp1_option = $this->slug . '_copp1';
-        $this->sticky_transient = $this->slug;
-
+        
         if ( isset( $args['time_limit'] ) ) {
             $this->time_limit = $args['time_limit'];
         } else {
@@ -156,11 +148,7 @@ class HideShipping_User_Feedback
      */
     public function check_installation_date()
     {
-        $this_day = date( 'Y-m-d' );
-        $today = date_create( $this_day );
-        //$this_day
-        $today_date_form = date_format( $today, 'Y-m-d' );
-
+        
         if ( !get_site_option( $this->nobug_option ) || false === get_site_option( $this->nobug_option ) ) {
             add_site_option( $this->date_option, time() );
             // Retrieve the activation date.
@@ -169,41 +157,6 @@ class HideShipping_User_Feedback
             if ( time() - $install_date > $this->time_limit ) {
                 add_action( 'admin_notices', array( $this, 'display_admin_notice' ) );
             }
-        }
-
-        /*
-         * Check date when user has clicked on 'no thanks' button for checkout our premium plugins
-         */
-        $check_sticky_copp1_note_cancel = get_transient( $this->sticky_transient . 'sticky_copp1_note_cancel' );
-        $check_sticky_copp1_note_cancel_format = '';
-        if ( !empty($check_sticky_copp1_note_cancel) ) {
-            $check_sticky_copp1_note_cancel_format = date_format( $check_sticky_copp1_note_cancel, 'Y-m-d' );
-        }
-        /*
-         * Check interval based on 2 days for checkout our premium plugins
-         */
-        //if ( $current_diff % 2 == 0 ) {
-            
-            if ( $check_sticky_copp1_note_cancel_format !== $today_date_form ) {
-                set_transient( $this->sticky_transient . 'sticky_coppbf_note', '1' );
-            } else {
-                set_transient( $this->sticky_transient . 'sticky_coppbf_note', '0' );
-            }
-        
-        //}
-        /*
-         * Check if all condition match for checkout our premium plugins
-         */
-        $check_sticky_copp_note = get_transient( $this->sticky_transient . 'sticky_copp_note' );
-        if ( '1' === $check_sticky_copp_note ) {
-            add_action( 'admin_notices', array( $this, 'display_notice_for_copp' ) );
-        }
-        /*
-         * Check if all condition match for checkout our premium plugins
-         */
-        $check_sticky_copp_note1 = get_transient( $this->sticky_transient . 'sticky_coppbf_note' );
-        if ( '1' === $check_sticky_copp_note1 ) {
-            add_action( 'admin_notices', array( $this, 'display_notice_for_copp1' ) );
         }
     
     }
@@ -361,171 +314,16 @@ class HideShipping_User_Feedback
     }
     
     /**
-     * Display notice for checkout our premium plugins.
-     */
-    public function display_notice_for_copp1()
-    {
-        $no_bug_url = wp_nonce_url( admin_url( 'plugins.php?' . $this->copp1_option . '=true' ), 'editorshideshipping_plugin_feedback_copp1-nounce' );
-        $time = $this->seconds_to_words( time() - get_site_option( $this->date_option ) );
-        ?>
-
-<style>
-		.notice.editorshideshipping-notice {
-			border-left-color: #272c51 !important;
-			padding: 20px;
-		}
-		.rtl .notice.editorshideshipping-notice {
-			border-right-color: #272c51 !important;
-		}
-		.notice.notice.editorshideshipping-notice .editorshideshipping-notice-inner {
-			display: table;
-			width: 100%;
-		}
-		.notice.editorshideshipping-notice .editorshideshipping-notice-inner .editorshideshipping-notice-icon,
-		.notice.editorshideshipping-notice .editorshideshipping-notice-inner .editorshideshipping-notice-content,
-		.notice.editorshideshipping-notice .editorshideshipping-notice-inner .editorshideshipping-install-now {
-			display: table-cell;
-			vertical-align: middle;
-		}
-		.notice.editorshideshipping-notice .editorshideshipping-notice-icon {
-			color: #509ed2;
-			font-size: 13px;
-			width: 60px;
-		}
-		.notice.editorshideshipping-notice .editorshideshipping-notice-icon img {
-			width: 64px;
-		}
-		.notice.editorshideshipping-notice .editorshideshipping-notice-content {
-			padding: 0 40px 0 20px;
-		}
-		.notice.editorshideshipping-notice p {
-			padding: 0;
-			margin: 0;
-		}
-		.notice.editorshideshipping-notice h3 {
-			margin: 0 0 5px;
-		}
-		.notice.editorshideshipping-notice .editorshideshipping-install-now {
-			text-align: center;
-		}
-		.notice.editorshideshipping-notice .editorshideshipping-install-now .editorshideshipping-install-button {
-			padding: 6px 50px;
-			height: auto;
-			line-height: 20px;
-			background: #32396a;
-			border-color: #272c51 #0f153e #040823;
-			box-shadow: 0 1px 0 #0d1f82;
-			text-shadow: 0 -1px 1px #272c51, 1px 0 1px #171b3e, 0 1px 1px #0a1035, -1px 0 1px #040721;
-		}
-		.notice.editorshideshipping-notice .editorshideshipping-install-now .editorshideshipping-install-button:hover {
-			background: #272c51;
-		}
-		.notice.editorshideshipping-notice a.no-thanks {
-			display: block;
-			margin-top: 10px;
-			color: #72777c;
-			text-decoration: none;
-		}
-
-		.notice.editorshideshipping-notice a.no-thanks:hover {
-			color: #444;
-		}
-
-		@media (max-width: 767px) {
-
-			.notice.notice.editorshideshipping-notice .editorshideshipping-notice-inner {
-				display: block;
-			}
-			.notice.editorshideshipping-notice {
-				padding: 20px !important;
-			}
-			.notice.editorshideshipping-noticee .editorshideshipping-notice-inner {
-				display: block;
-			}
-			.notice.editorshideshipping-notice .editorshideshipping-notice-inner .editorshideshipping-notice-content {
-				display: block;
-				padding: 0;
-			}
-			.notice.editorshideshipping-notice .editorshideshipping-notice-inner .editorshideshipping-notice-icon {
-				display: none;
-			}
-
-			.notice.editorshideshipping-notice .editorshideshipping-notice-inner .editorshideshipping-install-now {
-				margin-top: 20px;
-				display: block;
-				text-align: left;
-			}
-
-			.notice.editorshideshipping-notice .editorshideshipping-notice-inner .no-thanks {
-				display: inline-block;
-				margin-left: 15px;
-			}
-		}
-		</style>
-		<div class="notice updated editorshideshipping-notice">
-			<div class="editorshideshipping-notice-inner">
-				<div class="editorshideshipping-notice-icon">
-					<?php 
-            /* translators: 1. Name */
-            ?>
-					<img src="<?php 
-            echo  esc_url( WHSM_PLUGIN_URL . '/admin/images/plugn-login-128.png' ) ;
-            ?>" alt="<?php 
-            printf( esc_attr__( '%s WordPress Plugin', 'block-options' ), esc_attr( $this->name ) );
-            ?>" />
-				</div>
-				<div class="editorshideshipping-notice-content">
-					<?php 
-            /* translators: 1. Name */
-            ?>
-					<h3>
-						<?php 
-        echo esc_html__( 'Save 50% OFF on Upgrade to Premium WooCommerce Plugin. GRAB BLACK FRIDAY SALE OFFER.', 'advanced-flat-rate-shipping-for-woocommerce' );
-        ?>
-                    </h3>
-                    <h3>
-						<?php 
-        echo __( 'Use Coupon code: <u><b>BFCMFLASH50</b></u>', 'advanced-flat-rate-shipping-for-woocommerce' );
-        ?>
-					</h3>
-				</div>
-				<div class="editorshideshipping-install-now">
-                <?php 
-        printf( '<a href="%1$s" class="button button-primary editorsFlatRate-install-button" target="_blank">%2$s</a>', esc_url( whsm_fs()->get_upgrade_url() ), esc_html__( 'UPGRADE NOW', 'advanced-flat-rate-shipping-for-woocommerce' ) );
-
-        ?>
-                    <a href="<?php 
-        echo  esc_url( $no_bug_url ) ;
-        ?>" class="no-thanks"><?php 
-        echo  esc_html__( 'No thanks', 'woocommerce-blocker-prevent-fake-orders-and-blacklist-fraud-customers' ) ;
-        ?></a>
-				</div>
-			</div>
-		</div>
-		<?php 
-    }
-
-    /**
      * Set the plugin to no longer bug users if user asks not to be.
      */
     public function set_no_bug()
     {
-        $this_day = date( 'Y-m-d' );
-        $today = date_create( $this_day );
-        // phpcs:ignore
-        $get_nonce = filter_input( INPUT_GET, '_wpnonce', FILTER_SANITIZE_STRING );
         // Bail out if not on correct page.
         // phpcs:ignore
-        if ( !isset( $_GET['_wpnonce'] ) || !current_user_can( 'manage_options' )) {
+        if ( !isset( $_GET['_wpnonce'] ) || (!wp_verify_nonce( $_GET['_wpnonce'], 'editorshideshipping-feedback-nounce' ) || !is_admin() || !isset( $_GET[$this->nobug_option] ) || !current_user_can( 'manage_options' )) ) {
             return;
         }
-        if ( wp_verify_nonce( $get_nonce, 'editorshideshipping_plugin_feedback_copp1-nounce' ) ) {
-            delete_transient( $this->sticky_transient . 'sticky_copp1_note' );
-            set_transient( $this->sticky_transient . 'sticky_copp1_note_cancel', $today );
-        } else {
-            add_site_option( $this->nobug_option, true );
-        }
-        
+        add_site_option( $this->nobug_option, true );
     }
 
 }

@@ -3,18 +3,18 @@ Plugin URI: https://www.thedotstore.com/hide-shipping-method-for-woocommerce
 Author: Thedotstore
 Author URI: https://www.thedotstore.com/
 Contributors: dots, jitendrabanjara1991, freemius
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 Tags: free shipping, hide shipping method, free shipping, local pickup, WooCommerce
 Requires PHP: 5.3
 Requires at least: 5.0
-Tested up to: 5.5
+Tested up to: 5.5.3
 Donate link: https://www.thedotstore.com/
 Copyright: (c) 2015-2019 Thedotstore all rights reserved (support@thedotstore.com)
 Here is a short description of the plugin.  This should be no more than 150 characters. No markup here.
 
 == Description ==
 
-The plugin allows you to hide WooCommerce default shipping methods as well as a third-party shipping plugin in your WordPress store.
+<a href ="https://bit.ly/2Jmj9gc" target="_blank">Hide Shipping Method For WooCommerce plugin</a> allows you to hide WooCommerce default shipping methods as well as a third-party shipping plugin in your WordPress store.
 
 The plugin automatically hides all other shipping methods when “free shipping” is available during the cart/checkout process. It also includes an option to keep “local pickup” available alongside “free shipping”
 
@@ -87,7 +87,7 @@ Just add all these rules (basic rules, as per plugin’s terminology) for a hide
 
 = Hide Shipping Method For WooCommerce Pro version: =
 
-Need even more features? upgrade to <a href ="https://www.thedotstore.com/hide-shipping-method-for-woocommerce">Hide Shipping Method For WooCommerce PRO</a> to get all the advanced features.
+Need even more features? upgrade to <a href ="https://bit.ly/2Jmj9gc">Hide Shipping Method For WooCommerce PRO</a> to get all the advanced features.
 
 <li>Hide Specific Shipping Methods when Free Shipping is enabled</li>
 <li>Manage Conditional Hide Shipping Rules</li>
@@ -163,6 +163,10 @@ Yes, you can set by its slug. Kindly please <a href ="https://ibb.co/P50C70x">cl
 Automatic updates should work great for you.  As always, though, we recommend backing up your site prior to making any updates just to be sure nothing goes wrong.
 
 == Changelog ==
+= 1.0.6 =
+* Compatible with WooCommerce 4.7.1
+* Compatible with WordPress 5.5.3
+
 = 1.0.5 - 25-11-2020 =
 * Minor bug fixed
 
