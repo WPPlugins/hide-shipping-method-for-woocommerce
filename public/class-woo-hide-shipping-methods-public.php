@@ -1206,4 +1206,5 @@ class Woo_Hide_Shipping_Methods_Public
         
         return $available_shipping_methods;
     }
+
 }
