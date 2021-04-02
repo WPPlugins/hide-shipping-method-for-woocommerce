@@ -2,12 +2,12 @@
 Plugin URI: https://www.thedotstore.com/hide-shipping-method-for-woocommerce
 Author: Thedotstore
 Author URI: https://www.thedotstore.com/
-Contributors: dots, jitendrabanjara1991
-Stable tag: 1.0.7
+Contributors: dots, jitendrabanjara1991, freemius
+Stable tag: 1.0.8
 Tags: free shipping, hide shipping method, free shipping, local pickup, WooCommerce
 Requires PHP: 5.3
 Requires at least: 5.0
-Tested up to: 5.5.3
+Tested up to: 5.7
 Donate link: https://www.thedotstore.com/
 Copyright: (c) 2015-2019 Thedotstore all rights reserved (support@thedotstore.com)
 Here is a short description of the plugin.  This should be no more than 150 characters. No markup here.
@@ -88,7 +88,7 @@ Just add all these rules (basic rules, as per plugin’s terminology) for a hide
 = Hide Shipping Method For WooCommerce Pro version: =
 
 Need even more features? upgrade to <a href ="https://bit.ly/2Jmj9gc">Hide Shipping Method For WooCommerce PRO</a> to get all the advanced features.
-
+<ul>
 <li>Hide Specific Shipping Methods when Free Shipping is enabled</li>
 <li>Manage Conditional Hide Shipping Rules</li>
 <li>Hide shipping method by Location Specific Rule - It could be related to the country, state, postal code or custom zone.</li>
@@ -97,16 +97,23 @@ Need even more features? upgrade to <a href ="https://bit.ly/2Jmj9gc">Hide Shipp
 <li>Hide shipping method by User Specific Rule - It could be related to the user or user role.</li>
 <li>Hide shipping method by Cart Specific Rule - It could be related to cart subtotal (before or after discount), cart quantity, cart weight (in kilograms), shipping class or coupon.</li>
 <li>You can set advanced rules (Min Quantity, Max Quantity & unique hide shipping) related to the following parameters - (Product Qty Product Weight Product Subtotal Category Subtotal Category Weight Total Cart Qty Total Cart Weight Total Cart Subtotal)</li>
+</ul>
+== EXPLORE OUR OTHER PLUGINS TO SUPERCHARGE YOUR WEBSITE: ==
 
-= Explore our other plugins to supercharge your WordPress website: =
+== 👉 Premium WooCommerce Plugins list ==
+
 <ol>
-<li> <a href ="http://www.thedotstore.com/advanced-flat-rate-shipping-method-for-woocommerce">Advance Flat Rate Shipping Method For WooCommerce</a></li>
-<li> <a href ="https://www.thedotstore.com/woocommerce-blocker-lite-prevent-fake-orders-blacklist-fraud-customers/">Blocker – Prevent Fake Orders And Blacklist Fraud Customers for WooCommerce </a></li>
-<li> <a href ="http://www.thedotstore.com/woocommerce-enhanced-ecommerce-analytics-integration-with-conversion-tracking">Enhanced Ecommerce Google Analytics for WooCommerce</a></li>
-<li> <a href ="https://www.thedotstore.com/woocommerce-category-banner-management/">Category Banner Management for Woocommerce</a></li>
-<li> <a href ="https://www.thedotstore.com/woocommerce-conditional-product-fees-checkout/">Conditional Product Fees For WooCommerce Checkout</a></li>
-<li> <a href ="https://www.thedotstore.com/woocommerce-advanced-product-size-charts/">Advanced Product Size Charts for WooCommerce</a></li>
-<li> <a href ="http://www.thedotstore.com/advance-menu-manager-wordpress/">Advance Menu Manager for WordPress</a></li>
+<li><a href="https://www.thedotstore.com/flat-rate-shipping-plugin-for-woocommerce/" target="_blank" rel="noreferrer noopener">Flat-rate shipping plugins for WooCommerce</a></li>
+<li><a href="https://www.thedotstore.com/woocommerce-extra-fees-plugin" target="_blank" rel="noreferrer noopener">WooCommerce Extra Fees Plugin</a></li>
+<li><a href="https://www.thedotstore.com/hide-shipping-method-for-woocommerce" target="_blank" rel="noreferrer noopener">Hide Shipping Method For WooCommerce</a></li>
+<li><a href="https://www.thedotstore.com/woocommerce-product-attachment" target="_blank" rel="noreferrer noopener">Product Attachment For WooCommerce</a></li>
+<li><a href="https://www.thedotstore.com/woocommerce-anti-fraud/" rel="noreferrer noopener" target="_blank">Blocker – Prevent Fake Orders And Blacklist Fraud Customers</a></li>
+<li><a href="https://www.thedotstore.com/woocommerce-category-banner-management/" rel="noreferrer noopener" target="_blank">Category Banner Management for Woocommerce</a></li>
+<li><a href="https://www.thedotstore.com/woocommerce-product-finder" target="_blank" rel="noreferrer noopener">Product Finder For WooCommerce</a></li>
+<li><a href="https://www.thedotstore.com/mass-pages-posts-creator/" target="_blank" rel="noreferrer noopener">Mass Pages Posts Creator For WordPress</a></li>
+<li><a href="https://www.thedotstore.com/woocommerce-conditional-discount-rules-for-checkout" target="_blank" rel="noreferrer noopener">Conditional Discount Rules For WooCommerce Checkout</a></li>
+<li><a href="https://www.thedotstore.com/woocommerce-checkout-for-digital-goods/" target="_blank" rel="noreferrer noopener">WooCommerce Checkout For Digital Goods</a></li>
+<li><a href="https://www.thedotstore.com/advance-menu-manager-wordpress/" target="_blank" rel="noreferrer noopener">Advance Menu Manager For WordPress</a></li>
 </ol>
 
 == Installation ==
@@ -131,7 +138,8 @@ In the search field type Hide Shipping Method For WooCommerce and click Search P
 2. Hide WooCommerce Shipping Methods - General Setting
 3. Hide WooCommerce Shipping Methods - Rules List
 4. Hide WooCommerce Shipping Methods - Edit Rule
-
+5. Hide WooCommerce Shipping Methods - Hide free shipping below 50
+6. Hide WooCommerce Shipping Methods - Show free shipping over 50
 == Frequently Asked Questions ==
 
 = In which WordPress version this Plugin is compatible? =
@@ -163,6 +171,10 @@ Yes, you can set by its slug. Kindly please <a href ="https://ibb.co/P50C70x">cl
 Automatic updates should work great for you.  As always, though, we recommend backing up your site prior to making any updates just to be sure nothing goes wrong.
 
 == Changelog ==
+= 1.0.8 =
+* Compatible with WooCommerce 5.1
+* Compatible with WordPress 5.7
+
 = 1.0.7 - 07-01-2021 =
 * Minor bug fixed
 

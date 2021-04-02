@@ -75,8 +75,6 @@
     }
 
     
-/* Premium Code Stripped by Freemius */
-
     function setAllAttributes(element, attributes) {
         Object.keys(attributes).forEach(function (key) {
             element.setAttribute(key, attributes[key]);
@@ -134,8 +132,6 @@
         $('.hide_shipping').hide();
 
         
-/* Premium Code Stripped by Freemius */
-
 
 
         var ele = $('#total_row').val();
@@ -231,8 +227,6 @@
         });
 
         
-/* Premium Code Stripped by Freemius */
-
 
         //remove tr on delete icon click
         $('body').on('click', '.delete-row', function () {
@@ -271,8 +265,6 @@
                     "options": [
                         {"name": coditional_vars.country, "attributes": {"value": "country"}},
                         
-/* Premium Code Stripped by Freemius */
-
                     ]
                 },
                 {
@@ -281,25 +273,17 @@
                     "options": [
                         {"name": coditional_vars.cart_contains_product, "attributes": {"value": "product"}},
                         
-/* Premium Code Stripped by Freemius */
-
                         {"name": coditional_vars.cart_contains_category_product, "attributes": {"value": "category"}},
                         
-/* Premium Code Stripped by Freemius */
-
                     ]
                 },
                 
-/* Premium Code Stripped by Freemius */
-
                 {
                     "type": "optgroup",
                     "attributes": {"label": coditional_vars.user_specific},
                     "options": [
                         {"name": coditional_vars.user, "attributes": {"value": "user"}},
                         
-/* Premium Code Stripped by Freemius */
-
                     ]
                 },
                 {
@@ -308,12 +292,8 @@
                     "options": [
                         {"name": coditional_vars.cart_subtotal_before_discount, "attributes": {"value": "cart_total"}},
                         
-/* Premium Code Stripped by Freemius */
-
                         {"name": coditional_vars.quantity, "attributes": {"value": "quantity"}},
                         
-/* Premium Code Stripped by Freemius */
-
                     ]
                 },
             ];
@@ -345,8 +325,6 @@
                     if (condition == 'cart_total'
                         || condition == 'quantity'
                         
-/* Premium Code Stripped by Freemius */
-
                     ) {
                         condition_is = insertOptions(condition_is, condition_types(true));
                     } else {
@@ -362,9 +340,7 @@
                         condition_values_id = 'product-filter-' + count;
                         placeholder_msg = coditional_vars.validation_length1;
                         extra_class = 'product_fees_conditions_values_product';
-                    } 
-/* Premium Code Stripped by Freemius */
- else {
+                    }  else {
                         placeholder_msg = coditional_vars.select_some_options;
                     }
 
@@ -403,8 +379,6 @@
                     productFilter();
 
                     
-/* Premium Code Stripped by Freemius */
-
                     numberValidateForAdvanceRules();
                 }
             });
@@ -523,8 +497,6 @@
         });
 
         
-/* Premium Code Stripped by Freemius */
-
         function setAllAttributes(element, attributes) {
             Object.keys(attributes).forEach(function (key) {
                 element.setAttribute(key, attributes[key]);
@@ -565,5 +537,3 @@
     });
 })(jQuery);
 
-
-/* Premium Code Stripped by Freemius */
