@@ -77,19 +77,23 @@ class Woo_Hide_Shipping_Methods_Public
          * between the defined hooks and the functions defined in this
          * class.
          */
-        wp_enqueue_style(
-            $this->plugin_name,
-            plugin_dir_url( __FILE__ ) . 'css/woo-hide-shipping-methods-public.css',
-            array(),
-            $this->version,
-            'all'
-        );
-        wp_enqueue_style(
-            'font-awesome-min',
-            plugin_dir_url( __FILE__ ) . 'css/font-awesome.min.css',
-            array(),
-            $this->version
-        );
+        
+        if ( function_exists( 'is_cart' ) && is_cart() || function_exists( 'is_checkout' ) && is_checkout() ) {
+            wp_enqueue_style(
+                $this->plugin_name,
+                plugin_dir_url( __FILE__ ) . 'css/woo-hide-shipping-methods-public.css',
+                array(),
+                $this->version,
+                'all'
+            );
+            wp_enqueue_style(
+                'font-awesome-min',
+                plugin_dir_url( __FILE__ ) . 'css/font-awesome.min.css',
+                array(),
+                $this->version
+            );
+        }
+    
     }
     
     /**
@@ -110,13 +114,15 @@ class Woo_Hide_Shipping_Methods_Public
          * between the defined hooks and the functions defined in this
          * class.
          */
-        wp_enqueue_script(
-            $this->plugin_name,
-            plugin_dir_url( __FILE__ ) . 'js/woo-hide-shipping-methods-public.js',
-            array( 'jquery' ),
-            $this->version,
-            false
-        );
+        if ( function_exists( 'is_cart' ) && is_cart() || function_exists( 'is_checkout' ) && is_checkout() ) {
+            wp_enqueue_script(
+                $this->plugin_name,
+                plugin_dir_url( __FILE__ ) . 'js/woo-hide-shipping-methods-public.js',
+                array( 'jquery' ),
+                $this->version,
+                false
+            );
+        }
     }
     
     /**
