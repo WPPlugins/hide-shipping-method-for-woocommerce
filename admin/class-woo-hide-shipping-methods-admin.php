@@ -1212,19 +1212,17 @@ class Woo_Hide_Shipping_Methods_Admin
                         if ( 'yes' === $val->enabled ) {
                             
                             if ( !empty($val->instance_id) ) {
-                                $fsmi = get_option( 'flexible_shipping_methods_' . $val->instance_id );
+                                $fsmi = get_option( 'woocommerce_flexible_shipping_single_' . $val->instance_id . '_settings' );
                                 if ( !empty($fsmi) ) {
-                                    foreach ( $fsmi as $fsmi_val ) {
-                                        
-                                        if ( 'advanced' === $args ) {
-                                            if ( !empty($fsmi_val['method_free_shipping']) ) {
-                                                $zone_status_array[$fsmi_val['id_for_shipping']] = $the_zone['zone_name'] . ' - ' . $fsmi_val['method_title'];
-                                            }
-                                        } else {
-                                            $zone_status_array[$fsmi_val['id_for_shipping']] = $the_zone['zone_name'] . ' - ' . $fsmi_val['method_title'];
-                                        }
                                     
+                                    if ( 'advanced' === $args ) {
+                                        if ( !empty($fsmi['method_free_shipping']) ) {
+                                            $zone_status_array[$fsmi['id_for_shipping']] = $the_zone['zone_name'] . ' - ' . $fsmi['method_title'];
+                                        }
+                                    } else {
+                                        $zone_status_array[$fsmi['id_for_shipping']] = $the_zone['zone_name'] . ' - ' . $fsmi['method_title'];
                                     }
+                                
                                 }
                             }
                         
@@ -1389,12 +1387,12 @@ class Woo_Hide_Shipping_Methods_Admin
             'local_pickup',
             'advanced_flat_rate_shipping',
             'table_rate',
-            'flexible',
+            'flexible_shipping_single',
             'wbs'
         );
         $whsm_tbl_rate = array( 'table_rate' );
         $whsm_aflrsfw = array( 'advanced_flat_rate_shipping' );
-        $whsm_fs = array( 'flexible_shipping' );
+        $whsm_fs = array( 'flexible_shipping_single' );
         $whsm_wbs = array( 'wbs' );
         $retun_pram = array(
             'default_shipping'    => $whsm_default_cslist,

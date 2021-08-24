@@ -3,11 +3,12 @@ Plugin URI: https://www.thedotstore.com/hide-shipping-method-for-woocommerce
 Author: Thedotstore
 Author URI: https://www.thedotstore.com/
 Contributors: dots, jitendrabanjara1991
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 Tags: free shipping, hide shipping method, free shipping, local pickup, WooCommerce
 Requires PHP: 5.3
 Requires at least: 5.0
-Tested up to: 5.7.2
+Tested up to: 5.8
+WC tested up to: 5.6
 Donate link: https://www.thedotstore.com/
 Copyright: (c) 2015-2019 Thedotstore all rights reserved (support@thedotstore.com)
 Here is a short description of the plugin.  This should be no more than 150 characters. No markup here.
@@ -163,6 +164,11 @@ Yes, you can set by its slug. Kindly please <a href ="https://ibb.co/P50C70x">cl
 Automatic updates should work great for you.  As always, though, we recommend backing up your site prior to making any updates just to be sure nothing goes wrong.
 
 == Changelog ==
+= 1.1.1 =
+* [Enhancement] – Made few enhancements for compatibility with Flexible Shipping Plugin
+* Compatible with WooCommerce 5.6.x
+* Compatible with WordPress 5.8.x
+
 = 1.1.0 =
 * Compatible with WooCommerce 5.7.2
 * Compatible with WordPress 5.4.1
