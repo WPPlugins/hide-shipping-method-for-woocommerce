@@ -204,7 +204,7 @@ class Woo_Hide_Shipping_Methods
             'configure' => sprintf( '<a href="%s">%s</a>', esc_url( add_query_arg( array(
             'page' => 'whsm-start-page',
         ), admin_url( 'admin.php' ) ) ), __( 'Settings', $this->plugin_name ) ),
-            'docs'      => sprintf( '<a href="%s" target="_blank">%s</a>', esc_url( 'thedotstore.com/docs/plugin/hide-shipping-methods-for-woocommerce' ), __( 'Docs', $this->plugin_name ) ),
+            'docs'      => sprintf( '<a href="%s" target="_blank">%s</a>', esc_url( 'https://docs.thedotstore.com/category/180-premium-plugin-settings' ), __( 'Docs', $this->plugin_name ) ),
             'support'   => sprintf( '<a href="%s" target="_blank">%s</a>', esc_url( 'thedotstore.com/support' ), __( 'Support', $this->plugin_name ) ),
         );
         // add the links to the front of the actions list

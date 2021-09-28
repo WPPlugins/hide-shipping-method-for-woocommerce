@@ -16,7 +16,7 @@
  * Plugin Name: Hide Shipping Method For WooCommerce
  * Plugin URI:        https://www.thedotstore.com/hide-shipping-method-for-woocommerce
  * Description:       This is a short description of what the plugin does. It's displayed in the WordPress admin area.
- * Version:           1.1.1
+ * Version:           1.1.2
  * Author:            theDotstore
  * Author URI:        https://www.thedotstore.com/
  * License:           GPL-2.0+
@@ -25,7 +25,7 @@
  * Domain Path:       /languages
  *
  * WC requires at least: 4.1
- * WC tested up to: 5.6
+ * WC tested up to: 5.7.1
  */
 // If this file is called directly, abort.
 if ( !defined( 'ABSPATH' ) ) {
@@ -98,7 +98,7 @@ if ( function_exists( 'whsm_fs' ) ) {
 }
 
 if ( !defined( 'WOO_HIDE_SHIPPING_METHODS_VERSION' ) ) {
-    define( 'WOO_HIDE_SHIPPING_METHODS_VERSION', '1.1.1' );
+    define( 'WOO_HIDE_SHIPPING_METHODS_VERSION', '1.1.2' );
 }
 if ( !defined( 'WHSM_PLUGIN_URL' ) ) {
     define( 'WHSM_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -139,6 +139,7 @@ function whsm__initialize_plugin()
     if ( current_user_can( 'activate_plugins' ) && $wc_active !== true || $wc_active !== true ) {
         add_action( 'admin_notices', 'whsm_plugin_admin_notice_required_plugin' );
     }
+    load_plugin_textdomain( 'woo-hide-shipping-methods', false, dirname( plugin_basename( __FILE__ ) ) . '/languages/' );
 }
 
 /**
@@ -293,13 +294,13 @@ function whsm_main_notice_function()
  */
 function whsm_plugin_admin_notice_required_plugin()
 {
-    $vpe_plugin = esc_html__( 'Hide Shipping Method For WooCommerce', 'woocommerce-product-attachment' );
-    $wc_plugin = esc_html__( 'WooCommerce', 'woocommerce-product-attachment' );
+    $vpe_plugin = esc_html__( 'Hide Shipping Method For WooCommerce', 'woo-hide-shipping-methods' );
+    $wc_plugin = esc_html__( 'WooCommerce', 'woo-hide-shipping-methods' );
     ?>
     <div class="error">
         <p>
             <?php 
-    echo  sprintf( esc_html__( '%1$s requires %2$s to be installed & activated!', 'woocommerce-product-attachment' ), '<strong>' . esc_html( $vpe_plugin ) . '</strong>', '<a href="' . esc_url( 'https://wordpress.org/plugins/woocommerce/' ) . '" target="_blank"><strong>' . esc_html( $wc_plugin ) . '</strong></a>' ) ;
+    echo  sprintf( esc_html__( '%1$s requires %2$s to be installed & activated!', 'woo-hide-shipping-methods' ), '<strong>' . esc_html( $vpe_plugin ) . '</strong>', '<a href="' . esc_url( 'https://wordpress.org/plugins/woocommerce/' ) . '" target="_blank"><strong>' . esc_html( $wc_plugin ) . '</strong></a>' ) ;
     ?>
         </p>
     </div>

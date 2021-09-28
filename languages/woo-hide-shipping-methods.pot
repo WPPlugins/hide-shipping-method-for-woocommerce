@@ -1,0 +1,819 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Hide Shipping Method For WooCommerce Pro\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2021-09-20 11:20+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: \n"
+"Language: \n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Loco https://localise.biz/\n"
+"X-Loco-Version: 2.5.3; wp-5.8.1\n"
+"X-Domain: woo-hide-shipping-methods"
+
+#: admin/partials/whsm-information-page.php:43
+msgid " to view license and terms of use."
+msgstr ""
+
+#: admin/partials/header/plugin-sidebar.php:42
+#: admin/partials/header/plugin-sidebar.php:65
+msgid "24/7 email support"
+msgstr ""
+
+#: woo-hide-shipping-methods.php:261
+msgid ""
+"<strong>Hide Shipping Method For WooCommerce is successfully installed and "
+"ready to go.</strong>"
+msgstr ""
+
+#: admin/partials/whsm-get-started.php:390
+msgid ""
+"<strong>Important Note: </strong>This plugin is only compatible with "
+"WooCommerce version 3.0 and more."
+msgstr ""
+
+#: admin/partials/whsm-get-started.php:21
+msgid ""
+"<strong>Option 1: </strong>Hide all other shipping method and when \"Free "
+"Shipping\" available on the cart page."
+msgstr ""
+
+#: admin/partials/whsm-get-started.php:88
+msgid ""
+"<strong>Option 2: </strong>Hide all other shipping method and when \"Free "
+"Shipping\" and \"Local Pickup\" available on the cart page"
+msgstr ""
+
+#: admin/partials/whsm-get-started.php:154
+msgid ""
+"<strong>Option 3: </strong>Hide specific shipping method when \"Free "
+"Shipping available on the cart page"
+msgstr ""
+
+#: admin/partials/whsm-get-started.php:220
+msgid ""
+"<strong>Option 4: </strong>Conditional Hide shipping method Rules (With "
+"Compatible Shipping Plugin)"
+msgstr ""
+
+#: admin/partials/whsm-get-started.php:305
+msgid ""
+"<strong>Option 4: </strong>Conditional Hide shipping method Rules (With None "
+"Compatible Shipping Plugin)"
+msgstr ""
+
+#: admin/partials/header/plugin-header.php:140
+msgid "About Plugin"
+msgstr ""
+
+#: admin/partials/class-whsm-shipping-method-page.php:809
+msgid "Add New"
+msgstr ""
+
+#: admin/partials/whsm-general-setting.php:65
+msgid ""
+"After settings saved, new tab will display - Manage Conditional Hide "
+"Shipping Rules"
+msgstr ""
+
+#: admin/partials/whsm-general-setting.php:92
+msgid "All"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:131
+msgid "Amount"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:160
+msgid "Attribute Specific"
+msgstr ""
+
+#: admin/partials/header/plugin-sidebar.php:41
+#: admin/partials/header/plugin-sidebar.php:64
+msgid "Basic Hide Shipping Rule – Cart contains SKU’s product"
+msgstr ""
+
+#: admin/partials/header/plugin-sidebar.php:40
+#: admin/partials/header/plugin-sidebar.php:63
+msgid "Basic Hide Shipping Rule – Cart contains variable product"
+msgstr ""
+
+#: admin/partials/header/plugin-sidebar.php:39
+#: admin/partials/header/plugin-sidebar.php:62
+msgid "Basic Hide Shipping Rule – Cart Subtotal (After Discount) (£)"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:118
+#: admin/class-woo-hide-shipping-methods-admin.php:184
+msgid "Cart contains category's product"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:116
+#: admin/class-woo-hide-shipping-methods-admin.php:183
+msgid "Cart contains product"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:120
+msgid "Cart contains SKU's product"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:119
+#: admin/class-woo-hide-shipping-methods-admin.php:185
+msgid "Cart contains tag's product"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:117
+msgid "Cart contains variable product"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:144
+msgid "Cart Qty"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:159
+#: admin/class-woo-hide-shipping-methods-admin.php:206
+msgid "Cart Specific"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:148
+msgid "Cart Subtotal"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:124
+msgid "Cart Subtotal (After Discount)"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:123
+#: admin/class-woo-hide-shipping-methods-admin.php:187
+msgid "Cart Subtotal (Before Discount)"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:149
+msgid "Cart Total"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:145
+msgid "Cart Weight"
+msgstr ""
+
+#: admin/partials/header/plugin-sidebar.php:133
+msgid "Changelog"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:168
+#: admin/class-woo-hide-shipping-methods-admin.php:208
+msgid "Click Here"
+msgstr ""
+
+#: admin/partials/whsm-information-page.php:43
+msgid "Click here"
+msgstr ""
+
+#: admin/partials/header/plugin-sidebar.php:103
+#: admin/partials/header/plugin-sidebar.php:115
+msgid "Click here »"
+msgstr ""
+
+#: woo-hide-shipping-methods.php:268
+msgid ""
+"Click on settings button and create your shipping method with multiple rules"
+msgstr ""
+
+#: admin/partials/class-whsm-shipping-method-page.php:805
+msgid "Conditional Hide Shipping Method Rules"
+msgstr ""
+
+#: admin/partials/whsm-general-setting.php:59
+msgid "Conditional Hide shipping method Rules"
+msgstr ""
+
+#: admin/partials/header/plugin-sidebar.php:35
+#: admin/partials/header/plugin-sidebar.php:58
+msgid "Conditional Hide Shipping – Advance Rule"
+msgstr ""
+
+#: admin/partials/header/plugin-sidebar.php:37
+#: admin/partials/header/plugin-sidebar.php:60
+msgid "Conditional Hide Shipping – End Date"
+msgstr ""
+
+#: admin/partials/header/plugin-sidebar.php:34
+#: admin/partials/header/plugin-sidebar.php:57
+msgid "Conditional Hide Shipping – Select Different Shipping Source"
+msgstr ""
+
+#: admin/partials/header/plugin-sidebar.php:36
+#: admin/partials/header/plugin-sidebar.php:59
+msgid "Conditional Hide Shipping – Start Date"
+msgstr ""
+
+#: admin/partials/header/plugin-header.php:151
+msgid "Contact Support"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:112
+#: admin/class-woo-hide-shipping-methods-admin.php:182
+msgid "Country"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:127
+msgid "Coupon"
+msgstr ""
+
+#: admin/list-tables/class-wc-hide-shipping-methods-table.php:37
+msgid "Date"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:143
+#: admin/class-woo-hide-shipping-methods-admin.php:200
+#: admin/list-tables/class-wc-hide-shipping-methods-table.php:221
+#: admin/list-tables/class-wc-hide-shipping-methods-table.php:304
+msgid "Delete"
+msgstr ""
+
+#: admin/list-tables/class-wc-hide-shipping-methods-table.php:302
+msgid "Disable"
+msgstr ""
+
+#: admin/partials/header/plugin-sidebar.php:126
+msgid "Do you have any feedback &amp; feature requests?"
+msgstr ""
+
+#: admin/partials/header/plugin-header.php:59
+msgid "Documentation"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:1803
+msgid "DotStore"
+msgstr ""
+
+#: admin/partials/header/plugin-header.php:147
+msgid "Dotstore"
+msgstr ""
+
+#: admin/list-tables/class-wc-hide-shipping-methods-table.php:222
+msgid "Duplicate"
+msgstr ""
+
+#: admin/list-tables/class-wc-hide-shipping-methods-table.php:220
+msgid "Edit"
+msgstr ""
+
+#: admin/list-tables/class-wc-hide-shipping-methods-table.php:303
+msgid "Enable"
+msgstr ""
+
+#: admin/partials/whsm-general-setting.php:115
+msgid "Enable Logging"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:132
+#: admin/class-woo-hide-shipping-methods-admin.php:189
+msgid "Equal to ( = )"
+msgstr ""
+
+#: admin/partials/class-whsm-shipping-method-page.php:719
+msgid "Error saving shipping method."
+msgstr ""
+
+#: admin/list-tables/class-wc-hide-shipping-methods-table.php:238
+#: admin/list-tables/class-wc-hide-shipping-methods-table.php:264
+#: admin/list-tables/class-wc-hide-shipping-methods-table.php:287
+msgid "Everywhere"
+msgstr ""
+
+#: admin/partials/header/plugin-sidebar.php:196
+msgid "Five Star Support"
+msgstr ""
+
+#: admin/partials/whsm-information-page.php:13
+#: admin/partials/header/plugin-header.php:16
+msgid "Free Version"
+msgstr ""
+
+#: admin/partials/header/plugin-sidebar.php:99
+#: admin/partials/header/plugin-sidebar.php:111
+msgid "Free vs Pro Feature"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:1414
+#: admin/class-woo-hide-shipping-methods-admin.php:1420
+msgid "General Setting"
+msgstr ""
+
+#: admin/partials/header/plugin-header.php:121
+#: admin/partials/header/plugin-header.php:127
+msgid "General Settings"
+msgstr ""
+
+#: admin/partials/whsm-information-page.php:58
+msgid "German, French, Polish, Spanish"
+msgstr ""
+
+#: admin/partials/header/plugin-sidebar.php:45
+#: admin/partials/header/plugin-sidebar.php:68
+msgid "Get Premium Now »"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:1415
+#: admin/class-woo-hide-shipping-methods-admin.php:1422
+#: admin/partials/whsm-get-started.php:15
+msgid "Get Started"
+msgstr ""
+
+#: admin/partials/header/plugin-header.php:142
+msgid "Getting Started"
+msgstr ""
+
+#: admin/partials/header/plugin-sidebar.php:199
+msgid ""
+"Got a question? Get in touch with theDotstore developers. We are happy to "
+"help!"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:136
+#: admin/class-woo-hide-shipping-methods-admin.php:193
+msgid "greater or Equal to ( >= )"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:137
+#: admin/class-woo-hide-shipping-methods-admin.php:194
+msgid "greater then ( > )"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:930
+msgid "Guest"
+msgstr ""
+
+#: admin/partials/whsm-information-page.php:50
+msgid "Guide Documentation"
+msgstr ""
+
+#: admin/partials/whsm-information-page.php:46
+msgid "Help & Support"
+msgstr ""
+
+#: admin/partials/header/plugin-sidebar.php:102
+#: admin/partials/header/plugin-sidebar.php:114
+msgid ""
+"Here’s an at a glance view of the main differences between Premium and free "
+"plugin features."
+msgstr ""
+
+#: admin/partials/whsm-general-setting.php:37
+msgid ""
+"Hide all other shipping method and when \"Free Shipping\" and \"Local "
+"Pickup\" available on the cart page"
+msgstr ""
+
+#: admin/partials/whsm-general-setting.php:30
+msgid ""
+"Hide all other shipping method and when \"Free Shipping\" available on the "
+"cart page"
+msgstr ""
+
+#: admin/partials/class-whsm-shipping-method-page.php:30
+#: admin/partials/class-whsm-shipping-method-page.php:31
+msgid "Hide Shipping For WooCommerce"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:1803
+msgid "Hide Shipping Method For WooCommerce "
+msgstr ""
+
+#. Name of the plugin
+msgid "Hide Shipping Method For WooCommerce Pro"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:1444
+msgid "Hide shipping rule created."
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:1448
+msgid "Hide shipping rule deleted."
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:1452
+msgid "Hide shipping rule disabled."
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:1450
+msgid "Hide shipping rule duplicated."
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:1454
+msgid "Hide shipping rule enabled."
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:1446
+msgid "Hide shipping rule updated."
+msgstr ""
+
+#: admin/partials/whsm-general-setting.php:48
+msgid ""
+"Hide specific shipping method when \"Free Shipping available on the cart page"
+msgstr ""
+
+#: admin/partials/header/plugin-sidebar.php:38
+#: admin/partials/header/plugin-sidebar.php:61
+msgid "Hide specific shipping method when “Free Shipping available."
+msgstr ""
+
+#. Author URI of the plugin
+msgid "https://www.thedotstore.com/"
+msgstr ""
+
+#. URI of the plugin
+msgid "https://www.thedotstore.com/hide-shipping-method-for-woocommerce"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:1803
+msgid "If you like "
+msgstr ""
+
+#: admin/partials/whsm-information-page.php:38
+msgid "Installed Version"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:134
+#: admin/class-woo-hide-shipping-methods-admin.php:191
+msgid "Less or Equal to ( <= )"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:135
+#: admin/class-woo-hide-shipping-methods-admin.php:192
+msgid "Less then ( < )"
+msgstr ""
+
+#: admin/partials/header/plugin-sidebar.php:125
+msgid "Let us know how we can improve the plugin experience."
+msgstr ""
+
+#: admin/partials/whsm-information-page.php:42
+msgid "License & Terms of use"
+msgstr ""
+
+#: admin/partials/header/plugin-sidebar.php:78
+msgid "Like This Plugin?"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:247
+msgid "List Per Page"
+msgstr ""
+
+#: admin/partials/whsm-information-page.php:57
+msgid "Localization"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:156
+#: admin/class-woo-hide-shipping-methods-admin.php:203
+msgid "Location Specific"
+msgstr ""
+
+#: admin/partials/header/plugin-header.php:39
+msgid ""
+"Make free shipping or local pickups work properly for your store by hiding "
+"all or a few shipping methods from the cart/checkout page."
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:1421
+#: admin/partials/header/plugin-header.php:134
+msgid "Manage Conditional Hide Shipping Rules"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:161
+msgid "Max qty should greater then min qty"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:130
+msgid "Max Quantity"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:151
+msgid "Max Subtotal"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:163
+msgid "Max subtotal should greater then min subtotal"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:153
+msgid "Max Total"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:147
+msgid "Max Weight"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:162
+msgid "Max weight should greater then min weight"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:129
+msgid "Min Quantity"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:150
+msgid "Min Subtotal"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:152
+msgid "Min Total"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:146
+msgid "Min Weight"
+msgstr ""
+
+#: admin/partials/header/plugin-header.php:70
+msgid "My Account"
+msgstr ""
+
+#: admin/list-tables/class-wc-hide-shipping-methods-table.php:133
+msgid "No rule found."
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:133
+#: admin/class-woo-hide-shipping-methods-admin.php:190
+msgid "Not Equal to ( != )"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:167
+#: admin/class-woo-hide-shipping-methods-admin.php:207
+msgid "Note: "
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:155
+#: admin/class-woo-hide-shipping-methods-admin.php:202
+msgid "or more characters"
+msgstr ""
+
+#: admin/partials/header/plugin-sidebar.php:145
+msgid "Our Popular Plugins"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:165
+msgid ""
+"Please add at least one rule in Advance rule OR Select \"No Extra Rule\" "
+"option from Apply Extra Rule "
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:154
+#: admin/class-woo-hide-shipping-methods-admin.php:201
+msgid "Please enter"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:138
+#: admin/class-woo-hide-shipping-methods-admin.php:139
+#: admin/class-woo-hide-shipping-methods-admin.php:195
+#: admin/class-woo-hide-shipping-methods-admin.php:196
+msgid "Please enter 3 or more characters"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:164
+msgid "Please fill some required field in advance hide shipping rule section"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:1803
+msgid "plugin, please leave us &#9733;&#9733;&#9733;&#9733;&#9733; ratings on "
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:114
+msgid "Postcode"
+msgstr ""
+
+#: admin/partials/whsm-information-page.php:10
+#: admin/partials/header/plugin-header.php:13
+msgid "Pro Version"
+msgstr ""
+
+#: admin/partials/whsm-information-page.php:34
+msgid "Product Name"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:157
+#: admin/class-woo-hide-shipping-methods-admin.php:204
+msgid "Product Specific"
+msgstr ""
+
+#: admin/partials/whsm-information-page.php:30
+msgid "Product Type"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:125
+#: admin/class-woo-hide-shipping-methods-admin.php:188
+msgid "Quantity"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:1416
+#: admin/class-woo-hide-shipping-methods-admin.php:1423
+#: admin/partials/whsm-information-page.php:26
+#: admin/partials/header/plugin-header.php:143
+msgid "Quick info"
+msgstr ""
+
+#: admin/partials/whsm-information-page.php:49
+msgid "Quick Start"
+msgstr ""
+
+#: admin/partials/header/plugin-header.php:50
+msgid "Quick Support"
+msgstr ""
+
+#: admin/partials/header/plugin-sidebar.php:75
+msgid "Rate us"
+msgstr ""
+
+#: admin/partials/header/plugin-sidebar.php:89
+msgid "Review Us on "
+msgstr ""
+
+#: admin/partials/whsm-general-setting.php:127
+msgid "Save Settings"
+msgstr ""
+
+#: admin/partials/class-whsm-shipping-method-page.php:822
+msgid "Search Hide Shipping Rule"
+msgstr ""
+
+#: admin/partials/class-whsm-shipping-method-page.php:814
+#, php-format
+msgid "Search results for &#8220;%s&#8221;"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:142
+#: admin/class-woo-hide-shipping-methods-admin.php:199
+msgid "Select Category"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:140
+#: admin/class-woo-hide-shipping-methods-admin.php:197
+msgid "Select category"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:993
+msgid "Select Class"
+msgstr ""
+
+#: admin/partials/whsm-general-setting.php:79
+msgid "Select shipping method"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:141
+#: admin/class-woo-hide-shipping-methods-admin.php:198
+msgid "Select some options"
+msgstr ""
+
+#: woo-hide-shipping-methods.php:280
+msgid "Settings"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:1466
+msgid "Settings saved successfully"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:128
+msgid "Shipping Class"
+msgstr ""
+
+#: admin/list-tables/class-wc-hide-shipping-methods-table.php:35
+msgid "Shipping Method"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:113
+msgid "State"
+msgstr ""
+
+#: admin/list-tables/class-wc-hide-shipping-methods-table.php:36
+msgid "Status"
+msgstr ""
+
+#: admin/partials/header/plugin-sidebar.php:200
+msgid "Submit a Ticket »"
+msgstr ""
+
+#: admin/partials/header/plugin-sidebar.php:127
+msgid "Submit Request »"
+msgstr ""
+
+#: admin/partials/header/plugin-sidebar.php:122
+msgid "Suggest A Feature"
+msgstr ""
+
+#: admin/partials/whsm-information-page.php:52
+msgid "Support Forum"
+msgstr ""
+
+#. Author of the plugin
+#: admin/partials/header/plugin-sidebar.php:14
+msgid "theDotstore"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:1457
+msgid "There was an error with saving data."
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:1459
+#: admin/class-woo-hide-shipping-methods-admin.php:1469
+msgid "There was an error with security check."
+msgstr ""
+
+#. Description of the plugin
+msgid ""
+"This is a short description of what the plugin does. It's displayed in the "
+"WordPress admin area."
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:169
+msgid "This rule will apply when you would apply coupun in front side. "
+msgstr ""
+
+#: admin/list-tables/class-wc-hide-shipping-methods-table.php:34
+msgid "Title"
+msgstr ""
+
+#: admin/partials/header/plugin-sidebar.php:30
+#: admin/partials/header/plugin-sidebar.php:53
+msgid "Upgrade to Hide Shipping Pro"
+msgstr ""
+
+#: admin/partials/header/plugin-header.php:80
+#: admin/partials/header/plugin-header.php:91
+msgid "Upgrade To Pro"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:121
+#: admin/class-woo-hide-shipping-methods-admin.php:186
+msgid "User"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:122
+msgid "User Role"
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:158
+#: admin/class-woo-hide-shipping-methods-admin.php:205
+msgid "User Specific"
+msgstr ""
+
+#: admin/partials/whsm-get-started.php:17
+msgid "Using this plugin you can hide shipping based on below options :-"
+msgstr ""
+
+#: admin/partials/header/plugin-sidebar.php:189
+msgid "VIEW ALL"
+msgstr ""
+
+#: admin/partials/header/plugin-sidebar.php:137
+msgid "Visit Here »"
+msgstr ""
+
+#: admin/partials/header/plugin-sidebar.php:136
+msgid ""
+"We improvise our products on a regular basis to deliver the best results to "
+"customer satisfaction."
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:126
+msgid "Weight"
+msgstr ""
+
+#: admin/partials/whsm-general-setting.php:22
+msgid "When \"Free Shipping\" is available during Checkout"
+msgstr ""
+
+#: admin/partials/whsm-general-setting.php:64
+msgid ""
+"With this option, you can create conditional hide shipping method rules as "
+"your business needs"
+msgstr ""
+
+#: admin/partials/whsm-information-page.php:31
+msgid "WooCommerce Plugin"
+msgstr ""
+
+#: admin/partials/header/plugin-header.php:149
+msgid "WooCommerce Plugins"
+msgstr ""
+
+#: admin/partials/header/plugin-header.php:150
+msgid "Wordpress Plugins"
+msgstr ""
+
+#: admin/partials/header/plugin-sidebar.php:17
+#: admin/partials/header/plugin-sidebar.php:21
+msgid "WP.org"
+msgstr ""
+
+#: admin/partials/header/plugin-sidebar.php:88
+msgid "Your Review is very important to us as it helps us to grow more."
+msgstr ""
+
+#: admin/class-woo-hide-shipping-methods-admin.php:115
+msgid "Zone"
+msgstr ""

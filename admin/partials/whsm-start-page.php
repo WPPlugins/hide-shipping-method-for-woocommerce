@@ -30,36 +30,18 @@ if ( isset( $_POST['save_general_setting'] ) && ! empty( $_POST['save_general_se
 }
 $hide_shipping_option = get_option( 'hide_shipping_option' );
 $current_tab          = ! empty( $get_tab ) ? sanitize_title( $get_tab ) : 'general_setting';
-$whsm_tab             = Woo_Hide_Shipping_Methods_Admin::whsma_tab_array();
 require_once( dirname( __FILE__ ) . '/class-whsm-shipping-method-page.php' );
 ?>
 <div class="wrap woocommerce">
 	<form method="post" enctype="multipart/form-data">
-		<nav class="nav-tab-wrapper woo-nav-tab-wrapper">
-			<?php
-			$hide_tab_array = array( 'free_shipping_available', 'free_local_available', 'other_shipping_hide' );
-			foreach ( $whsm_tab as $name => $label ) {
-				$extra_class = '';
-				if ( in_array($hide_shipping_option, $hide_tab_array, true) && 'woo_hide_shipping' === $name ) {
-					$extra_class = 'hide_shipping';
-				}
-				$whsm_url = add_query_arg( array(
-					'page' => 'whsm-start-page',
-					'tab'  => esc_attr( $name ),
-				), admin_url( 'admin.php' ) );
-				echo '<a href="' . esc_url( $whsm_url ) . '" class="nav-tab ';
-				if ( $current_tab === $name ) {
-					echo 'nav-tab-active ';
-				}
-				echo esc_attr( $extra_class );
-				echo '">' . esc_html( $label ) . '</a>';
-			}
-			?>
-		</nav>
+		<hr class="wp-header-end">
 		<?php
 		switch ( $current_tab ) {
 			case 'get_started':
 				require_once( dirname( __FILE__ ) . '/whsm-get-started.php' );
+				break;
+			case 'quick_info':
+				require_once( dirname( __FILE__ ) . '/whsm-information-page.php' );
 				break;
 			case 'woo_hide_shipping':
 				$shipping_method_obj = new WHSM_Shipping_Method_Page();

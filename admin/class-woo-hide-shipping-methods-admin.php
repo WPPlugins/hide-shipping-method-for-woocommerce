@@ -1064,12 +1064,14 @@ class Woo_Hide_Shipping_Methods_Admin
             $tab_array = array(
                 'general_setting' => esc_html__( 'General Setting', 'woo-hide-shipping-methods' ),
                 'get_started'     => esc_html__( 'Get Started', 'woo-hide-shipping-methods' ),
+                'quick_info'      => esc_html__( 'Quick info', 'woo-hide-shipping-methods' ),
             );
         } else {
             $tab_array = array(
                 'general_setting'   => esc_html__( 'General Setting', 'woo-hide-shipping-methods' ),
                 'woo_hide_shipping' => esc_html__( 'Manage Conditional Hide Shipping Rules', 'woo-hide-shipping-methods' ),
                 'get_started'       => esc_html__( 'Get Started', 'woo-hide-shipping-methods' ),
+                'quick_info'        => esc_html__( 'Quick info', 'woo-hide-shipping-methods' ),
             );
         }
         

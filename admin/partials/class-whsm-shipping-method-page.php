@@ -470,31 +470,37 @@ if ( !class_exists( 'WHSM_Shipping_Method_Page' ) ) {
                 'tab'    => 'woo_hide_shipping',
                 'action' => 'add',
             ), admin_url( 'admin.php' ) );
+            require_once plugin_dir_path( __FILE__ ) . 'header/plugin-header.php';
             ?>
-            <h1 class="wp-heading-inline">
-				<?php 
+			<div class="whsm-section-left">
+	            <h1 class="wp-heading-inline">
+					<?php 
             echo  esc_html( __( 'Conditional Hide Shipping Method Rules', 'woo-hide-shipping-methods' ) ) ;
             ?>
-            </h1>
-            <a href="<?php 
+	            </h1>
+	            <a href="<?php 
             echo  esc_url( $link ) ;
             ?>"
-               class="page-title-action"><?php 
+	               class="page-title-action"><?php 
             echo  esc_html__( 'Add New', 'woo-hide-shipping-methods' ) ;
             ?></a>
-			<?php 
+				<?php 
             $request_s = filter_input( INPUT_POST, 's', FILTER_SANITIZE_STRING );
             if ( isset( $request_s ) && !empty($request_s) ) {
                 echo  sprintf( '<span class="subtitle">' . esc_html__( 'Search results for &#8220;%s&#8221;', 'woo-hide-shipping-methods' ) . '</span>', esc_html( $request_s ) ) ;
             }
             ?>
-            <hr class="wp-header-end">
-			<?php 
+				<?php 
             $WC_Shipping_Methods_Table = new WC_Shipping_Methods_Table();
             $WC_Shipping_Methods_Table->process_bulk_action();
             $WC_Shipping_Methods_Table->prepare_items();
             $WC_Shipping_Methods_Table->search_box( esc_html__( 'Search Hide Shipping Rule', 'woo-hide-shipping-methods' ), 'whsm-shipping' );
             $WC_Shipping_Methods_Table->display();
+            ?>
+			</div>
+
+			<?php 
+            require_once plugin_dir_path( __FILE__ ) . 'header/plugin-sidebar.php';
         }
         
         /**

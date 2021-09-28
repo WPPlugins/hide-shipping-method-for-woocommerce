@@ -86,9 +86,9 @@ class HideShipping_User_Feedback
         
         if ( $years > 1 ) {
             /* translators: Number of years */
-            return sprintf( __( '%s years', 'block-options' ), $years );
+            return sprintf( __( '%s years', 'woo-hide-shipping-methods' ), $years );
         } elseif ( $years > 0 ) {
-            return __( 'a year', 'block-options' );
+            return __( 'a year', 'woo-hide-shipping-methods' );
         }
         
         // Get the weeks.
@@ -96,9 +96,9 @@ class HideShipping_User_Feedback
         
         if ( $weeks > 1 ) {
             /* translators: Number of weeks */
-            return sprintf( __( '%s weeks', 'block-options' ), $weeks );
+            return sprintf( __( '%s weeks', 'woo-hide-shipping-methods' ), $weeks );
         } elseif ( $weeks > 0 ) {
-            return __( 'a week', 'block-options' );
+            return __( 'a week', 'woo-hide-shipping-methods' );
         }
         
         // Get the days.
@@ -106,9 +106,9 @@ class HideShipping_User_Feedback
         
         if ( $days > 1 ) {
             /* translators: Number of days */
-            return sprintf( __( '%s days', 'block-options' ), $days );
+            return sprintf( __( '%s days', 'woo-hide-shipping-methods' ), $days );
         } elseif ( $days > 0 ) {
-            return __( 'a day', 'block-options' );
+            return __( 'a day', 'woo-hide-shipping-methods' );
         }
         
         // Get the hours.
@@ -116,9 +116,9 @@ class HideShipping_User_Feedback
         
         if ( $hours > 1 ) {
             /* translators: Number of hours */
-            return sprintf( __( '%s hours', 'block-options' ), $hours );
+            return sprintf( __( '%s hours', 'woo-hide-shipping-methods' ), $hours );
         } elseif ( $hours > 0 ) {
-            return __( 'an hour', 'block-options' );
+            return __( 'an hour', 'woo-hide-shipping-methods' );
         }
         
         // Get the minutes.
@@ -126,9 +126,9 @@ class HideShipping_User_Feedback
         
         if ( $minutes > 1 ) {
             /* translators: Number of minutes */
-            return sprintf( __( '%s minutes', 'block-options' ), $minutes );
+            return sprintf( __( '%s minutes', 'woo-hide-shipping-methods' ), $minutes );
         } elseif ( $minutes > 0 ) {
-            return __( 'a minute', 'block-options' );
+            return __( 'a minute', 'woo-hide-shipping-methods' );
         }
         
         // Get the seconds.
@@ -136,9 +136,9 @@ class HideShipping_User_Feedback
         
         if ( $seconds > 1 ) {
             /* translators: Number of seconds */
-            return sprintf( __( '%s seconds', 'block-options' ), $seconds );
+            return sprintf( __( '%s seconds', 'woo-hide-shipping-methods' ), $seconds );
         } elseif ( $seconds > 0 ) {
-            return __( 'a second', 'block-options' );
+            return __( 'a second', 'woo-hide-shipping-methods' );
         }
     
     }
@@ -275,7 +275,7 @@ class HideShipping_User_Feedback
 					<img src="<?php 
             echo  esc_url( WHSM_PLUGIN_URL . '/admin/images/plugn-login-128.png' ) ;
             ?>" alt="<?php 
-            printf( esc_attr__( '%s WordPress Plugin', 'block-options' ), esc_attr( $this->name ) );
+            printf( esc_attr__( '%s WordPress Plugin', 'woo-hide-shipping-methods' ), esc_attr( $this->name ) );
             ?>" />
 				</div>
 				<div class="editorshideshipping-notice-content">
@@ -283,14 +283,14 @@ class HideShipping_User_Feedback
             /* translators: 1. Name */
             ?>
 					<h3><?php 
-            printf( esc_html__( 'Are you enjoying %s Plugin?', 'block-options' ), esc_html( $this->name ) );
+            printf( esc_html__( 'Are you enjoying %s Plugin?', 'woo-hide-shipping-methods' ), esc_html( $this->name ) );
             ?></h3>
 					<p>
 						<?php 
             /* translators: 1. Name, 2. Time */
             ?>
 						<?php 
-            printf( esc_html__( 'You have been using %1$s for %2$s now. Mind leaving a review to let us know know what you think? We\'d really appreciate it!', 'block-options' ), esc_html( $this->name ), esc_html( $time ) );
+            printf( esc_html__( 'You have been using %1$s for %2$s now. Mind leaving a review to let us know know what you think? We\'d really appreciate it!', 'woo-hide-shipping-methods' ), esc_html( $this->name ), esc_html( $time ) );
             ?>
 					</p>
 				</div>
@@ -298,12 +298,12 @@ class HideShipping_User_Feedback
 					<?php 
             $review_url = '';
             $review_url = esc_url( 'https://wordpress.org/plugins/woo-hide-shipping-methods/#reviews' );
-            printf( '<a href="%1$s" class="button button-primary editorshideshipping-install-button" target="_blank">%2$s</a>', esc_url( $review_url ), esc_html__( 'Leave a Review', 'block-options' ) );
+            printf( '<a href="%1$s" class="button button-primary editorshideshipping-install-button" target="_blank">%2$s</a>', esc_url( $review_url ), esc_html__( 'Leave a Review', 'woo-hide-shipping-methods' ) );
             ?>
 					<a href="<?php 
             echo  esc_url( $no_bug_url ) ;
             ?>" class="no-thanks"><?php 
-            echo  esc_html__( 'No thanks / I already have', 'block-options' ) ;
+            echo  esc_html__( 'No thanks / I already have', 'woo-hide-shipping-methods' ) ;
             ?></a>
 				</div>
 			</div>
@@ -332,6 +332,6 @@ class HideShipping_User_Feedback
 */
 new HideShipping_User_Feedback( array(
     'slug'       => 'editorshideshipping_plugin_feedback',
-    'name'       => __( 'Hide Shipping Method For WooCommerce', 'block-options' ),
+    'name'       => __( 'Hide Shipping Method For WooCommerce', 'woo-hide-shipping-methods' ),
     'time_limit' => WEEK_IN_SECONDS,
 ) );
