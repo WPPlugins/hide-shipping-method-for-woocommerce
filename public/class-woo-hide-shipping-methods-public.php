@@ -1132,7 +1132,7 @@ class Woo_Hide_Shipping_Methods_Public
      * @since 1.0.0
      *
      */
-    public function whsmp_unset_shipping_method( $available_shipping_methods, $package )
+    public function whsmp_unset_shipping_method( $available_shipping_methods )
     {
         $whsm_cslist = self::$admin_object->whsm_compatible_shipping_plugin_list();
         $hide_shipping_option = get_option( 'hide_shipping_option' );
@@ -1211,6 +1211,20 @@ class Woo_Hide_Shipping_Methods_Public
         }
         
         return $available_shipping_methods;
+    }
+    
+    /**
+     * Unset shipping method from cart page
+     *
+     * @return array $show_shipping
+     *
+     */
+    public function whsmp_unset_shipping_method_from_cart( $show_shipping )
+    {
+        if ( is_cart() ) {
+            return false;
+        }
+        return $show_shipping;
     }
 
 }

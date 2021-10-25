@@ -129,7 +129,7 @@ if ( !class_exists( 'WHSM_Shipping_Method_Page' ) ) {
          * @since    3.5
          *
          */
-        public function whsmsmp_sz_delete_method( $id )
+        public static function whsmsmp_sz_delete_method( $id )
         {
             $cust_nonce = filter_input( INPUT_GET, 'cust_nonce', FILTER_SANITIZE_STRING );
             $get_tab = filter_input( INPUT_GET, 'tab', FILTER_SANITIZE_STRING );

@@ -7,8 +7,10 @@ if ( !defined( 'ABSPATH' ) ) {
 wp_nonce_field( 'whsm_save_general_setting_action', 'whsm_save_general_setting' );
 $hide_shipping_option = get_option( 'hide_shipping_option' );
 $chk_enable_logging = get_option( 'chk_enable_logging' );
+$whsm_hide_shipping_cart = get_option( 'whsm_hide_shipping_cart' );
 $hide_shipping_method_list = get_option( 'hide_shipping_method_list' );
 $chk_enable_logging_checked = ( !empty($chk_enable_logging) && 'on' === $chk_enable_logging || empty($chk_enable_logging) ? 'checked' : '' );
+$whsm_hide_shipping_cart_checked = ( !empty($whsm_hide_shipping_cart) && 'on' === $whsm_hide_shipping_cart ? 'checked' : '' );
 $whsm_admin_object = new Woo_Hide_Shipping_Methods_Admin( '', '' );
 require_once plugin_dir_path( __FILE__ ) . 'header/plugin-header.php';
 ?>
@@ -48,6 +50,19 @@ esc_html_e( 'Hide all other shipping method and when "Free Shipping" and "Local 
 				<br>
 				<?php 
 ?>
+						<label class="whsm-pro-feature">
+							<input type="radio" name="hide_shipping_option" id="hide_shipping"
+							       value="other_shipping_hide" disabled="disabled"/>
+							<span
+								class="date-time-text format-i18n"><?php 
+esc_html_e( 'Hide specific shipping method when "Free Shipping available on the cart page - ', 'woo-hide-shipping-methods' );
+?><span class="in-pro"><?php 
+esc_html_e( 'Available in pro', 'woo-hide-shipping-methods' );
+?></span></span>
+						</label>
+						<br>
+						<?php 
+?>
 				<label>
 					<input type="radio" name="hide_shipping_option" id="hide_shipping"
 					       value="advance_hide_shipping" <?php 
@@ -80,6 +95,21 @@ esc_html_e( 'Enable Logging', 'woo-hide-shipping-methods' );
 				<input type="checkbox" name="chk_enable_logging" id="chk_enable_logging"
 				       value="on" <?php 
 echo  esc_attr( $chk_enable_logging_checked ) ;
+?>>
+			</td>
+		</tr>
+		<tr valign="top" id="hide_shipping_cart">
+			<th scope="row">
+				<label for="whsm_hide_shipping_cart">
+					<?php 
+esc_html_e( 'Want to hide all shipping methods from cart page?', 'woo-hide-shipping-methods' );
+?>
+				</label>
+			</th>
+			<td>
+				<input type="checkbox" name="whsm_hide_shipping_cart" id="whsm_hide_shipping_cart"
+				       value="off" <?php 
+echo  esc_attr( $whsm_hide_shipping_cart_checked ) ;
 ?>>
 			</td>
 		</tr>

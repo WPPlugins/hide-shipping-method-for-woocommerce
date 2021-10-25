@@ -46,9 +46,6 @@ esc_html_e( 'Basic Hide Shipping Rule – Cart contains variable product', 'woo-
                     <li><?php 
 esc_html_e( 'Basic Hide Shipping Rule – Cart contains SKU’s product', 'woo-hide-shipping-methods' );
 ?></li>
-                    <li><?php 
-esc_html_e( '24/7 email support', 'woo-hide-shipping-methods' );
-?></li>
                 </ul>
                 <div class="dotstore-pro-button">
                     <a class="button" target="_blank" href="<?php 
@@ -110,7 +107,7 @@ esc_html_e( 'Free vs Pro Feature', 'woo-hide-shipping-methods' );
 esc_html_e( 'Here’s an at a glance view of the main differences between Premium and free plugin features.', 'woo-hide-shipping-methods' );
 ?></p>
             <a target="_blank" href="<?php 
-echo  esc_url( 'https://www.thedotstore.com/product/woo-hide-shipping-methods/' ) ;
+echo  esc_url( 'https://www.thedotstore.com/hide-shipping-method-for-woocommerce/' ) ;
 ?>"><?php 
 esc_html_e( 'Click here »', 'woo-hide-shipping-methods' );
 ?></a>

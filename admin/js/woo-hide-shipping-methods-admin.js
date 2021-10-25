@@ -258,45 +258,124 @@
         }
 
         function get_all_condition() {
-            return [
-                {
-                    "type": "optgroup",
-                    "attributes": {"label": coditional_vars.location_specific},
-                    "options": [
-                        {"name": coditional_vars.country, "attributes": {"value": "country"}},
-                        
-                    ]
-                },
-                {
-                    "type": "optgroup",
-                    "attributes": {"label": coditional_vars.product_specific},
-                    "options": [
-                        {"name": coditional_vars.cart_contains_product, "attributes": {"value": "product"}},
-                        
-                        {"name": coditional_vars.cart_contains_category_product, "attributes": {"value": "category"}},
-                        
-                    ]
-                },
-                
-                {
-                    "type": "optgroup",
-                    "attributes": {"label": coditional_vars.user_specific},
-                    "options": [
-                        {"name": coditional_vars.user, "attributes": {"value": "user"}},
-                        
-                    ]
-                },
-                {
-                    "type": "optgroup",
-                    "attributes": {"label": coditional_vars.cart_specific},
-                    "options": [
-                        {"name": coditional_vars.cart_subtotal_before_discount, "attributes": {"value": "cart_total"}},
-                        
-                        {"name": coditional_vars.quantity, "attributes": {"value": "quantity"}},
-                        
-                    ]
-                },
-            ];
+            var flag = $('.whsm-flag').val();
+            if ( '1' === flag ) {
+                return [
+                    {
+                        "type": "optgroup",
+                        "attributes": {"label": coditional_vars.location_specific},
+                        "options": [
+                            {"name": coditional_vars.country, "attributes": {"value": "country"}},
+                            {"name": coditional_vars.state, "attributes": {"value": "", "disabled": "disabled"}},
+                            {"name": coditional_vars.postcode, "attributes": {"value": "", "disabled": "disabled"}},
+                            {"name": coditional_vars.zone, "attributes": {"value": "", "disabled": "disabled"}},
+                        ]
+                    },
+                    {
+                        "type": "optgroup",
+                        "attributes": {"label": coditional_vars.product_specific},
+                        "options": [
+                            {"name": coditional_vars.cart_contains_product, "attributes": {"value": "product"}},
+                            {
+                                "name": coditional_vars.cart_contains_variable_product,
+                                "attributes": {"value": "", "disabled": "disabled"}
+                            },
+                            {"name": coditional_vars.cart_contains_category_product, "attributes": {"value": "category"}},
+                            {"name": coditional_vars.cart_contains_tag_product, "attributes": {"value": "tag"}},
+                            {"name": coditional_vars.cart_contains_sku_product, "attributes": {"value": "", "disabled": "disabled"}},
+                        ]
+                    },
+                    {
+                        "type": "optgroup",
+                        "attributes": {"label": coditional_vars.attribute_specific},
+                        "options": [
+                            {"name": coditional_vars.attribute_list, "attributes": {"value": "", "disabled": "disabled"}},
+                        ]
+                    },
+                    {
+                        "type": "optgroup",
+                        "attributes": {"label": coditional_vars.user_specific},
+                        "options": [
+                            {"name": coditional_vars.user, "attributes": {"value": "user"}},
+                            {"name": coditional_vars.user_role, "attributes": {"value": "", "disabled": "disabled"}}
+                        ]
+                    },
+                    {
+                        "type": "optgroup",
+                        "attributes": {"label": coditional_vars.cart_specific},
+                        "options": [
+                            {"name": coditional_vars.cart_subtotal_before_discount, "attributes": {"value": "cart_total"}},
+                            {
+                                "name": coditional_vars.cart_subtotal_after_discount,
+                                "attributes": {"value": "", "disabled": "disabled"}
+                            },
+                            {"name": coditional_vars.quantity, "attributes": {"value": "quantity"}},
+                            {"name": coditional_vars.weight, "attributes": {"value": "", "disabled": "disabled"}},
+                            {"name": coditional_vars.coupon, "attributes": {"value": "", "disabled": "disabled"}},
+                            {"name": coditional_vars.shipping_class, "attributes": {"value": "", "disabled": "disabled"}}
+                        ]
+                    },
+                    {
+                        "type": "optgroup",
+                        "attributes": {"label": coditional_vars.checkout_specific},
+                        "options": [
+                            {
+                                "name": coditional_vars.payment_method,
+                                "attributes": {"value": "", "disabled": "disabled"}
+                            },
+                        ]
+                    },
+                ];
+            } else {
+                return [
+                    {
+                        "type": "optgroup",
+                        "attributes": {"label": coditional_vars.location_specific},
+                        "options": [
+                            {"name": coditional_vars.country, "attributes": {"value": "country"}},
+
+                            
+                        ]
+                    },
+                    {
+                        "type": "optgroup",
+                        "attributes": {"label": coditional_vars.product_specific},
+                        "options": [
+                            {"name": coditional_vars.cart_contains_product, "attributes": {"value": "product"}},
+                            
+                            {"name": coditional_vars.cart_contains_category_product, "attributes": {"value": "category"}},
+                            {"name": coditional_vars.cart_contains_tag_product, "attributes": {"value": "tag"}},
+                            
+                        ]
+                    },
+                    
+                    {
+                        "type": "optgroup",
+                        "attributes": {"label": coditional_vars.user_specific},
+                        "options": [
+                            {"name": coditional_vars.user, "attributes": {"value": "user"}},
+                            
+                        ]
+                    },
+                    {
+                        "type": "optgroup",
+                        "attributes": {"label": coditional_vars.cart_specific},
+                        "options": [
+                            {"name": coditional_vars.cart_subtotal_before_discount, "attributes": {"value": "cart_total"}},
+                            
+                            {"name": coditional_vars.quantity, "attributes": {"value": "quantity"}},
+                            
+                        ]
+                    },
+                    {
+                        "type": "optgroup",
+                        "attributes": {"label": coditional_vars.checkout_specific},
+                        "options": [
+                            
+                        ]
+                    },
+                ];
+            }
         }
 
         function condition_values(element) {

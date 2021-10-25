@@ -16,7 +16,7 @@
  * Plugin Name: Hide Shipping Method For WooCommerce
  * Plugin URI:        https://www.thedotstore.com/hide-shipping-method-for-woocommerce
  * Description:       This is a short description of what the plugin does. It's displayed in the WordPress admin area.
- * Version:           1.1.2
+ * Version:           1.1.3
  * Author:            theDotstore
  * Author URI:        https://www.thedotstore.com/
  * License:           GPL-2.0+
@@ -25,7 +25,7 @@
  * Domain Path:       /languages
  *
  * WC requires at least: 4.1
- * WC tested up to: 5.7.1
+ * WC tested up to: 5.8.0
  */
 // If this file is called directly, abort.
 if ( !defined( 'ABSPATH' ) ) {
@@ -98,7 +98,7 @@ if ( function_exists( 'whsm_fs' ) ) {
 }
 
 if ( !defined( 'WOO_HIDE_SHIPPING_METHODS_VERSION' ) ) {
-    define( 'WOO_HIDE_SHIPPING_METHODS_VERSION', '1.1.2' );
+    define( 'WOO_HIDE_SHIPPING_METHODS_VERSION', '1.1.3' );
 }
 if ( !defined( 'WHSM_PLUGIN_URL' ) ) {
     define( 'WHSM_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -133,36 +133,42 @@ add_action( 'plugins_loaded', 'whsm__initialize_plugin' );
  *
  * @since    1.0.0
  */
-function whsm__initialize_plugin()
-{
-    $wc_active = in_array( 'woocommerce/woocommerce.php', get_option( 'active_plugins' ), true );
-    if ( current_user_can( 'activate_plugins' ) && $wc_active !== true || $wc_active !== true ) {
-        add_action( 'admin_notices', 'whsm_plugin_admin_notice_required_plugin' );
+if ( !function_exists( 'whsm__initialize_plugin' ) ) {
+    function whsm__initialize_plugin()
+    {
+        $wc_active = in_array( 'woocommerce/woocommerce.php', get_option( 'active_plugins' ), true );
+        if ( current_user_can( 'activate_plugins' ) && $wc_active !== true || $wc_active !== true ) {
+            add_action( 'admin_notices', 'whsm_plugin_admin_notice_required_plugin' );
+        }
+        load_plugin_textdomain( 'woo-hide-shipping-methods', false, dirname( plugin_basename( __FILE__ ) ) . '/languages/' );
     }
-    load_plugin_textdomain( 'woo-hide-shipping-methods', false, dirname( plugin_basename( __FILE__ ) ) . '/languages/' );
-}
 
+}
 /**
  * The code that runs during plugin activation.
  * This action is documented in includes/class-woo-hide-shipping-methods-activator.php
  */
-function activate_woo_hide_shipping_methods()
-{
-    set_transient( 'whsm-admin-notice', true );
-    require_once plugin_dir_path( __FILE__ ) . 'includes/class-woo-hide-shipping-methods-activator.php';
-    Woo_Hide_Shipping_Methods_Activator::activate();
-}
+if ( !function_exists( 'activate_woo_hide_shipping_methods' ) ) {
+    function activate_woo_hide_shipping_methods()
+    {
+        set_transient( 'whsm-admin-notice', true );
+        require_once plugin_dir_path( __FILE__ ) . 'includes/class-woo-hide-shipping-methods-activator.php';
+        Woo_Hide_Shipping_Methods_Activator::activate();
+    }
 
+}
 /**
  * The code that runs during plugin deactivation.
  * This action is documented in includes/class-woo-hide-shipping-methods-deactivator.php
  */
-function deactivate_woo_hide_shipping_methods()
-{
-    require_once plugin_dir_path( __FILE__ ) . 'includes/class-woo-hide-shipping-methods-deactivator.php';
-    Woo_Hide_Shipping_Methods_Deactivator::deactivate();
-}
+if ( !function_exists( 'deactivate_woo_hide_shipping_methods' ) ) {
+    function deactivate_woo_hide_shipping_methods()
+    {
+        require_once plugin_dir_path( __FILE__ ) . 'includes/class-woo-hide-shipping-methods-deactivator.php';
+        Woo_Hide_Shipping_Methods_Deactivator::deactivate();
+    }
 
+}
 register_activation_hook( __FILE__, 'activate_woo_hide_shipping_methods' );
 register_deactivation_hook( __FILE__, 'deactivate_woo_hide_shipping_methods' );
 /**
@@ -183,18 +189,22 @@ require plugin_dir_path( __FILE__ ) . 'includes/class-woo-hide-shipping-methods-
  *
  * @since    1.0.0
  */
-function run_woo_hide_shipping_methods()
-{
-    $plugin = new Woo_Hide_Shipping_Methods();
-    $plugin->run();
-}
+if ( !function_exists( 'run_woo_hide_shipping_methods' ) ) {
+    function run_woo_hide_shipping_methods()
+    {
+        $plugin = new Woo_Hide_Shipping_Methods();
+        $plugin->run();
+    }
 
+}
 run_woo_hide_shipping_methods();
-function woo_hide_shipping_methods_pro_plugin_path()
-{
-    return untrailingslashit( plugin_dir_path( __FILE__ ) );
-}
+if ( !function_exists( 'woo_hide_shipping_methods_pro_plugin_path' ) ) {
+    function woo_hide_shipping_methods_pro_plugin_path()
+    {
+        return untrailingslashit( plugin_dir_path( __FILE__ ) );
+    }
 
+}
 /**
  * Helper function for logging
  *
@@ -216,19 +226,21 @@ function woo_hide_shipping_methods_pro_plugin_path()
  *
  * @return mixed log
  */
-function whsm_main_log( $message, $level = 'debug' )
-{
-    $chk_enable_logging = get_option( 'chk_enable_logging' );
-    if ( 'off' === $chk_enable_logging ) {
-        return;
+if ( !function_exists( 'whsm_main_log' ) ) {
+    function whsm_main_log( $message, $level = 'debug' )
+    {
+        $chk_enable_logging = get_option( 'chk_enable_logging' );
+        if ( 'off' === $chk_enable_logging ) {
+            return;
+        }
+        $logger = wc_get_logger();
+        $context = array(
+            'source' => 'woo-hide-shipping-methods',
+        );
+        return $logger->log( $level, $message, $context );
     }
-    $logger = wc_get_logger();
-    $context = array(
-        'source' => 'woo-hide-shipping-methods',
-    );
-    return $logger->log( $level, $message, $context );
-}
 
+}
 add_action( 'admin_notices', 'whsm_main_notice_function' );
 /**
  * Notice function: When activate plugin then notice will display.
@@ -236,73 +248,78 @@ add_action( 'admin_notices', 'whsm_main_notice_function' );
  * @since    1.0.0
  *
  */
-function whsm_main_notice_function()
-{
-    $screen = get_current_screen();
-    $screen_id = ( $screen ? $screen->id : '' );
-    $screens = array( 'plugins', 'woocommerce_page_whsm-start-page' );
-    if ( !in_array( $screen_id, $screens, true ) ) {
-        return;
-    }
-    $whsm_admin = filter_input( INPUT_GET, 'whsm-hide-notice', FILTER_SANITIZE_STRING );
-    $wc_notice_nonce = filter_input( INPUT_GET, '_whsm_notice_nonce', FILTER_SANITIZE_STRING );
-    if ( isset( $whsm_admin ) && 'whsm_admin' === $whsm_admin && wp_verify_nonce( sanitize_text_field( $wc_notice_nonce ), 'whsm_hide_notices_nonce' ) ) {
-        delete_transient( 'whsm-admin-notice' );
-    }
-    /* Check transient, if available display notice */
-    
-    if ( get_transient( 'whsm-admin-notice' ) ) {
-        ?>
-        <div id="message" class="updated woocommerce-message woocommerce-admin-promo-messages welcome-panel whsm-panel">
-            <a class="woocommerce-message-close notice-dismiss" href="<?php 
-        echo  esc_url( wp_nonce_url( add_query_arg( 'whsm-hide-notice', 'whsm_admin' ), 'whsm_hide_notices_nonce', '_whsm_notice_nonce' ) ) ;
-        ?>"></a>
-            <p>
+if ( !function_exists( 'whsm_main_notice_function' ) ) {
+    function whsm_main_notice_function()
+    {
+        $screen = get_current_screen();
+        $screen_id = ( $screen ? $screen->id : '' );
+        $screens = array( 'plugins', 'woocommerce_page_whsm-start-page' );
+        if ( !in_array( $screen_id, $screens, true ) ) {
+            return;
+        }
+        $whsm_admin = filter_input( INPUT_GET, 'whsm-hide-notice', FILTER_SANITIZE_STRING );
+        $wc_notice_nonce = filter_input( INPUT_GET, '_whsm_notice_nonce', FILTER_SANITIZE_STRING );
+        if ( isset( $whsm_admin ) && 'whsm_admin' === $whsm_admin && wp_verify_nonce( sanitize_text_field( $wc_notice_nonce ), 'whsm_hide_notices_nonce' ) ) {
+            delete_transient( 'whsm-admin-notice' );
+        }
+        /* Check transient, if available display notice */
+        
+        if ( get_transient( 'whsm-admin-notice' ) ) {
+            ?>
+            <div id="message" class="updated woocommerce-message woocommerce-admin-promo-messages welcome-panel whsm-panel">
+                <a class="woocommerce-message-close notice-dismiss" href="<?php 
+            echo  esc_url( wp_nonce_url( add_query_arg( 'whsm-hide-notice', 'whsm_admin' ), 'whsm_hide_notices_nonce', '_whsm_notice_nonce' ) ) ;
+            ?>"></a>
+                <p>
+                    <?php 
+            echo  sprintf( wp_kses( __( '<strong>Hide Shipping Method For WooCommerce is successfully installed and ready to go.</strong>', 'woo-hide-shipping-methods' ), array(
+                'strong' => array(),
+            ), esc_url( admin_url( 'options-general.php' ) ) ) ) ;
+            ?>
+                </p>
+                <p>
+                    <?php 
+            echo  wp_kses_post( __( 'Click on settings button and create your shipping method with multiple rules', 'woo-hide-shipping-methods' ) ) ;
+            ?>
+                </p>
                 <?php 
-        echo  sprintf( wp_kses( __( '<strong>Hide Shipping Method For WooCommerce is successfully installed and ready to go.</strong>', 'woo-hide-shipping-methods' ), array(
-            'strong' => array(),
-        ), esc_url( admin_url( 'options-general.php' ) ) ) ) ;
-        ?>
-            </p>
-            <p>
-                <?php 
-        echo  wp_kses_post( __( 'Click on settings button and create your shipping method with multiple rules', 'woo-hide-shipping-methods' ) ) ;
-        ?>
-            </p>
+            $url = add_query_arg( array(
+                'page' => 'whsm-start-page',
+            ), admin_url( 'admin.php' ) );
+            ?>
+                <p>
+                    <a href="<?php 
+            echo  esc_url( $url ) ;
+            ?>" class="button button-primary"><?php 
+            esc_html_e( 'Settings', 'woo-hide-shipping-methods' );
+            ?></a>
+                </p>
+            </div>
             <?php 
-        $url = add_query_arg( array(
-            'page' => 'whsm-start-page',
-        ), admin_url( 'admin.php' ) );
-        ?>
-            <p>
-                <a href="<?php 
-        echo  esc_url( $url ) ;
-        ?>" class="button button-primary"><?php 
-        esc_html_e( 'Settings', 'woo-hide-shipping-methods' );
-        ?></a>
-            </p>
-        </div>
-        <?php 
+        }
+    
     }
 
 }
-
 /**
  * Show admin notice in case of WooCommerce plugin is missing.
  *
  * @since    1.0.0
  */
-function whsm_plugin_admin_notice_required_plugin()
-{
-    $vpe_plugin = esc_html__( 'Hide Shipping Method For WooCommerce', 'woo-hide-shipping-methods' );
-    $wc_plugin = esc_html__( 'WooCommerce', 'woo-hide-shipping-methods' );
-    ?>
-    <div class="error">
-        <p>
-            <?php 
-    echo  sprintf( esc_html__( '%1$s requires %2$s to be installed & activated!', 'woo-hide-shipping-methods' ), '<strong>' . esc_html( $vpe_plugin ) . '</strong>', '<a href="' . esc_url( 'https://wordpress.org/plugins/woocommerce/' ) . '" target="_blank"><strong>' . esc_html( $wc_plugin ) . '</strong></a>' ) ;
-    ?>
-        </p>
-    </div>
-    <?php 
+if ( !function_exists( 'whsm_plugin_admin_notice_required_plugin' ) ) {
+    function whsm_plugin_admin_notice_required_plugin()
+    {
+        $vpe_plugin = esc_html__( 'Hide Shipping Method For WooCommerce', 'woo-hide-shipping-methods' );
+        $wc_plugin = esc_html__( 'WooCommerce', 'woo-hide-shipping-methods' );
+        ?>
+        <div class="error">
+            <p>
+                <?php 
+        echo  sprintf( esc_html__( '%1$s requires %2$s to be installed & activated!', 'woo-hide-shipping-methods' ), '<strong>' . esc_html( $vpe_plugin ) . '</strong>', '<a href="' . esc_url( 'https://wordpress.org/plugins/woocommerce/' ) . '" target="_blank"><strong>' . esc_html( $wc_plugin ) . '</strong></a>' ) ;
+        ?>
+            </p>
+        </div>
+        <?php 
+    }
+
 }

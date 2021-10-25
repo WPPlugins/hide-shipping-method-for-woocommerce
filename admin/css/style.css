@@ -8,7 +8,7 @@
     background-size:16px auto;
     display:inline-block;
     height:17px!important;
-    margin-left:10px;
+    margin-left:6px;
     vertical-align:middle;
     width:16px!important;
 }
@@ -189,7 +189,7 @@ table#tbl_ap_category_method tr.heading th.titledesc {padding-left: 10px !import
     padding-left: 10px;
 }
 .form-table td{padding: 10px;vertical-align: top;}
-.form-table th{vertical-align: top;width: 300px;}
+.form-table th{vertical-align: top;width: 312px;}
 .zone_type_selectbox {
     padding: 15px;
     background: #FFF;
@@ -972,6 +972,15 @@ img.sidebar_plugin_icone {
 }
 .whsm-section-left p.search-box {
     margin: 10px 0 1em;
+}
+.whsm-pro-data {opacity: 0.6;}
+.whsm-pro-feature {
+    pointer-events: none;
+}
+.whsm-pro-feature .in-pro {
+    font-size: 16px;
+    color: rgb(44 51 56 / 55%);
+    font-weight: 500;
 }
 
 /* media css start */
