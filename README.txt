@@ -3,7 +3,7 @@ Plugin URI: https://www.thedotstore.com/hide-shipping-method-for-woocommerce
 Author: Thedotstore
 Author URI: https://www.thedotstore.com/
 Contributors: dots, jitendrabanjara1991, freemius
-Stable tag: 1.1.3
+Stable tag: 1.1.4
 Tags: free shipping, hide shipping method, free shipping, local pickup, WooCommerce
 Requires PHP: 5.3
 Requires at least: 5.0
@@ -163,6 +163,11 @@ Yes, you can set by its slug. Kindly please <a href ="https://ibb.co/P50C70x">cl
 Automatic updates should work great for you.  As always, though, we recommend backing up your site prior to making any updates just to be sure nothing goes wrong.
 
 == Changelog ==
+= 1.1.4 =
+* Fixed - Minor bug fixed related to string transalation
+* Compatible with WordPress 5.8.x
+* Compatible with WooCommerce 5.9.x
+
 = 1.1.3 =
 * New – Hide shipping methods from cart page
 * Update - Fully compatible with Loco Translate Plugin 

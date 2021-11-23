@@ -53,6 +53,12 @@ if ( !class_exists( 'HideShipping_User_Feedback' ) ) {
          */
         public  $date_option ;
         /**
+         * bf Option.
+         *
+         * @var string $bf
+         */
+        public  $bf ;
+        /**
          * Class constructor.
          *
          * @param string $args Arguments.
@@ -62,6 +68,7 @@ if ( !class_exists( 'HideShipping_User_Feedback' ) ) {
             $this->slug = $args['slug'];
             $this->name = $args['name'];
             $this->date_option = $this->slug . '_activation_date';
+            $this->bf = $this->slug . '_bf';
             $this->nobug_option = $this->slug . '_no_bug';
             
             if ( isset( $args['time_limit'] ) ) {
@@ -149,7 +156,8 @@ if ( !class_exists( 'HideShipping_User_Feedback' ) ) {
          */
         public function check_installation_date()
         {
-            
+            $this_day = gmdate( 'Y-m-d' );
+
             if ( !get_site_option( $this->nobug_option ) || false === get_site_option( $this->nobug_option ) ) {
                 add_site_option( $this->date_option, time() );
                 // Retrieve the activation date.
@@ -158,6 +166,25 @@ if ( !class_exists( 'HideShipping_User_Feedback' ) ) {
                 if ( time() - $install_date > $this->time_limit ) {
                     add_action( 'admin_notices', array( $this, 'display_admin_notice' ) );
                 }
+            }
+
+            /**
+             * Black friday notice
+             * 
+             */
+            $check_sticky_bf_note = get_transient( $this->bf . 'sticky_bf_note' );
+            if ( $this_day <= '2021-11-30' ) {
+                if ( '0' !== $check_sticky_bf_note ) {
+                    set_transient( $this->bf . 'sticky_bf_note', '1' );
+                }else{
+                    set_transient( $this->bf . 'sticky_bf_note', '0' );    
+                }
+            } else {
+                set_transient( $this->bf . 'sticky_bf_note', '0' );
+            }
+            
+            if ( '1' === $check_sticky_bf_note ) {
+                add_action( 'admin_notices', array( $this, 'hide_shipping_display_notice_for_bf' ) );
             }
         
         }
@@ -313,12 +340,70 @@ if ( !class_exists( 'HideShipping_User_Feedback' ) ) {
             }
         
         }
+
+        /**
+         * Display the admin notice for Black friday.
+         */
+        public function hide_shipping_display_notice_for_bf()
+        {
+            $no_bug_url = wp_nonce_url( admin_url( 'admin.php?page=whsm-start-page&disablebfnotice=true' ), 'editorshideshipping-bf-nounce' );
+            $get_plugin_page = filter_input( INPUT_GET, 'page', FILTER_SANITIZE_STRING );
+            if( "whsm-start-page" === $get_plugin_page ){
+                ?>
+                <style>
+                    /*Black friday notice*/
+                    .bf-notice{color: #fff; background: #000 !important;}
+                    .bf-notice .editorshideshipping-notice-icon{ background: #fff; padding: 10px 7px 7px 7px; border-radius: 11px;}
+                    .bf-notice .editorshideshipping-notice-content p b{ display: block; font-weight: bold; }
+                    .bf-notice .editorshideshipping-notice-content p a{color: red; font-weight: bold;}
+                    .bf-notice .editorshideshipping-notice-content p{font-size: 14px;}
+                    .bf-notice .editorshideshipping-install-now .no-thanks{color: #fff !important; padding-top: 10px;}
+                    /*Black friday notice*/
+                </style>
+                <div class="notice updated editorshideshipping-notice bf-notice">
+                    <div class="editorshideshipping-notice-inner">
+                        <div class="editorshideshipping-notice-icon">
+                            <img src="<?php 
+                echo esc_url( plugins_url( 'admin/images/hide-shipping-method-logo.png', dirname( __FILE__ ) ) ) ;
+                ?>"
+                                alt="<?php 
+                printf( esc_attr__( '%s WordPress Plugin', 'woo-hide-shipping-methods' ), esc_attr( $this->name ) );
+                ?>"/>
+                        </div>
+                        <div class="editorshideshipping-notice-content">
+                            <p><b><?php esc_html_e('Black Friday Sale: ', 'woo-hide-shipping-methods' ); ?></b>
+                                <?php echo esc_html__( '40% OFF on Annual Plugin license & 50% OFF on Lifetime Plugin license & Bundles. This offer happens once a year, so take action TODAY! — ' ); ?>
+                                <a target="_blank" href="<?php echo esc_url('https://bit.ly/3DHWbqP'); ?>" ><?php esc_html_e('Get Now', 'woo-hide-shipping-methods') ?></a>
+                            </p>
+                        </div>
+                        <div class="editorshideshipping-install-now">
+                            <a href="<?php echo esc_url( $no_bug_url ); ?>" class="no-thanks">
+                                <span class="dashicons dashicons-dismiss"></span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            <?php 
+            }
+        }
         
         /**
          * Set the plugin to no longer bug users if user asks not to be.
          */
         public function set_no_bug()
         {
+            // phpcs:ignore
+            $get_nonce = filter_input( INPUT_GET, '_wpnonce', FILTER_SANITIZE_STRING );
+
+            // black friday offer nounce
+            if ( isset( $get_nonce ) ) {
+                if ( is_admin() || current_user_can( 'manage_options' ) ) {
+                    if ( wp_verify_nonce( $get_nonce, 'editorshideshipping-bf-nounce' ) ){
+                        set_transient( $this->bf . 'sticky_bf_note', '0' );
+                    }
+                }
+            }
+
             // Bail out if not on correct page.
             // phpcs:ignore
             if ( !isset( $_GET['_wpnonce'] ) || (!wp_verify_nonce( $_GET['_wpnonce'], 'editorshideshipping-feedback-nounce' ) || !is_admin() || !isset( $_GET[$this->nobug_option] ) || !current_user_can( 'manage_options' )) ) {

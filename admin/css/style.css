@@ -983,6 +983,17 @@ img.sidebar_plugin_icone {
     font-weight: 500;
 }
 
+/* admin bf notice css */
+.notice.notice.editorshideshipping-notice .editorshideshipping-notice-inner{display:table;width:100%;}
+.notice.editorshideshipping-notice .editorshideshipping-notice-inner .editorshideshipping-notice-icon,.notice.editorshideshipping-notice .editorshideshipping-notice-inner .editorshideshipping-notice-content,.notice.editorshideshipping-notice .editorshideshipping-notice-inner .editorshideshipping-install-now{display:table-cell;vertical-align:middle;}
+.notice.editorshideshipping-notice .editorshideshipping-notice-icon{color:#509ed2;font-size:13px;width:60px;}
+.notice.editorshideshipping-notice .editorshideshipping-notice-icon img{width:64px;}
+.notice.editorshideshipping-notice .editorshideshipping-notice-content{padding:0 40px 0 20px;}
+.notice.editorshideshipping-notice{border-left-color:#272c51!important;padding:20px!important;}
+.notice.editorshideshipping-notice .editorshideshipping-install-now{float:right;}
+.notice.editorshideshipping-notice .editorshideshipping-install-now .editorshideshipping-install-button{padding:6px 0!important;width:200px;}
+.notice.editorshideshipping-notice .editorshideshipping-install-now a{text-decoration:none;margin:15px 0 0;display:inline-block;}
+
 /* media css start */
 @media only screen and (max-width: 1450px){
     #dotsstoremain header .dots-header-right .logo-detail{
