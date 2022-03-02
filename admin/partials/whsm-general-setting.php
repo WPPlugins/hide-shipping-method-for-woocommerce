@@ -55,7 +55,7 @@ esc_html_e( 'Hide all other shipping method and when "Free Shipping" and "Local 
 							       value="other_shipping_hide" disabled="disabled"/>
 							<span
 								class="date-time-text format-i18n"><?php 
-esc_html_e( 'Hide specific shipping method when "Free Shipping available on the cart page - ', 'woo-hide-shipping-methods' );
+esc_html_e( 'Hide specific shipping method when "Free Shipping" available on the cart page - ', 'woo-hide-shipping-methods' );
 ?><span class="in-pro"><?php 
 esc_html_e( 'Available in pro', 'woo-hide-shipping-methods' );
 ?></span></span>

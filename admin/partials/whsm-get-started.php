@@ -95,7 +95,7 @@ echo  esc_url( WHSM_PLUGIN_URL . 'admin/images/option-2-3.png' ) ;
 				<p class="block gettingstarted textgetting">
 					<span class='desc_text'>
 						<?php 
-echo  sprintf( wp_kses( __( '<strong>Option 3: </strong>Hide specific shipping method when "Free Shipping available on the cart page', 'woo-hide-shipping-methods' ), array(
+echo  sprintf( wp_kses( __( '<strong>Option 3: </strong>Hide specific shipping method when "Free Shipping" available on the cart page', 'woo-hide-shipping-methods' ), array(
     'strong' => array(),
 ) ) ) ;
 ?>

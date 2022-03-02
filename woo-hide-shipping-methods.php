@@ -13,19 +13,19 @@
  * @package           Woo_Hide_Shipping_Methods
  *
  * @wordpress-plugin
- * Plugin Name: Hide Shipping Method For WooCommerce
- * Plugin URI:        https://www.thedotstore.com/hide-shipping-method-for-woocommerce
- * Description:       This is a short description of what the plugin does. It's displayed in the WordPress admin area.
- * Version:           1.1.4
- * Author:            theDotstore
- * Author URI:        https://www.thedotstore.com/
- * License:           GPL-2.0+
- * License URI:       http://www.gnu.org/licenses/gpl-2.0.txt
- * Text Domain:       woo-hide-shipping-methods
- * Domain Path:       /languages
+ * Plugin Name:         Hide Shipping Method For WooCommerce
+ * Plugin URI:          https://www.thedotstore.com/hide-shipping-method-for-woocommerce
+ * Description:         This is a short description of what the plugin does. It's displayed in the WordPress admin area.
+ * Version:             1.2.0
+ * Author:              theDotstore
+ * Author URI:          https://www.thedotstore.com/
+ * License:             GPL-2.0+
+ * License URI:         http://www.gnu.org/licenses/gpl-2.0.txt
+ * Text Domain:         woo-hide-shipping-methods
+ * Domain Path:         /languages
  *
  * WC requires at least: 4.1
- * WC tested up to: 5.9.0
+ * WC tested up to: 6.1.1
  */
 // If this file is called directly, abort.
 if ( !defined( 'ABSPATH' ) ) {
@@ -98,7 +98,7 @@ if ( function_exists( 'whsm_fs' ) ) {
 }
 
 if ( !defined( 'WOO_HIDE_SHIPPING_METHODS_VERSION' ) ) {
-    define( 'WOO_HIDE_SHIPPING_METHODS_VERSION', '1.1.4' );
+    define( 'WOO_HIDE_SHIPPING_METHODS_VERSION', '1.2.0' );
 }
 if ( !defined( 'WHSM_PLUGIN_URL' ) ) {
     define( 'WHSM_PLUGIN_URL', plugin_dir_url( __FILE__ ) );

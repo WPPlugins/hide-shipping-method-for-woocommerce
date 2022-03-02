@@ -1245,6 +1245,38 @@ class Woo_Hide_Shipping_Methods_Admin
                         }
                     }
                 }
+                if ( class_exists( 'JEMTR_Table_Rate_Shipping_Method' ) ) {
+                    if ( in_array( $val->id, $whsm_cslist['jem_table_rate'], true ) ) {
+                        
+                        if ( 'yes' === $val->enabled && !empty($val->instance_id) ) {
+                            $jemtr_methods = get_option( $val->id . '_shipping_methods_' . $val->instance_id );
+                            if ( !empty($jemtr_methods) ) {
+                                foreach ( $jemtr_methods as $jemtr_method ) {
+                                    
+                                    if ( 'yes' === $jemtr_method['method_enabled'] ) {
+                                        $method_name = $the_zone['zone_name'] . ' - ' . $val->method_title . ' > ' . $jemtr_method['method_title'];
+                                        $method_id = $val->id . '_' . $val->instance_id . '_' . sanitize_title( $jemtr_method['method_title'] );
+                                        $zone_status_array[$method_id] = $method_name;
+                                    }
+                                
+                                }
+                            }
+                        }
+                    
+                    }
+                }
+                if ( class_exists( 'WC_apg_shipping' ) ) {
+                    if ( in_array( $val->id, $whsm_cslist['apg_shipping'], true ) ) {
+                        
+                        if ( 'yes' === $val->enabled && !empty($val->instance_id) ) {
+                            $apg_method = get_option( 'woocommerce_' . $val->id . '_' . $val->instance_id . '_settings' );
+                            $method_name = $the_zone['zone_name'] . ' - ' . $val->method_title . ' > ' . $apg_method['title'];
+                            $method_id = $val->id . ':' . $val->instance_id;
+                            $zone_status_array[$method_id] = $method_name;
+                        }
+                    
+                    }
+                }
             }
         }
         $default_woo_list = array();
@@ -1331,7 +1363,7 @@ class Woo_Hide_Shipping_Methods_Admin
             /* Pro-Free */
             
             if ( class_exists( 'WbsVendors_DgmWpPluginBootstrapGuard' ) ) {
-                $unique_name = new \Wbs\Plugin( '' );
+                $unique_name = new \Wbs\Plugin( wp_normalize_path( WP_PLUGIN_DIR . '/weight-based-shipping-for-woocommerce/plugin.php' ) );
                 $wbs_config = get_option( 'wbs_config' );
                 if ( isset( $wbs_config ) && is_array( $wbs_config ) ) {
                     if ( true === $wbs_config['enabled'] ) {
@@ -1341,23 +1373,21 @@ class Woo_Hide_Shipping_Methods_Admin
                                     if ( !empty($wbs_meta_value['title']) ) {
                                         
                                         if ( 'advanced' === $args ) {
-                                            
-                                            if ( !empty($wbs_meta_value['base']) ) {
-                                                $idParts = array();
-                                                $hash = substr( md5( $wbs_meta_value['title'] ), 0, 8 );
-                                                $idParts[] = $hash;
-                                                $slug = strtolower( $wbs_meta_value['title'] );
-                                                $slug = preg_replace( '/[^a-z0-9]+/', '_', $slug );
-                                                $slug = preg_replace( '/_+/', '_', $slug );
-                                                $slug = trim( $slug, '_' );
-                                                if ( $slug !== '' ) {
-                                                    $idParts[] = $slug;
-                                                }
-                                                $id = implode( '_', $idParts );
-                                                $unique_shipping_id = $unique_name::ID . ':' . $id;
-                                                $tr_shipping_list[$unique_shipping_id] = $wbs_meta_value['title'];
+                                            // if ( ! empty( $wbs_meta_value['base'] ) ) {
+                                            $idParts = array();
+                                            $hash = substr( md5( $wbs_meta_value['title'] ), 0, 8 );
+                                            $idParts[] = $hash;
+                                            $slug = strtolower( $wbs_meta_value['title'] );
+                                            $slug = preg_replace( '/[^a-z0-9]+/', '_', $slug );
+                                            $slug = preg_replace( '/_+/', '_', $slug );
+                                            $slug = trim( $slug, '_' );
+                                            if ( $slug !== '' ) {
+                                                $idParts[] = $slug;
                                             }
-                                        
+                                            $id = implode( '_', $idParts );
+                                            $unique_shipping_id = $unique_name::ID . ':' . $id;
+                                            $tr_shipping_list[$unique_shipping_id] = $wbs_meta_value['title'];
+                                            // }
                                         } else {
                                             $idParts = array();
                                             $hash = substr( md5( $wbs_meta_value['title'] ), 0, 8 );
@@ -1404,12 +1434,16 @@ class Woo_Hide_Shipping_Methods_Admin
             'advanced_flat_rate_shipping',
             'table_rate',
             'flexible_shipping_single',
-            'wbs'
+            'wbs',
+            'jem_table_rate',
+            'apg_shipping'
         );
-        $whsm_tbl_rate = array( 'table_rate' );
         $whsm_aflrsfw = array( 'advanced_flat_rate_shipping' );
+        $whsm_tbl_rate = array( 'table_rate' );
         $whsm_fs = array( 'flexible_shipping_single' );
         $whsm_wbs = array( 'wbs' );
+        $whsm_jem_table_rate = array( 'jem_table_rate' );
+        $whsm_apg_shipping = array( 'apg_shipping' );
         $retun_pram = array(
             'default_shipping'    => $whsm_default_cslist,
             'compatible_shipping' => $whsm_all_cslist,
@@ -1417,6 +1451,8 @@ class Woo_Hide_Shipping_Methods_Admin
             'whsm_tbl_rate'       => $whsm_tbl_rate,
             'whsm_fs'             => $whsm_fs,
             'whsm_wbs'            => $whsm_wbs,
+            'jem_table_rate'      => $whsm_jem_table_rate,
+            'apg_shipping'        => $whsm_apg_shipping,
         );
         return $retun_pram;
     }

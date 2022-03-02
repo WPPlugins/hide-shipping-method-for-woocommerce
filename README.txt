@@ -2,12 +2,12 @@
 Plugin URI: https://www.thedotstore.com/hide-shipping-method-for-woocommerce
 Author: Thedotstore
 Author URI: https://www.thedotstore.com/
-Contributors: dots, jitendrabanjara1991, freemius
-Stable tag: 1.1.4
+Contributors: dots, jitendrabanjara1991, jariwalasagar
+Stable tag: 1.2.0
 Tags: free shipping, hide shipping method, free shipping, local pickup, WooCommerce
 Requires PHP: 5.3
 Requires at least: 5.0
-Tested up to: 5.8.1
+Tested up to: 5.8.3
 Donate link: https://www.thedotstore.com/
 Copyright: (c) 2015-2019 Thedotstore all rights reserved (support@thedotstore.com)
 Here is a short description of the plugin.  This should be no more than 150 characters. No markup here.
@@ -163,10 +163,22 @@ Yes, you can set by its slug. Kindly please <a href ="https://ibb.co/P50C70x">cl
 Automatic updates should work great for you.  As always, though, we recommend backing up your site prior to making any updates just to be sure nothing goes wrong.
 
 == Changelog ==
-= 1.1.4 =
-* Fixed - Minor bug fixed related to string transalation
-* Compatible with WordPress 5.8.x
-* Compatible with WooCommerce 5.9.x
+= 1.2.0 - 25-01-2022 =
+* Compatible with <a href="https://wordpress.org/plugins/flexible-shipping/" target="_blank">Table Rate Shipping Method for WooCommerce</a>
+* Compatible with <a href="https://wordpress.org/plugins/elex-usps-shipping-method/" target="_blank">ELEX WooCommerce USPS Shipping Method</a>
+* Compatible with <a href="https://wordpress.org/plugins/ecpay-logistics-for-woocommerce/" target="_blank">ECPay Logistics for WooCommerce</a>
+* Compatible with <a href="https://wordpress.org/plugins/australian-post-woocommerce-extension/" target="_blank">Australia Post WooCommerce Extension</a>
+* Compatible with <a href="https://wordpress.org/plugins/estonian-shipping-methods-for-woocommerce/" target="_blank">Estonian Shipping Methods for WooCommerce</a>
+* Compatible with <a href="https://wordpress.org/plugins/wc-vendors/" target="_blank">WC Vendors Marketplace</a>
+* Compatible with <a href="https://wordpress.org/plugins/woo-extra-flat-rate/" target="_blank">Flat Rate Shipping Plugin For WooCommerce</a>
+* Compatible with <a href="https://wordpress.org/plugins/woocommerce-advanced-free-shipping/" target="_blank">WooCommerce Advanced Free Shipping</a>
+* Compatible with <a href="https://wordpress.org/plugins/weight-based-shipping-for-woocommerce/" target="_blank">WooCommerce Weight Based Shipping</a>
+* Compatible with <a href="https://wordpress.org/plugins/woocommerce-easy-table-rate-shipping/" target="_blank">Table Rate Shipping for WooCommerce</a>
+* Compatible with <a href="https://wordpress.org/plugins/woocommerce-apg-weight-and-postcodestatecountry-shipping/" target="_blank">WC – APG Weight Shipping</a>
+* Compatible with <a href="https://wordpress.org/plugins/flexible-shipping-ups/" target="_blank">WooCommerce UPS Shipping</a>
+* Compatible with WooCommerce 6.1.1
+* Compatible with WordPress 5.8.3
+* Minor bug fixes
 
 = 1.1.3 =
 * New – Hide shipping methods from cart page
