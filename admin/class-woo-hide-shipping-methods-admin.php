@@ -935,6 +935,7 @@ class Woo_Hide_Shipping_Methods_Admin
             'orderby'        => 'menu_order',
             'order'          => 'ASC',
             'post_status'    => 'publish',
+            'fields'         => 'ids',
         );
         $get_all_shipping = new WP_Query( $sm_args );
         $get_all_shipping = $get_all_shipping->get_posts();

@@ -190,6 +190,14 @@ if ( !class_exists( 'Woo_Hide_Shipping_Methods' ) ) {
                 10,
                 2
             );
+            // $this->loader->add_action('woocommerce_cart_calculate_fees', $plugin_public, 'whsmp_conditional_fee_add_to_cart');
+            $this->loader->add_filter(
+                'woocommerce_shipping_packages',
+                $plugin_public,
+                'whsmp_conditional_fee_add_to_cart',
+                10,
+                1
+            );
             if ( 'on' === $whsm_hide_shipping_cart ) {
                 $this->loader->add_filter(
                     'woocommerce_cart_ready_to_calc_shipping',

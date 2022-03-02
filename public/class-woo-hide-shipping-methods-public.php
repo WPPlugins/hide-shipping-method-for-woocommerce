@@ -247,12 +247,12 @@ class Woo_Hide_Shipping_Methods_Public
             
             }
         }
-        $sm_status = get_post_status( $sm_post_data->ID );
-        if ( isset( $sm_status ) && 'draft' === $sm_status ) {
+        $sm_status = get_post_status( $sm_post_data );
+        if ( isset( $sm_status ) && 'publish' !== $sm_status ) {
             return false;
         }
-        $main_rule_condition = get_post_meta( $sm_post_data->ID, 'main_rule_condition', true );
-        $cost_rule_match = get_post_meta( $sm_post_data->ID, 'cost_rule_match', true );
+        $main_rule_condition = get_post_meta( $sm_post_data, 'main_rule_condition', true );
+        $cost_rule_match = get_post_meta( $sm_post_data, 'cost_rule_match', true );
         
         if ( !empty($cost_rule_match) ) {
             
@@ -273,7 +273,7 @@ class Woo_Hide_Shipping_Methods_Public
             $general_rule_match = 'any';
         }
         
-        $get_condition_array = get_post_meta( $sm_post_data->ID, 'sm_metabox', true );
+        $get_condition_array = get_post_meta( $sm_post_data, 'sm_metabox', true );
         
         if ( !empty($get_condition_array) ) {
             $country_array = array();
@@ -308,9 +308,9 @@ class Woo_Hide_Shipping_Methods_Public
                 //Check if is country exist
                 
                 if ( is_array( $country_array ) && isset( $country_array ) && !empty($country_array) && !empty($cart_product_ids_array) ) {
-                    $country_passed = $this->whsma_match_country_rules( $country_array );
+                    $country_passed = $this->whsma_match_country_rules( $country_array, $general_rule_match );
                     
-                    if ( in_array( 'yes', $country_passed, true ) ) {
+                    if ( 'yes' === $country_passed ) {
                         $is_passed['has_fee_based_on_country'] = 'yes';
                     } else {
                         $is_passed['has_fee_based_on_country'] = 'no';
@@ -321,9 +321,9 @@ class Woo_Hide_Shipping_Methods_Public
                 //Check if is product exist
                 
                 if ( is_array( $product_array ) && isset( $product_array ) && !empty($product_array) && !empty($cart_product_ids_array) ) {
-                    $product_passed = $this->whsma_match_simple_products_rule( $cart_product_ids_array, $product_array );
+                    $product_passed = $this->whsma_match_simple_products_rule( $cart_product_ids_array, $product_array, $general_rule_match );
                     
-                    if ( in_array( 'yes', $product_passed, true ) ) {
+                    if ( 'yes' === $product_passed ) {
                         $is_passed['has_fee_based_on_product'] = 'yes';
                     } else {
                         $is_passed['has_fee_based_on_product'] = 'no';
@@ -334,9 +334,9 @@ class Woo_Hide_Shipping_Methods_Public
                 //Check if is Category exist
                 
                 if ( is_array( $category_array ) && isset( $category_array ) && !empty($category_array) && !empty($cart_product_ids_array) ) {
-                    $category_passed = $this->whsma_match_category_rule( $cart_product_ids_array, $category_array );
+                    $category_passed = $this->whsma_match_category_rule( $cart_product_ids_array, $category_array, $general_rule_match );
                     
-                    if ( in_array( 'yes', $category_passed, true ) ) {
+                    if ( 'yes' === $category_passed ) {
                         $is_passed['has_fee_based_on_category'] = 'yes';
                     } else {
                         $is_passed['has_fee_based_on_category'] = 'no';
@@ -347,9 +347,9 @@ class Woo_Hide_Shipping_Methods_Public
                 //Check if is tag exist
                 
                 if ( is_array( $tag_array ) && isset( $tag_array ) && !empty($tag_array) && !empty($cart_product_ids_array) ) {
-                    $tag_passed = $this->whsma_match_tag_rule( $cart_product_ids_array, $tag_array );
+                    $tag_passed = $this->whsma_match_tag_rule( $cart_product_ids_array, $tag_array, $general_rule_match );
                     
-                    if ( in_array( 'yes', $tag_passed, true ) ) {
+                    if ( 'yes' === $tag_passed ) {
                         $is_passed['has_fee_based_on_tag'] = 'yes';
                     } else {
                         $is_passed['has_fee_based_on_tag'] = 'no';
@@ -360,9 +360,9 @@ class Woo_Hide_Shipping_Methods_Public
                 //Check if is user exist
                 
                 if ( is_array( $user_array ) && isset( $user_array ) && !empty($user_array) && !empty($cart_product_ids_array) ) {
-                    $user_passed = $this->whsma_match_user_rule( $user_array );
+                    $user_passed = $this->whsma_match_user_rule( $user_array, $general_rule_match );
                     
-                    if ( in_array( 'yes', $user_passed, true ) ) {
+                    if ( 'yes' === $user_passed ) {
                         $is_passed['has_fee_based_on_user'] = 'yes';
                     } else {
                         $is_passed['has_fee_based_on_user'] = 'no';
@@ -373,9 +373,10 @@ class Woo_Hide_Shipping_Methods_Public
                 //Check if is Cart Subtotal (Before Discount) exist
                 
                 if ( is_array( $cart_total_array ) && isset( $cart_total_array ) && !empty($cart_total_array) && !empty($cart_product_ids_array) ) {
-                    $cart_total_before_passed = $this->whsma_match_cart_subtotal_before_discount_rule( $wc_curr_version, $cart_total_array );
+                    $cart_total_before_passed = $this->whsma_match_cart_subtotal_before_discount_rule( $wc_curr_version, $cart_total_array, $general_rule_match );
+                    // if ( in_array( 'yes', $cart_total_before_passed, true ) ) {
                     
-                    if ( in_array( 'yes', $cart_total_before_passed, true ) ) {
+                    if ( 'yes' === $cart_total_before_passed ) {
                         $is_passed['has_fee_based_on_cart_total_before'] = 'yes';
                     } else {
                         $is_passed['has_fee_based_on_cart_total_before'] = 'no';
@@ -386,9 +387,9 @@ class Woo_Hide_Shipping_Methods_Public
                 //Check if is quantity exist
                 
                 if ( is_array( $quantity_array ) && isset( $quantity_array ) && !empty($quantity_array) && !empty($cart_product_ids_array) ) {
-                    $quantity_passed = $this->whsma_match_cart_total_cart_qty_rule( $cart_array, $quantity_array );
+                    $quantity_passed = $this->whsma_match_cart_total_cart_qty_rule( $cart_array, $quantity_array, $general_rule_match );
                     
-                    if ( in_array( 'yes', $quantity_passed, true ) ) {
+                    if ( 'yes' === $quantity_passed ) {
                         $is_passed['has_fee_based_on_quantity'] = 'yes';
                     } else {
                         $is_passed['has_fee_based_on_quantity'] = 'no';
@@ -508,22 +509,21 @@ class Woo_Hide_Shipping_Methods_Public
      * @uses     WC_Customer::get_shipping_country()
      *
      */
-    public function whsma_match_country_rules( $country_array )
+    public function whsma_match_country_rules( $country_array, $general_rule_match )
     {
         $selected_country = WC()->customer->get_shipping_country();
         $is_passed = array();
-        $passed_country = array();
-        $notpassed_country = array();
-        foreach ( $country_array as $country ) {
+        foreach ( $country_array as $key => $country ) {
             
             if ( 'is_equal_to' === $country['product_fees_conditions_is'] ) {
                 if ( !empty($country['product_fees_conditions_values']) ) {
-                    foreach ( $country['product_fees_conditions_values'] as $country_id ) {
-                        $passed_country[] = $country_id;
-                        if ( $country_id === $selected_country ) {
-                            $is_passed['has_fee_based_on_country'] = 'yes';
-                        }
+                    
+                    if ( in_array( $selected_country, $country['product_fees_conditions_values'], true ) ) {
+                        $is_passed[$key]['has_fee_based_on_country'] = 'yes';
+                    } else {
+                        $is_passed[$key]['has_fee_based_on_country'] = 'no';
                     }
+                
                 }
                 if ( empty($country['product_fees_conditions_values']) ) {
                     $is_passed['has_fee_based_on_country'] = 'yes';
@@ -532,23 +532,18 @@ class Woo_Hide_Shipping_Methods_Public
             
             if ( 'not_in' === $country['product_fees_conditions_is'] ) {
                 if ( !empty($country['product_fees_conditions_values']) ) {
-                    foreach ( $country['product_fees_conditions_values'] as $country_id ) {
-                        $notpassed_country[] = $country_id;
-                        if ( 'all' === $country_id || $country_id === $selected_country ) {
-                            $is_passed['has_fee_based_on_country'] = 'no';
-                        }
+                    
+                    if ( in_array( $selected_country, $country['product_fees_conditions_values'], true ) || in_array( 'all', $country['product_fees_conditions_values'], true ) ) {
+                        $is_passed[$key]['has_fee_based_on_country'] = 'no';
+                    } else {
+                        $is_passed[$key]['has_fee_based_on_country'] = 'yes';
                     }
+                
                 }
             }
         }
-        
-        if ( empty($is_passed['has_fee_based_on_country']) && empty($passed_country) ) {
-            $is_passed['has_fee_based_on_country'] = 'yes';
-        } elseif ( empty($is_passed['has_fee_based_on_country']) && !empty($passed_country) ) {
-            $is_passed['has_fee_based_on_country'] = 'no';
-        }
-        
-        return $is_passed;
+        $main_is_passed = $this->whsma_check_all_passed_general_rule( $is_passed, 'has_fee_based_on_country', $general_rule_match );
+        return $main_is_passed;
     }
     
     /**
@@ -563,19 +558,22 @@ class Woo_Hide_Shipping_Methods_Public
      * @since    1.0.0
      *
      */
-    public function whsma_match_simple_products_rule( $cart_product_ids_array, $product_array )
+    public function whsma_match_simple_products_rule( $cart_product_ids_array, $product_array, $general_rule_match )
     {
         $is_passed = array();
-        $passed_product = array();
-        foreach ( $product_array as $product ) {
+        foreach ( $product_array as $key => $product ) {
             if ( 'is_equal_to' === $product['product_fees_conditions_is'] ) {
                 if ( !empty($product['product_fees_conditions_values']) ) {
                     foreach ( $product['product_fees_conditions_values'] as $product_id ) {
                         settype( $product_id, 'integer' );
-                        $passed_product[] = $product_id;
+                        
                         if ( in_array( $product_id, $cart_product_ids_array, true ) ) {
-                            $is_passed['has_fee_based_on_product'] = 'yes';
+                            $is_passed[$key]['has_fee_based_on_product'] = 'yes';
+                            break;
+                        } else {
+                            $is_passed[$key]['has_fee_based_on_product'] = 'no';
                         }
+                    
                     }
                 }
             }
@@ -583,21 +581,20 @@ class Woo_Hide_Shipping_Methods_Public
                 if ( !empty($product['product_fees_conditions_values']) ) {
                     foreach ( $product['product_fees_conditions_values'] as $product_id ) {
                         settype( $product_id, 'integer' );
+                        
                         if ( in_array( $product_id, $cart_product_ids_array, true ) ) {
-                            $is_passed['has_fee_based_on_product'] = 'no';
+                            $is_passed[$key]['has_fee_based_on_product'] = 'no';
+                            break;
+                        } else {
+                            $is_passed[$key]['has_fee_based_on_product'] = 'yes';
                         }
+                    
                     }
                 }
             }
         }
-        
-        if ( empty($is_passed['has_fee_based_on_product']) && empty($passed_product) ) {
-            $is_passed['has_fee_based_on_product'] = 'yes';
-        } elseif ( empty($is_passed['has_fee_based_on_product']) && !empty($passed_product) ) {
-            $is_passed['has_fee_based_on_product'] = 'no';
-        }
-        
-        return $is_passed;
+        $main_is_passed = $this->whsma_check_all_passed_general_rule( $is_passed, 'has_fee_based_on_product', $general_rule_match );
+        return $main_is_passed;
     }
     
     /**
@@ -615,58 +612,56 @@ class Woo_Hide_Shipping_Methods_Public
      * @uses     whsma_fee_array_column_public()
      * @uses     WC_Product class
      */
-    public function whsma_match_category_rule( $cart_product_ids_array, $category_array )
+    public function whsma_match_category_rule( $cart_product_ids_array, $category_array, $general_rule_match )
     {
         $is_passed = array();
         $cart_category_id_array = array();
-        
-        if ( !empty($cart_product_ids_array) ) {
-            foreach ( $cart_product_ids_array as $product ) {
-                $cart_product_category = wp_get_post_terms( $product, 'product_cat', array(
-                    'fields' => 'ids',
-                ) );
-                if ( isset( $cart_product_category ) && !empty($cart_product_category) && is_array( $cart_product_category ) ) {
-                    $cart_category_id_array[] = $cart_product_category;
-                }
+        foreach ( $cart_product_ids_array as $product ) {
+            $cart_product_category = wp_get_post_terms( $product, 'product_cat', array(
+                'fields' => 'ids',
+            ) );
+            if ( isset( $cart_product_category ) && !empty($cart_product_category) && is_array( $cart_product_category ) ) {
+                $cart_category_id_array[] = $cart_product_category;
             }
-            $get_cat_all = array_unique( $this->whsma_array_flatten( $cart_category_id_array ) );
-            $passed_category = array();
-            foreach ( $category_array as $category ) {
-                if ( 'is_equal_to' === $category['product_fees_conditions_is'] ) {
-                    if ( !empty($category['product_fees_conditions_values']) ) {
-                        foreach ( $category['product_fees_conditions_values'] as $category_id ) {
-                            settype( $category_id, 'integer' );
-                            $passed_category[] = $category_id;
-                            if ( in_array( $category_id, $get_cat_all, true ) ) {
-                                $is_passed['has_fee_based_on_category'] = 'yes';
-                            }
-                        }
-                    }
-                }
-                if ( 'not_in' === $category['product_fees_conditions_is'] ) {
-                    
-                    if ( !empty($category['product_fees_conditions_values']) ) {
-                        $category['product_fees_conditions_values'] = array_map( 'intval', $category['product_fees_conditions_values'] );
-                        foreach ( $category['product_fees_conditions_values'] as $category_id ) {
-                            settype( $category_id, 'integer' );
-                            if ( in_array( $category_id, $get_cat_all, true ) ) {
-                                $is_passed['has_fee_based_on_category'] = 'no';
-                            }
-                        }
-                    }
-                
-                }
-            }
-            
-            if ( empty($is_passed['has_fee_based_on_category']) && empty($passed_category) ) {
-                $is_passed['has_fee_based_on_category'] = 'yes';
-            } elseif ( empty($is_passed['has_fee_based_on_category']) && !empty($passed_category) ) {
-                $is_passed['has_fee_based_on_category'] = 'no';
-            }
-        
         }
-        
-        return $is_passed;
+        $get_cat_all = array_unique( $this->whsma_array_flatten( $cart_category_id_array ) );
+        foreach ( $category_array as $key => $category ) {
+            if ( 'is_equal_to' === $category['product_fees_conditions_is'] ) {
+                if ( !empty($category['product_fees_conditions_values']) ) {
+                    foreach ( $category['product_fees_conditions_values'] as $category_id ) {
+                        settype( $category_id, 'integer' );
+                        
+                        if ( in_array( $category_id, $get_cat_all, true ) ) {
+                            $is_passed[$key]['has_fee_based_on_category'] = 'yes';
+                            break;
+                        } else {
+                            $is_passed[$key]['has_fee_based_on_category'] = 'no';
+                        }
+                    
+                    }
+                }
+            }
+            if ( 'not_in' === $category['product_fees_conditions_is'] ) {
+                
+                if ( !empty($category['product_fees_conditions_values']) ) {
+                    $category['product_fees_conditions_values'] = array_map( 'intval', $category['product_fees_conditions_values'] );
+                    foreach ( $category['product_fees_conditions_values'] as $category_id ) {
+                        settype( $category_id, 'integer' );
+                        
+                        if ( in_array( $category_id, $get_cat_all, true ) ) {
+                            $is_passed[$key]['has_fee_based_on_category'] = 'no';
+                            break;
+                        } else {
+                            $is_passed[$key]['has_fee_based_on_category'] = 'yes';
+                        }
+                    
+                    }
+                }
+            
+            }
+        }
+        $main_is_passed = $this->whsma_check_all_passed_general_rule( $is_passed, 'has_fee_based_on_category', $general_rule_match );
+        return $main_is_passed;
     }
     
     /**
@@ -684,11 +679,10 @@ class Woo_Hide_Shipping_Methods_Public
      * @uses     whsma_fee_array_column_public()
      * @uses     WC_Product class
      */
-    public function whsma_match_tag_rule( $cart_product_ids_array, $tag_array )
+    public function whsma_match_tag_rule( $cart_product_ids_array, $tag_array, $general_rule_match )
     {
         $tagid = array();
         $is_passed = array();
-        $passed_tag = array();
         foreach ( $cart_product_ids_array as $product ) {
             $cart_product_tag = wp_get_post_terms( $product, 'product_tag', array(
                 'fields' => 'ids',
@@ -703,10 +697,14 @@ class Woo_Hide_Shipping_Methods_Public
                 if ( !empty($tag['product_fees_conditions_values']) ) {
                     foreach ( $tag['product_fees_conditions_values'] as $tag_id ) {
                         settype( $tag_id, 'integer' );
-                        $passed_tag[] = $tag_id;
+                        
                         if ( in_array( $tag_id, $get_tag_all, true ) ) {
-                            $is_passed['has_fee_based_on_tag'] = 'yes';
+                            $is_passed[$key]['has_fee_based_on_tag'] = 'yes';
+                            break;
+                        } else {
+                            $is_passed[$key]['has_fee_based_on_tag'] = 'no';
                         }
+                    
                     }
                 }
             }
@@ -716,22 +714,21 @@ class Woo_Hide_Shipping_Methods_Public
                     $tag['product_fees_conditions_values'] = array_map( 'intval', $tag['product_fees_conditions_values'] );
                     foreach ( $tag['product_fees_conditions_values'] as $tag_id ) {
                         settype( $tag_id, 'integer' );
+                        
                         if ( in_array( $tag_id, $get_tag_all, true ) ) {
-                            $is_passed['has_fee_based_on_tag'] = 'no';
+                            $is_passed[$key]['has_fee_based_on_tag'] = 'no';
+                            break;
+                        } else {
+                            $is_passed[$key]['has_fee_based_on_tag'] = 'yes';
                         }
+                    
                     }
                 }
             
             }
         }
-        
-        if ( empty($is_passed['has_fee_based_on_tag']) && empty($passed_tag) ) {
-            $is_passed['has_fee_based_on_tag'] = 'yes';
-        } elseif ( empty($is_passed['has_fee_based_on_tag']) && !empty($passed_tag) ) {
-            $is_passed['has_fee_based_on_tag'] = 'no';
-        }
-        
-        return $is_passed;
+        $main_is_passed = $this->whsma_check_all_passed_general_rule( $is_passed, 'has_fee_based_on_tag', $general_rule_match );
+        return $main_is_passed;
     }
     
     /**
@@ -746,35 +743,36 @@ class Woo_Hide_Shipping_Methods_Public
      *
      * @uses     is_user_logged_in()
      */
-    public function whsma_match_user_rule( $user_array )
+    public function whsma_match_user_rule( $user_array, $general_rule_match )
     {
-        if ( !is_user_logged_in() ) {
-            return false;
-        }
+        // if ( ! is_user_logged_in() ) {
+        // 	return false;
+        // }
         $current_user_id = get_current_user_id();
         $is_passed = array();
-        foreach ( $user_array as $user ) {
+        foreach ( $user_array as $key => $user ) {
             $user['product_fees_conditions_values'] = array_map( 'intval', $user['product_fees_conditions_values'] );
             if ( 'is_equal_to' === $user['product_fees_conditions_is'] ) {
                 
                 if ( in_array( $current_user_id, $user['product_fees_conditions_values'], true ) ) {
-                    $is_passed['has_fee_based_on_user'] = 'yes';
+                    $is_passed[$key]['has_fee_based_on_user'] = 'yes';
                 } else {
-                    $is_passed['has_fee_based_on_user'] = 'no';
+                    $is_passed[$key]['has_fee_based_on_user'] = 'no';
                 }
             
             }
             if ( 'not_in' === $user['product_fees_conditions_is'] ) {
                 
                 if ( in_array( $current_user_id, $user['product_fees_conditions_values'], true ) ) {
-                    $is_passed['has_fee_based_on_user'] = 'no';
+                    $is_passed[$key]['has_fee_based_on_user'] = 'no';
                 } else {
-                    $is_passed['has_fee_based_on_user'] = 'yes';
+                    $is_passed[$key]['has_fee_based_on_user'] = 'yes';
                 }
             
             }
         }
-        return $is_passed;
+        $main_is_passed = $this->whsma_check_all_passed_general_rule( $is_passed, 'has_fee_based_on_user', $general_rule_match );
+        return $main_is_passed;
     }
     
     /**
@@ -790,12 +788,13 @@ class Woo_Hide_Shipping_Methods_Public
      * @since    1.0.0
      *
      */
-    public function whsma_match_cart_subtotal_before_discount_rule( $wc_curr_version, $cart_total_array )
+    public function whsma_match_cart_subtotal_before_discount_rule( $wc_curr_version, $cart_total_array, $general_rule_match )
     {
         global  $woocommerce, $woocommerce_wpml ;
         
         if ( $wc_curr_version >= 3.0 ) {
-            $total = WC()->cart->subtotal;
+            // echo $total = WC()->cart->subtotal;
+            $total = WC()->cart->get_subtotal();
         } else {
             $total = $woocommerce->cart->subtotal;
         }
@@ -808,15 +807,15 @@ class Woo_Hide_Shipping_Methods_Public
         }
         
         $is_passed = array();
-        foreach ( $cart_total_array as $cart_total ) {
+        foreach ( $cart_total_array as $key => $cart_total ) {
             settype( $cart_total['product_fees_conditions_values'], 'float' );
             if ( 'is_equal_to' === $cart_total['product_fees_conditions_is'] ) {
                 if ( !empty($cart_total['product_fees_conditions_values']) ) {
                     
                     if ( $cart_total['product_fees_conditions_values'] === $new_total ) {
-                        $is_passed['has_fee_based_on_cart_total'] = 'yes';
+                        $is_passed[$key]['has_fee_based_on_cart_total'] = 'yes';
                     } else {
-                        $is_passed['has_fee_based_on_cart_total'] = 'no';
+                        $is_passed[$key]['has_fee_based_on_cart_total'] = 'no';
                     }
                 
                 }
@@ -825,9 +824,9 @@ class Woo_Hide_Shipping_Methods_Public
                 if ( !empty($cart_total['product_fees_conditions_values']) ) {
                     
                     if ( $cart_total['product_fees_conditions_values'] >= $new_total ) {
-                        $is_passed['has_fee_based_on_cart_total'] = 'yes';
+                        $is_passed[$key]['has_fee_based_on_cart_total'] = 'yes';
                     } else {
-                        $is_passed['has_fee_based_on_cart_total'] = 'no';
+                        $is_passed[$key]['has_fee_based_on_cart_total'] = 'no';
                     }
                 
                 }
@@ -836,9 +835,9 @@ class Woo_Hide_Shipping_Methods_Public
                 if ( !empty($cart_total['product_fees_conditions_values']) ) {
                     
                     if ( $cart_total['product_fees_conditions_values'] > $new_total ) {
-                        $is_passed['has_fee_based_on_cart_total'] = 'yes';
+                        $is_passed[$key]['has_fee_based_on_cart_total'] = 'yes';
                     } else {
-                        $is_passed['has_fee_based_on_cart_total'] = 'no';
+                        $is_passed[$key]['has_fee_based_on_cart_total'] = 'no';
                     }
                 
                 }
@@ -847,40 +846,38 @@ class Woo_Hide_Shipping_Methods_Public
                 if ( !empty($cart_total['product_fees_conditions_values']) ) {
                     
                     if ( $cart_total['product_fees_conditions_values'] <= $new_total ) {
-                        $is_passed['has_fee_based_on_cart_total'] = 'yes';
+                        $is_passed[$key]['has_fee_based_on_cart_total'] = 'yes';
                     } else {
-                        $is_passed['has_fee_based_on_cart_total'] = 'no';
+                        $is_passed[$key]['has_fee_based_on_cart_total'] = 'no';
                     }
                 
                 }
             }
-            
             if ( 'greater_then' === $cart_total['product_fees_conditions_is'] ) {
-                $cart_total['product_fees_conditions_values'];
                 if ( !empty($cart_total['product_fees_conditions_values']) ) {
                     
                     if ( $cart_total['product_fees_conditions_values'] < $new_total ) {
-                        $is_passed['has_fee_based_on_cart_total'] = 'yes';
+                        $is_passed[$key]['has_fee_based_on_cart_total'] = 'yes';
                     } else {
-                        $is_passed['has_fee_based_on_cart_total'] = 'no';
+                        $is_passed[$key]['has_fee_based_on_cart_total'] = 'no';
                     }
                 
                 }
             }
-            
             if ( 'not_in' === $cart_total['product_fees_conditions_is'] ) {
                 if ( !empty($cart_total['product_fees_conditions_values']) ) {
                     
                     if ( $new_total === $cart_total['product_fees_conditions_values'] ) {
-                        $is_passed['has_fee_based_on_cart_total'] = 'no';
+                        $is_passed[$key]['has_fee_based_on_cart_total'] = 'no';
                     } else {
-                        $is_passed['has_fee_based_on_cart_total'] = 'yes';
+                        $is_passed[$key]['has_fee_based_on_cart_total'] = 'yes';
                     }
                 
                 }
             }
         }
-        return $is_passed;
+        $main_is_passed = $this->whsma_check_all_passed_general_rule( $is_passed, 'has_fee_based_on_cart_total', $general_rule_match );
+        return $main_is_passed;
     }
     
     /**
@@ -895,22 +892,22 @@ class Woo_Hide_Shipping_Methods_Public
      * @since    1.0.0
      *
      */
-    public function whsma_match_cart_total_cart_qty_rule( $cart_array, $quantity_array )
+    public function whsma_match_cart_total_cart_qty_rule( $cart_array, $quantity_array, $general_rule_match )
     {
         $quantity_total = 0;
         foreach ( $cart_array as $woo_cart_item ) {
             $quantity_total += $woo_cart_item['quantity'];
         }
         $is_passed = array();
-        foreach ( $quantity_array as $quantity ) {
+        foreach ( $quantity_array as $key => $quantity ) {
             settype( $quantity['product_fees_conditions_values'], 'integer' );
             if ( 'is_equal_to' === $quantity['product_fees_conditions_is'] ) {
                 if ( !empty($quantity['product_fees_conditions_values']) ) {
                     
                     if ( $quantity_total === $quantity['product_fees_conditions_values'] ) {
-                        $is_passed['has_fee_based_on_quantity'] = 'yes';
+                        $is_passed[$key]['has_fee_based_on_quantity'] = 'yes';
                     } else {
-                        $is_passed['has_fee_based_on_quantity'] = 'no';
+                        $is_passed[$key]['has_fee_based_on_quantity'] = 'no';
                     }
                 
                 }
@@ -919,9 +916,9 @@ class Woo_Hide_Shipping_Methods_Public
                 if ( !empty($quantity['product_fees_conditions_values']) ) {
                     
                     if ( $quantity['product_fees_conditions_values'] >= $quantity_total ) {
-                        $is_passed['has_fee_based_on_quantity'] = 'yes';
+                        $is_passed[$key]['has_fee_based_on_quantity'] = 'yes';
                     } else {
-                        $is_passed['has_fee_based_on_quantity'] = 'no';
+                        $is_passed[$key]['has_fee_based_on_quantity'] = 'no';
                     }
                 
                 }
@@ -930,9 +927,9 @@ class Woo_Hide_Shipping_Methods_Public
                 if ( !empty($quantity['product_fees_conditions_values']) ) {
                     
                     if ( $quantity['product_fees_conditions_values'] > $quantity_total ) {
-                        $is_passed['has_fee_based_on_quantity'] = 'yes';
+                        $is_passed[$key]['has_fee_based_on_quantity'] = 'yes';
                     } else {
-                        $is_passed['has_fee_based_on_quantity'] = 'no';
+                        $is_passed[$key]['has_fee_based_on_quantity'] = 'no';
                     }
                 
                 }
@@ -941,9 +938,9 @@ class Woo_Hide_Shipping_Methods_Public
                 if ( !empty($quantity['product_fees_conditions_values']) ) {
                     
                     if ( $quantity['product_fees_conditions_values'] <= $quantity_total ) {
-                        $is_passed['has_fee_based_on_quantity'] = 'yes';
+                        $is_passed[$key]['has_fee_based_on_quantity'] = 'yes';
                     } else {
-                        $is_passed['has_fee_based_on_quantity'] = 'no';
+                        $is_passed[$key]['has_fee_based_on_quantity'] = 'no';
                     }
                 
                 }
@@ -952,9 +949,9 @@ class Woo_Hide_Shipping_Methods_Public
                 if ( !empty($quantity['product_fees_conditions_values']) ) {
                     
                     if ( $quantity['product_fees_conditions_values'] < $quantity_total ) {
-                        $is_passed['has_fee_based_on_quantity'] = 'yes';
+                        $is_passed[$key]['has_fee_based_on_quantity'] = 'yes';
                     } else {
-                        $is_passed['has_fee_based_on_quantity'] = 'no';
+                        $is_passed[$key]['has_fee_based_on_quantity'] = 'no';
                     }
                 
                 }
@@ -963,15 +960,16 @@ class Woo_Hide_Shipping_Methods_Public
                 if ( !empty($quantity['product_fees_conditions_values']) ) {
                     
                     if ( $quantity_total === $quantity['product_fees_conditions_values'] ) {
-                        $is_passed['has_fee_based_on_quantity'] = 'no';
+                        $is_passed[$key]['has_fee_based_on_quantity'] = 'no';
                     } else {
-                        $is_passed['has_fee_based_on_quantity'] = 'yes';
+                        $is_passed[$key]['has_fee_based_on_quantity'] = 'yes';
                     }
                 
                 }
             }
         }
-        return $is_passed;
+        $main_is_passed = $this->whsma_check_all_passed_general_rule( $is_passed, 'has_fee_based_on_quantity', $general_rule_match );
+        return $main_is_passed;
     }
     
     /**
@@ -1114,7 +1112,7 @@ class Woo_Hide_Shipping_Methods_Public
                 $is_match = $this->whsma_condition_match_rules( $sm_post );
                 // Add to matched methods array
                 if ( true === $is_match ) {
-                    $matched_methods[] = $sm_post->ID;
+                    $matched_methods[] = $sm_post;
                 }
             }
             return $matched_methods;
@@ -1225,6 +1223,76 @@ class Woo_Hide_Shipping_Methods_Public
             return false;
         }
         return $show_shipping;
+    }
+    
+    /**
+     * Add fees in cart based on rule
+     *
+     * @param array $package
+     * //package->fees_api()->add_fee
+     *
+     * @since    1.0.0
+     *
+     * 
+     * */
+    public function whsmp_conditional_fee_add_to_cart( $packages )
+    {
+        foreach ( $packages as $key => $package ) {
+            $available_shipping_methods = $package['rates'];
+            $available_shipping_methods = $this->whsmp_unset_shipping_method( $available_shipping_methods );
+            $packages[$key]['rates'] = $available_shipping_methods;
+        }
+        return $packages;
+    }
+    
+    /**
+     * Return all/any rule to match condition
+     *
+     * @param array  $is_passed
+     * @param string $has_fee_based
+     * @param string $general_rule_match
+     *
+     * @return string $main_is_passed
+     * @since    1.3.0
+     *
+     */
+    public function whsma_check_all_passed_general_rule( $is_passed, $has_fee_based, $general_rule_match )
+    {
+        $main_is_passed = 'no';
+        $flag = array();
+        
+        if ( !empty($is_passed) ) {
+            foreach ( $is_passed as $key => $is_passed_value ) {
+                
+                if ( 'yes' === $is_passed_value[$has_fee_based] ) {
+                    $flag[$key] = true;
+                } else {
+                    $flag[$key] = false;
+                }
+            
+            }
+            
+            if ( 'any' === $general_rule_match ) {
+                
+                if ( in_array( true, $flag, true ) ) {
+                    $main_is_passed = 'yes';
+                } else {
+                    $main_is_passed = 'no';
+                }
+            
+            } else {
+                
+                if ( in_array( false, $flag, true ) ) {
+                    $main_is_passed = 'no';
+                } else {
+                    $main_is_passed = 'yes';
+                }
+            
+            }
+        
+        }
+        
+        return $main_is_passed;
     }
 
 }

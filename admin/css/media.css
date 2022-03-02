@@ -38,7 +38,7 @@
 
 @media screen and (max-width: 1450px) {
 	table.advance-shipping-method-table td input[type=number],table.advance-shipping-method-table td input[type=text]{
-    	width: 100px;
+    	width: 100%;
 	}
 	table#tbl_ap_product_method td select[multiple] {
 		width: 150px !important;
@@ -60,8 +60,8 @@
 	header.dots-header .dots-header-right .logo-detail, header.dots-header .dots-header-right .logo-detail .button-group {width: 100%; }
 	header.dots-header .dots-header-right .logo-detail {margin-bottom: 15px; padding-left: 0; text-align: center; }
 	header.dots-header .dots-header-right {flex-wrap: wrap;padding: 10px 15px; box-sizing: border-box; padding-top: 0; width: 100% !important; }
-	.adv-pricing-rules .pricing_rules .tabs .tab-link{padding:10px;}
-	#apm_wrap .heading th{width: 180px;}
+	.adv-pricing-rules .pricing_rules .tabs .tab-link{padding:18px 0;}
+	#apm_wrap .heading th{width: 15%;}
 	table#tbl_ap_product_method .woo_hide_shipping_methods_tab_description {
     margin-left: 3px;
 	}
@@ -77,7 +77,7 @@
 	.pricing_rules_tab_content .sub-title .advance_rule_condition_match_type {
     	width: 100%;
     	margin-top: 10px;
-    	padding-left: 20px;
+    	/* padding-left: 20px; */
 	}
 	.pricing_rules_tab_content .sub-title .advance_rule_condition_match_type .switch_in_pricing_rules_description{
 		display: inline-block;
@@ -90,7 +90,7 @@
     	width: 80% !important;
 	}
 	.woocommerce_page_whsm-start-page .whsm_select + span{
-		width: 80% !important;
+		width: 100% !important;
 	}
 }
 
@@ -103,7 +103,8 @@
 	.search {float: none;}
 
 	.form-table td select, table.tbl_product_fee.table-outer.tap-cas.form-table.shipping-method-table tr:first-child select {width: 200px !important; }
-	.woocommerce_page_whsm-start-page .adv-pricing-rules .pricing_rules .tabs {display: none; }
+	.woocommerce_page_whsm-start-page .adv-pricing-rules .pricing_rules .pricing_rules_tab {display: none; }
+	.woocommerce_page_whsm-start-page .adv-pricing-rules .pricing_rules .pricing_rules_tab_content{display: block;width: 100%;}
 	.pricing_rules_tab_content .tab-content:before {background-color: #ccc; color: #fff; border-top: 1px solid rgba(40,44,42,0.1); margin: 0; padding: 10px 20px; display: block; cursor: pointer; -webkit-touch-callout: none; -webkit-user-select: none; -khtml-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; content: attr(data-title); font-weight: 500; }
 	.pricing_rules_tab_content .tap-class {display: none; }
 	.adv-pricing-rules .pricing_rules .tab-content{display:block;}
@@ -123,6 +124,9 @@
 	.tap a#ap-product-add-field,.tap a#ap-category-add-field,.tap a#ap-total-cart-qty-add-field,.tap a#ap-product-weight-add-field,.tap a#ap-category-weight-add-field,.tap a#ap-total-cart-weight-add-field,.tap a#ap-total-cart-subtotal-add-field,.tap a#ap-product-subtotal-add-field,.tap a#ap-category-subtotal-add-field{
     margin-left: 30px; }
     #apm_wrap.adv-pricing-rules .pricing_rules .tab-content .sub-title .title-tip{padding-bottom: 10px;}
+	.woocommerce_page_whsm-start-page .whsm_select + span{
+		width: 80% !important;
+	}
 }
 
 @media screen and (max-width: 782px){

@@ -170,7 +170,8 @@ if ( !class_exists( 'HideShipping_User_Feedback' ) ) {
             $screen = get_current_screen();
             
             if ( isset( $screen->base ) && 'woocommerce_page_whsm-start-page' === $screen->base ) {
-                $no_bug_url = wp_nonce_url( admin_url( 'plugins.php?' . $this->nobug_option . '=true' ), 'editorshideshipping-feedback-nounce' );
+                // $no_bug_url = wp_nonce_url( admin_url( 'plugins.php?' . $this->nobug_option . '=true' ), 'editorshideshipping-feedback-nounce' );
+                $no_bug_url = wp_nonce_url( add_query_arg( $this->nobug_option, 'true', wc_get_current_admin_url() ), 'editorshideshipping-feedback-nounce' );
                 $time = $this->seconds_to_words( time() - get_site_option( $this->date_option ) );
                 ?>
 
@@ -274,7 +275,7 @@ if ( !class_exists( 'HideShipping_User_Feedback' ) ) {
                 /* translators: 1. Name */
                 ?>
 						<img src="<?php 
-                echo  esc_url( WHSM_PLUGIN_URL . '/admin/images/plugn-login-128.png' ) ;
+                echo  esc_url( WHSM_PLUGIN_URL . '/admin/images/hide-shipping-method-logo.png' ) ;
                 ?>" alt="<?php 
                 printf( esc_attr__( '%s WordPress Plugin', 'woo-hide-shipping-methods' ), esc_attr( $this->name ) );
                 ?>" />
@@ -324,7 +325,7 @@ if ( !class_exists( 'HideShipping_User_Feedback' ) ) {
             if ( !isset( $_GET['_wpnonce'] ) || (!wp_verify_nonce( $_GET['_wpnonce'], 'editorshideshipping-feedback-nounce' ) || !is_admin() || !isset( $_GET[$this->nobug_option] ) || !current_user_can( 'manage_options' )) ) {
                 return;
             }
-            add_site_option( $this->nobug_option, true );
+            update_site_option( $this->nobug_option, true );
         }
     
     }
