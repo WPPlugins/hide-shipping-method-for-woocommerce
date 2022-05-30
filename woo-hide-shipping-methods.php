@@ -13,10 +13,10 @@
  * @package           Woo_Hide_Shipping_Methods
  *
  * @wordpress-plugin
- * Plugin Name:         Hide Shipping Method For WooCommerce
+ * Plugin Name:         Hide Shipping Method For WooCommerce Pro
  * Plugin URI:          https://www.thedotstore.com/hide-shipping-method-for-woocommerce
  * Description:         This is a short description of what the plugin does. It's displayed in the WordPress admin area.
- * Version:             1.3.0
+ * Version:             1.3.1
  * Author:              theDotstore
  * Author URI:          https://www.thedotstore.com/
  * License:             GPL-2.0+
@@ -98,7 +98,7 @@ if ( function_exists( 'whsm_fs' ) ) {
 }
 
 if ( !defined( 'WOO_HIDE_SHIPPING_METHODS_VERSION' ) ) {
-    define( 'WOO_HIDE_SHIPPING_METHODS_VERSION', '1.3.0' );
+    define( 'WOO_HIDE_SHIPPING_METHODS_VERSION', '1.3.1' );
 }
 if ( !defined( 'WHSM_PLUGIN_URL' ) ) {
     define( 'WHSM_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
