@@ -29,13 +29,19 @@ if ( ! class_exists( 'WC_Shipping_Methods_Table' ) ) {
 		 *
 		 */
 		public function get_columns() {
-			return array(
+			$column_array = array(
 				'cb'                => '<input type="checkbox" />',
 				'title'             => esc_html__( 'Title', 'woo-hide-shipping-methods' ),
 				'shipping_method'   => esc_html__( 'Shipping Method', 'woo-hide-shipping-methods' ),
 				'status'            => esc_html__( 'Status', 'woo-hide-shipping-methods' ),
 				'date'              => esc_html__( 'Date', 'woo-hide-shipping-methods' ),
 			);
+            if( class_exists('WPML_Custom_Columns') ){
+				global $sitepress;
+				$demo = new WPML_Custom_Columns($sitepress);
+				$column_array['icl_translations'] = $demo->get_flags_column();
+			}
+			return $column_array;
 		}
 
 		/**
@@ -288,6 +294,21 @@ if ( ! class_exists( 'WC_Shipping_Methods_Table' ) ) {
 			}
 
 			return $item->post_date;
+		}
+
+        /**
+		 * Output the WPML translation column.
+		 *
+		 * @param object $item
+		 *
+		 * @return mixed WPML translation colum HTML;
+		 * @since 1.0.0
+		 *
+		 */
+        public function column_icl_translations( $item ){
+			global $sitepress;
+			$language_column = new WPML_Custom_Columns($sitepress);
+			return $language_column->add_content_for_posts_management_column( 'icl_translations', $item->ID );
 		}
 
 		/**

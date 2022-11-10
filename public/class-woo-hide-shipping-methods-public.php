@@ -526,7 +526,7 @@ class Woo_Hide_Shipping_Methods_Public
                 
                 }
                 if ( empty($country['product_fees_conditions_values']) ) {
-                    $is_passed['has_fee_based_on_country'] = 'yes';
+                    $is_passed[$key]['has_fee_based_on_country'] = 'yes';
                 }
             }
             
@@ -692,7 +692,7 @@ class Woo_Hide_Shipping_Methods_Public
             }
         }
         $get_tag_all = array_unique( $this->whsma_array_flatten( $tagid ) );
-        foreach ( $tag_array as $tag ) {
+        foreach ( $tag_array as $key => $tag ) {
             if ( 'is_equal_to' === $tag['product_fees_conditions_is'] ) {
                 if ( !empty($tag['product_fees_conditions_values']) ) {
                     foreach ( $tag['product_fees_conditions_values'] as $tag_id ) {
@@ -1016,7 +1016,7 @@ class Woo_Hide_Shipping_Methods_Public
         foreach ( $input as $value ) {
             
             if ( !isset( $value[$columnKey] ) ) {
-                wp_die( sprintf( esc_html_x( 'Key %d does not exist in array', esc_attr( $columnKey ), 'woo-hide-shipping-methods' ) ) );
+                wp_die( sprintf( esc_html__( 'Key %d does not exist in array', 'woo-hide-shipping-methods' ), esc_attr( $columnKey ) ) );
                 return false;
             }
             
@@ -1026,13 +1026,13 @@ class Woo_Hide_Shipping_Methods_Public
             } else {
                 
                 if ( !isset( $value[$indexKey] ) ) {
-                    wp_die( sprintf( esc_html_x( 'Key %d does not exist in array', esc_attr( $indexKey ), 'woo-hide-shipping-methods' ) ) );
+                    wp_die( sprintf( esc_html__( 'Key %d does not exist in array', 'woo-hide-shipping-methods' ), esc_attr( $indexKey ) ) );
                     return false;
                 }
                 
                 
                 if ( !is_scalar( $value[$indexKey] ) ) {
-                    wp_die( sprintf( esc_html_x( 'Key %d does not contain scalar value', esc_attr( $indexKey ), 'woo-hide-shipping-methods' ) ) );
+                    wp_die( sprintf( esc_html__( 'Key %d does not contain scalar value', 'woo-hide-shipping-methods' ), esc_attr( $indexKey ) ) );
                     return false;
                 }
                 
@@ -1103,7 +1103,9 @@ class Woo_Hide_Shipping_Methods_Public
      */
     public function whsm_shipping_match_methods()
     {
+        global  $sitepress ;
         $matched_methods = array();
+        $default_lang = self::$admin_object->whsma_get_default_language_with_sitepress();
         $sm_posts = self::$admin_object->whsma_get_shipping_method();
         
         if ( !empty($sm_posts) ) {
@@ -1155,27 +1157,16 @@ class Woo_Hide_Shipping_Methods_Public
             if ( !empty($available_shipping_methods) ) {
                 $free_local_rates = array();
                 foreach ( $available_shipping_methods as $methods => $details ) {
-                    
                     if ( 'free_shipping' === $details->method_id ) {
                         $free_local_rates[$methods] = $details;
-                        break;
                     }
-                
                 }
-                
-                if ( !empty($free_local_rates) ) {
-                    foreach ( $available_shipping_methods as $methods => $details ) {
-                        
-                        if ( 'local_pickup' === $details->method_id ) {
-                            $free_local_rates[$methods] = $details;
-                            break;
-                        }
-                    
+                foreach ( $available_shipping_methods as $methods => $details ) {
+                    if ( 'local_pickup' === $details->method_id ) {
+                        $free_local_rates[$methods] = $details;
                     }
-                    return $free_local_rates;
                 }
-                
-                return $available_shipping_methods;
+                return ( $free_local_rates ? $free_local_rates : $available_shipping_methods );
             }
         
         } else {

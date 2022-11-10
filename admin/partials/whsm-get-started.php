@@ -7,15 +7,15 @@ if ( !defined( 'ABSPATH' ) ) {
 require_once plugin_dir_path( __FILE__ ) . 'header/plugin-header.php';
 ?>
 <div class="whsm-section-left">
+    <h2>
+        <?php 
+esc_html_e( 'Getting Started', 'woo-hide-shipping-methods' );
+?>
+    </h2>
 	<table class="table-mastersettings table-outer form-table" cellpadding="0" cellspacing="0">
 		<tbody>
 		<tr>
 			<td class="fr-2">
-				<h2>
-					<?php 
-esc_html_e( 'Get Started', 'woo-hide-shipping-methods' );
-?>
-				</h2>
 				<p class="block gettingstarted textgetting"><b><?php 
 esc_html_e( 'Using this plugin you can hide shipping based on below options :-', 'woo-hide-shipping-methods' );
 ?></b></p>
@@ -59,7 +59,7 @@ echo  esc_url( WHSM_PLUGIN_URL . 'admin/images/option-1-3.png' ) ;
 				<p class="block gettingstarted textgetting">
 					<span class='desc_text'>
 						<?php 
-echo  sprintf( wp_kses( __( '<strong>Option 2: </strong>Hide all other shipping method and when "Free Shipping" and "Local Pickup" available on the cart page', 'woo-hide-shipping-methods' ), array(
+echo  sprintf( wp_kses( __( '<strong>Option 2: </strong>Hide all other shipping method and when "Free Shipping" or "Local Pickup" available on the cart page', 'woo-hide-shipping-methods' ), array(
     'strong' => array(),
 ) ) ) ;
 ?>

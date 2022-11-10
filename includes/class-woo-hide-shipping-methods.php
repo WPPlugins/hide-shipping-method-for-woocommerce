@@ -155,6 +155,7 @@ if ( !class_exists( 'Woo_Hide_Shipping_Methods' ) ) {
             $this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'whsma_enqueue_styles' );
             $this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'whsma_enqueue_scripts' );
             $this->loader->add_action( 'admin_menu', $plugin_admin, 'whsma_dot_store_menu_shipping_method_pro' );
+            $this->loader->add_action( 'admin_init', $plugin_admin, 'whsma_register_post_type' );
             $this->loader->add_action( 'wp_ajax_whsma_product_fees_conditions_values_ajax', $plugin_admin, 'whsma_product_fees_conditions_values_ajax' );
             $this->loader->add_action( 'wp_ajax_whsma_product_fees_conditions_values_product_ajax', $plugin_admin, 'whsma_product_fees_conditions_values_product_ajax' );
             $this->loader->add_filter(
@@ -222,9 +223,9 @@ if ( !class_exists( 'Woo_Hide_Shipping_Methods' ) ) {
             $custom_actions = array(
                 'configure' => sprintf( '<a href="%s">%s</a>', esc_url( add_query_arg( array(
                 'page' => 'whsm-start-page',
-            ), admin_url( 'admin.php' ) ) ), __( 'Settings', $this->plugin_name ) ),
-                'docs'      => sprintf( '<a href="%s" target="_blank">%s</a>', esc_url( 'https://docs.thedotstore.com/category/180-premium-plugin-settings' ), __( 'Docs', $this->plugin_name ) ),
-                'support'   => sprintf( '<a href="%s" target="_blank">%s</a>', esc_url( 'thedotstore.com/support' ), __( 'Support', $this->plugin_name ) ),
+            ), admin_url( 'admin.php' ) ) ), __( 'Settings', 'woo-hide-shipping-methods' ) ),
+                'docs'      => sprintf( '<a href="%s" target="_blank">%s</a>', esc_url( 'https://docs.thedotstore.com/category/180-premium-plugin-settings' ), __( 'Docs', 'woo-hide-shipping-methods' ) ),
+                'support'   => sprintf( '<a href="%s" target="_blank">%s</a>', esc_url( 'thedotstore.com/support' ), __( 'Support', 'woo-hide-shipping-methods' ) ),
             );
             // add the links to the front of the actions list
             return array_merge( $custom_actions, $actions );

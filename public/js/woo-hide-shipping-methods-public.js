@@ -30,11 +30,9 @@
 
      */
 
-
-})(jQuery);
-
-jQuery(document).ready(function () {
-    jQuery('body').on('change', 'input[name="payment_method"]', function () {
-        jQuery('body').trigger('update_checkout');
+    $(document).ready(function () {
+        $('body').on('change', 'input[name="payment_method"]', function () {
+            $('body').trigger('update_checkout');
+        });
     });
-});
+})(jQuery);

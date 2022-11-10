@@ -6,7 +6,6 @@ if ( !defined( 'ABSPATH' ) ) {
 }
 $plugin_version = WOO_HIDE_SHIPPING_METHODS_VERSION;
 $version_label = 'Free Version';
-$plugin_name = 'Hide Shipping Method For WooCommerce';
 require_once plugin_dir_path( __FILE__ ) . 'header/plugin-header.php';
 ?>
 
@@ -30,7 +29,7 @@ esc_html_e( 'WooCommerce Plugin', 'woo-hide-shipping-methods' );
 esc_html_e( 'Product Name', 'woo-hide-shipping-methods' );
 ?></td>
                     <td class="fr-2"><?php 
-esc_html_e( $plugin_name, 'woo-hide-shipping-methods' );
+esc_html_e( 'Hide Shipping Method For WooCommerce', 'woo-hide-shipping-methods' );
 ?></td>
                 </tr>
                 <tr>

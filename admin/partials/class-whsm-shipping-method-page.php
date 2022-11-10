@@ -33,15 +33,6 @@ if ( !class_exists( 'WHSM_Shipping_Method_Page' ) ) {
                 'query_var'       => false,
                 'public'          => false,
                 'capability_type' => 'page',
-                'capabilities'    => array(
-                'edit_post'          => 'edit_hide_shipping',
-                'read_post'          => 'read_hide_shipping',
-                'delete_post'        => 'delete_hide_shipping',
-                'edit_posts'         => 'edit_hide_shipping',
-                'edit_others_posts'  => 'edit_hide_shipping',
-                'publish_posts'      => 'edit_hide_shipping',
-                'read_private_posts' => 'edit_hide_shipping',
-            ),
             ) );
         }
         

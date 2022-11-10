@@ -44,7 +44,7 @@ checked( $hide_shipping_option, 'free_local_available' );
 ?>/>
 					<span
 						class="date-time-text format-i18n"><?php 
-esc_html_e( 'Hide all other shipping method and when "Free Shipping" and "Local Pickup" available on the cart page', 'woo-hide-shipping-methods' );
+esc_html_e( 'Hide all other shipping method and when "Free Shipping" or "Local Pickup" available on the cart page', 'woo-hide-shipping-methods' );
 ?></span>
 				</label>
 				<br>

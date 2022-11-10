@@ -7,7 +7,6 @@ if ( !defined( 'ABSPATH' ) ) {
 $plugin_version = WOO_HIDE_SHIPPING_METHODS_VERSION;
 global  $whsm_fs ;
 $version_label = 'Free Version';
-$plugin_name = 'Hide Shipping Method For WooCommerce';
 ?>
 <div id="dotsstoremain">
     <div class="all-pad">
@@ -30,7 +29,7 @@ echo  esc_html( $plugin_version ) ;
                     </div>
                     <div class="plugin-name">
                         <div class="title"><?php 
-esc_html_e( $plugin_name, 'woo-hide-shipping-methods' );
+esc_html_e( 'Hide Shipping Method For WooCommerce', 'woo-hide-shipping-methods' );
 ?></div>
                         <div class="desc"><?php 
 esc_html_e( 'Make free shipping or local pickups work properly for your store by hiding all or a few shipping methods from the cart/checkout page.', 'woo-hide-shipping-methods' );
@@ -93,6 +92,9 @@ $whsm_settings_page = ( isset( $current_tab ) && 'general_setting' === $current_
 $whsm_getting_started = ( isset( $current_tab ) && 'get_started' === $current_tab ? 'active' : '' );
 $whsm_information = ( isset( $current_tab ) && 'quick_info' === $current_tab ? 'active' : '' );
 $whsm_woo_hide_shipping = ( isset( $current_tab ) && 'woo_hide_shipping' === $current_tab ? 'active' : '' );
+if ( whsm_fs()->is__premium_only() && whsm_fs()->can_use_premium_code() ) {
+    $whsm_import_export = ( isset( $current_tab ) && 'whsm_import_export' === $current_tab ? 'active' : '' );
+}
 
 if ( isset( $current_tab ) && 'quick_info' === $current_tab || isset( $current_tab ) && 'get_started' === $current_tab ) {
     $fee_about = 'active';
@@ -149,6 +151,25 @@ if ( isset( $hide_shipping_option ) && 'advance_hide_shipping' === $hide_shippin
     ?></a>
                             </li>
                             <?php 
+}
+
+?>
+                        <?php 
+
+if ( whsm_fs()->is__premium_only() && whsm_fs()->can_use_premium_code() ) {
+    ?>
+                        <li>
+                            <a class="dotstore_plugin <?php 
+    echo  esc_attr( $whsm_import_export ) ;
+    ?>" href="<?php 
+    echo  esc_url( add_query_arg( array(
+        'page' => 'whsm-start-page&tab=whsm_import_export',
+    ), admin_url( 'admin.php' ) ) ) ;
+    ?>"><?php 
+    esc_html_e( 'Import / Export', 'woo-hide-shipping-methods' );
+    ?></a>
+                        </li>
+                        <?php 
 }
 
 ?>
@@ -209,3 +230,5 @@ esc_html_e( 'Contact Support', 'woo-hide-shipping-methods' );
                 </nav>
             </div>
         </header>
+        <div class="dots-settings-inner-main">
+            <div class="dots-settings-left-side">

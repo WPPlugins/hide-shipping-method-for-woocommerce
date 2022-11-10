@@ -53,6 +53,11 @@ require_once( dirname( __FILE__ ) . '/class-whsm-shipping-method-page.php' );
 				$shipping_method_obj = new WHSM_Shipping_Method_Page();
 				$shipping_method_obj->whsmsmp_sz_output();
 				break;
+            case 'whsm_import_export':
+                if ( whsm_fs()->is__premium_only() && whsm_fs()->can_use_premium_code() ) {
+                    require_once( dirname( __FILE__ ) . '/whsm-import-export.php' );
+                }
+				break;
 			default:
 				require_once( dirname( __FILE__ ) . '/whsm-general-setting.php' );
 				break;
