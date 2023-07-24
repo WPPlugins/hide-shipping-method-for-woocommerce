@@ -3,11 +3,11 @@ Plugin URI: https://www.thedotstore.com/hide-shipping-method-for-woocommerce
 Author: Thedotstore
 Author URI: https://www.thedotstore.com/
 Contributors: dots, jitendrabanjara1991, jariwalasagar
-Stable tag: 1.3.2
+Stable tag: 1.3.3
 Tags: free shipping, hide shipping method, free shipping, local pickup, WooCommerce
 Requires PHP: 5.3
 Requires at least: 5.0
-Tested up to: 6.0.1
+Tested up to: 6.2.2
 Donate link: https://www.thedotstore.com/
 Copyright: (c) 2015-2019 Thedotstore all rights reserved (support@thedotstore.com)
 Here is a short description of the plugin.  This should be no more than 150 characters. No markup here.
@@ -127,12 +127,10 @@ In the search field type Hide Shipping Method For WooCommerce and click Search P
 2. Activate the plugin in your WordPress admin area.
 
 == Screenshots ==
-1.
-2.
-3.
-4.
-5.
-6.
+1. Hide WooCommerce Shipping Methods when Free Shipping is available
+2. Hide WooCommerce Shipping Methods - General Setting
+3. Hide WooCommerce Shipping Methods - Rules List
+4. Hide WooCommerce Shipping Methods - Edit Rule
 
 == Frequently Asked Questions ==
 
@@ -165,6 +163,11 @@ Yes, you can set by its slug. Kindly please <a href ="https://ibb.co/P50C70x">cl
 Automatic updates should work great for you.  As always, though, we recommend backing up your site prior to making any updates just to be sure nothing goes wrong.
 
 == Changelog ==
+= 1.3.3 - 24-07-2023 =
+* [Enhancement] Quick fix related to the Cross Site Scripting (XSS) vulnerability
+* [Enhancement] Compatible with WooCommerce 7.9.x
+* [Enhancement] Compatible with WordPress 6.2.x
+
 = 1.3.2 - 13-07-2022 =
 * Fixed — Too much product slow down rule page to open
 * Fixed — Time-specific PM/AM issues have been fixed
@@ -188,10 +191,8 @@ Automatic updates should work great for you.  As always, though, we recommend ba
 
 = 1.2.0 - 25-01-2022 =
 * Compatible with <a href="https://wordpress.org/plugins/flexible-shipping/" target="_blank">Table Rate Shipping Method for WooCommerce</a>
-* Compatible with <a href="https://wordpress.org/plugins/elex-usps-shipping-method/" target="_blank">ELEX WooCommerce USPS Shipping Method</a>
 * Compatible with <a href="https://wordpress.org/plugins/ecpay-logistics-for-woocommerce/" target="_blank">ECPay Logistics for WooCommerce</a>
 * Compatible with <a href="https://wordpress.org/plugins/australian-post-woocommerce-extension/" target="_blank">Australia Post WooCommerce Extension</a>
-* Compatible with <a href="https://wordpress.org/plugins/estonian-shipping-methods-for-woocommerce/" target="_blank">Estonian Shipping Methods for WooCommerce</a>
 * Compatible with <a href="https://wordpress.org/plugins/wc-vendors/" target="_blank">WC Vendors Marketplace</a>
 * Compatible with <a href="https://wordpress.org/plugins/woo-extra-flat-rate/" target="_blank">Flat Rate Shipping Plugin For WooCommerce</a>
 * Compatible with <a href="https://wordpress.org/plugins/woocommerce-advanced-free-shipping/" target="_blank">WooCommerce Advanced Free Shipping</a>
