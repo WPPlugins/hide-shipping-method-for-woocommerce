@@ -6,16 +6,18 @@ if ( !defined( 'ABSPATH' ) ) {
 }
 wp_nonce_field( 'whsm_save_general_setting_action', 'whsm_save_general_setting' );
 $hide_shipping_option = get_option( 'hide_shipping_option' );
-$chk_enable_logging = get_option( 'chk_enable_logging' );
 $whsm_hide_shipping_cart = get_option( 'whsm_hide_shipping_cart' );
 $hide_shipping_method_list = get_option( 'hide_shipping_method_list' );
-$chk_enable_logging_checked = ( !empty($chk_enable_logging) && 'on' === $chk_enable_logging || empty($chk_enable_logging) ? 'checked' : '' );
 $whsm_hide_shipping_cart_checked = ( !empty($whsm_hide_shipping_cart) && 'on' === $whsm_hide_shipping_cart ? 'checked' : '' );
 $whsm_admin_object = new Woo_Hide_Shipping_Methods_Admin( '', '' );
+$allowed_tooltip_html = wp_kses_allowed_html( 'post' )['span'];
 require_once plugin_dir_path( __FILE__ ) . 'header/plugin-header.php';
 ?>
 <div class="whsm-section-left">
-	<table class="table-mastersettings table-outer form-table" cellpadding="0" cellspacing="0">
+	<h2><?php 
+esc_html_e( 'General Settings', 'woo-hide-shipping-methods' );
+?></h2>
+	<table class="table-mastersettings whsm-general-settings-tbl table-outer form-table whsm-main-table res-cl" cellpadding="0" cellspacing="0">
 		<tbody>
 		<tr valign="top" id="combine_default_shipping_with_forceall_td">
 			<th scope="row">
@@ -55,10 +57,8 @@ esc_html_e( 'Hide all other shipping method and when "Free Shipping" or "Local P
 							       value="other_shipping_hide" disabled="disabled"/>
 							<span
 								class="date-time-text format-i18n"><?php 
-esc_html_e( 'Hide specific shipping method when "Free Shipping" available on the cart page - ', 'woo-hide-shipping-methods' );
-?><span class="in-pro"><?php 
-esc_html_e( 'Available in pro', 'woo-hide-shipping-methods' );
-?></span></span>
+esc_html_e( 'Hide specific shipping method when "Free Shipping" available on the cart page', 'woo-hide-shipping-methods' );
+?><span class="whsm-pro-label"></span></span>
 						</label>
 						<br>
 						<?php 
@@ -72,37 +72,23 @@ checked( $hide_shipping_option, 'advance_hide_shipping' );
 						class="date-time-text format-i18n"><?php 
 esc_html_e( 'Conditional Hide shipping method Rules', 'woo-hide-shipping-methods' );
 ?></span>
-				</label>
-				<p class="description">
 					<?php 
-$html = sprintf( '%s<br>%s', esc_html__( 'With this option, you can create conditional hide shipping method rules as your business needs', 'woo-hide-shipping-methods' ), esc_html__( 'After settings saved, new manu will display - Manage Conditional Hide Shipping Rules', 'woo-hide-shipping-methods' ) );
-echo  wp_kses_post( $html ) ;
+$html = sprintf( '%s<br>%s', esc_html__( 'With this option, you can create conditional hide shipping method rules based on your business needs.', 'woo-hide-shipping-methods' ), esc_html__( 'After saving the settings, a new menu will appear called "Manage Rules".', 'woo-hide-shipping-methods' ) );
 ?>
-				</p>
-			</td>
-		</tr>
-		<?php 
-?>
-		<tr valign="top" id="enable_logging">
-			<th scope="row">
-				<label for="table-whattodo">
 					<?php 
-esc_html_e( 'Enable Logging', 'woo-hide-shipping-methods' );
+echo  wp_kses( wc_help_tip( $html ), array(
+    'span' => $allowed_tooltip_html,
+) ) ;
 ?>
 				</label>
-			</th>
-			<td>
-				<input type="checkbox" name="chk_enable_logging" id="chk_enable_logging"
-				       value="on" <?php 
-echo  esc_attr( $chk_enable_logging_checked ) ;
-?>>
+				
 			</td>
 		</tr>
 		<tr valign="top" id="hide_shipping_cart">
 			<th scope="row">
 				<label for="whsm_hide_shipping_cart">
 					<?php 
-esc_html_e( 'Want to hide all shipping methods from cart page?', 'woo-hide-shipping-methods' );
+esc_html_e( 'Hide all shipping methods?', 'woo-hide-shipping-methods' );
 ?>
 				</label>
 			</th>
@@ -111,6 +97,16 @@ esc_html_e( 'Want to hide all shipping methods from cart page?', 'woo-hide-shipp
 				       value="off" <?php 
 echo  esc_attr( $whsm_hide_shipping_cart_checked ) ;
 ?>>
+				<p class="description" style="display: none;">
+					<?php 
+$html = esc_html__( 'Enabling this option will hide all shipping methods from the cart page.', 'woo-hide-shipping-methods' );
+?>
+				</p>
+				<?php 
+echo  wp_kses( wc_help_tip( $html ), array(
+    'span' => $allowed_tooltip_html,
+) ) ;
+?>
 			</td>
 		</tr>
 		</tbody>
@@ -122,5 +118,7 @@ esc_attr_e( 'Save Settings', 'woo-hide-shipping-methods' );
 ?>">
 	</p>
 </div>
-<?php 
-require_once plugin_dir_path( __FILE__ ) . 'header/plugin-sidebar.php';
+</div>
+</div>
+</div>
+</div>

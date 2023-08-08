@@ -58,7 +58,6 @@ if ( !class_exists( 'Woo_Hide_Shipping_Methods' ) ) {
          * @var      string    $version    The current version of the plugin.
          */
         protected  $version ;
-        const  WCPFC_VERSION = WOO_HIDE_SHIPPING_METHODS_VERSION ;
         /**
          * Define the core functionality of the plugin.
          *
@@ -150,14 +149,21 @@ if ( !class_exists( 'Woo_Hide_Shipping_Methods' ) ) {
          */
         private function define_admin_hooks()
         {
-            $page = filter_input( INPUT_GET, 'page', FILTER_SANITIZE_STRING );
+            $page = filter_input( INPUT_GET, 'page', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
             $plugin_admin = new Woo_Hide_Shipping_Methods_Admin( $this->get_plugin_name(), $this->get_version() );
             $this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'whsma_enqueue_styles' );
             $this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'whsma_enqueue_scripts' );
             $this->loader->add_action( 'admin_menu', $plugin_admin, 'whsma_dot_store_menu_shipping_method_pro' );
-            $this->loader->add_action( 'admin_init', $plugin_admin, 'whsma_register_post_type' );
+            $this->loader->add_action( 'admin_head', $plugin_admin, 'whsma_remove_admin_submenus' );
+            $this->loader->add_action(
+                'admin_init',
+                $plugin_admin,
+                'whsma_register_post_type',
+                0
+            );
             $this->loader->add_action( 'wp_ajax_whsma_product_fees_conditions_values_ajax', $plugin_admin, 'whsma_product_fees_conditions_values_ajax' );
             $this->loader->add_action( 'wp_ajax_whsma_product_fees_conditions_values_product_ajax', $plugin_admin, 'whsma_product_fees_conditions_values_product_ajax' );
+            $this->loader->add_action( 'wp_ajax_whsm_change_status_from_list_section', $plugin_admin, 'whsm_change_status_from_list_section' );
             $this->loader->add_filter(
                 'set-screen-option',
                 $plugin_admin,
@@ -167,8 +173,10 @@ if ( !class_exists( 'Woo_Hide_Shipping_Methods' ) ) {
             );
             $this->loader->add_filter( 'admin_body_class', $plugin_admin, 'whsma_admin_body_class' );
             if ( !empty($page) && false !== strpos( $page, 'whsm' ) ) {
-                $this->loader->add_filter( 'admin_footer_text', $plugin_admin, 'whsma_pro_admin_footer_review' );
+                $this->loader->add_filter( 'admin_footer_text', $plugin_admin, 'whsma_admin_footer_review' );
             }
+            $this->loader->add_action( 'wp_ajax_whsm_plugin_setup_wizard_submit', $plugin_admin, 'whsm_plugin_setup_wizard_submit' );
+            $this->loader->add_action( 'admin_init', $plugin_admin, 'whsm_send_wizard_data_after_plugin_activation' );
         }
         
         /**
@@ -191,7 +199,6 @@ if ( !class_exists( 'Woo_Hide_Shipping_Methods' ) ) {
                 10,
                 2
             );
-            // $this->loader->add_action('woocommerce_cart_calculate_fees', $plugin_public, 'whsmp_conditional_fee_add_to_cart');
             $this->loader->add_filter(
                 'woocommerce_shipping_packages',
                 $plugin_public,

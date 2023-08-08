@@ -36,12 +36,29 @@ class Woo_Hide_Shipping_Methods_Activator {
     public static function activate() {
         set_transient('_welcome_screen_whsm_mode_activation_redirect_data', true, 30);
         add_option('whsm_version', WOO_HIDE_SHIPPING_METHODS_VERSION);
+        $hide_shipping_option = get_option( 'hide_shipping_option' );
 
-        if (!in_array('woocommerce/woocommerce.php', apply_filters('active_plugins', get_option('active_plugins')), true) && !is_plugin_active_for_network('woocommerce/woocommerce.php')) {
-            wp_die("<strong>Hide Shipping Method For WooCommerce</strong> plugin requires <strong>WooCommerce</strong>. Return to <a href='" . esc_url(get_admin_url(null, 'plugins.php')) . "'>Plugins page</a>.");
-        } else {
-            update_option('chk_enable_logging', 'on');
-	        update_option( 'hide_shipping_option', 'free_shipping_available' );
-        }
+        $active_plugins = get_option( 'active_plugins', array() );        
+		if ( is_multisite() ) {
+            $network_active_plugins = get_site_option( 'active_sitewide_plugins', array() );
+			$active_plugins = array_merge( $active_plugins, array_keys( $network_active_plugins ) );
+			$active_plugins = array_unique( $active_plugins );
+			
+            if ( !in_array( 'woocommerce/woocommerce.php', apply_filters( 'active_plugins', $active_plugins ), true ) ) {
+                wp_die("<strong>Hide Shipping Method For WooCommerce</strong> plugin requires <strong>WooCommerce</strong>. Return to <a href='" . esc_url(get_admin_url(null, 'plugins.php')) . "'>Plugins page</a>.");
+			} else {
+                if ( empty( $hide_shipping_option ) ){
+                    update_option( 'hide_shipping_option', 'free_shipping_available' );
+                }
+            }
+		} else {
+			if ( ! in_array( 'woocommerce/woocommerce.php', apply_filters( 'active_plugins', get_option( 'active_plugins' ) ), true ) ) {
+				wp_die("<strong>Hide Shipping Method For WooCommerce</strong> plugin requires <strong>WooCommerce</strong>. Return to <a href='" . esc_url(get_admin_url(null, 'plugins.php')) . "'>Plugins page</a>.");
+			} else {
+                if ( empty( $hide_shipping_option ) ){
+                    update_option( 'hide_shipping_option', 'free_shipping_available' );
+                }
+            }
+		}
     }
 }

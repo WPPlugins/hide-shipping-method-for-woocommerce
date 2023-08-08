@@ -3,11 +3,12 @@ Plugin URI: https://www.thedotstore.com/hide-shipping-method-for-woocommerce
 Author: Thedotstore
 Author URI: https://www.thedotstore.com/
 Contributors: dots, jitendrabanjara1991, jariwalasagar
-Stable tag: 1.3.3
+Stable tag: 1.4.0
 Tags: free shipping, hide shipping method, free shipping, local pickup, WooCommerce
 Requires PHP: 5.3
 Requires at least: 5.0
 Tested up to: 6.2.2
+WC tested up to: 7.9.0
 Donate link: https://www.thedotstore.com/
 Copyright: (c) 2015-2019 Thedotstore all rights reserved (support@thedotstore.com)
 Here is a short description of the plugin.  This should be no more than 150 characters. No markup here.
@@ -163,6 +164,18 @@ Yes, you can set by its slug. Kindly please <a href ="https://ibb.co/P50C70x">cl
 Automatic updates should work great for you.  As always, though, we recommend backing up your site prior to making any updates just to be sure nothing goes wrong.
 
 == Changelog ==
+= 1.4.0 - 08-08-2023 =
+* [Enhancement] Added a toggle button on the listing page to change the rule status
+* [Enhancement] Added option in the "Screen Options" to hide/show rules listing columns
+* [Enhancement] Allowed to select shipping methods of the default or optional zone
+* [Enhancement] Plugin UI enhancement
+* [Enhancement] Introduced plugin setup wizard
+* [Enhancement] Added free user upgrade dashboard
+* [Enhancement] Plugin compatibility with WooCommerce High-Performance Order Storage (HPOS)
+* [Enhancement] Plugin compatibility with PHP 8.1.x
+* [Enhancement] Compatible with WooCommerce 7.9.x
+* [Enhancement] Compatible with WordPress 6.2.x
+
 = 1.3.3 - 24-07-2023 =
 * [Enhancement] Quick fix related to the Cross Site Scripting (XSS) vulnerability
 * [Enhancement] Compatible with WooCommerce 7.9.x

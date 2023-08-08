@@ -18,25 +18,6 @@ if ( !class_exists( 'WHSM_Shipping_Method_Page' ) ) {
         const  post_type = 'wc_whsm' ;
         private static  $admin_object = null ;
         /**
-         * Register post type
-         *
-         * @since 3.5
-         */
-        public static function whsmsmp_register_post_type()
-        {
-            register_post_type( self::post_type, array(
-                'labels'          => array(
-                'name'          => __( 'Hide Shipping For WooCommerce', 'woo-hide-shipping-methods' ),
-                'singular_name' => __( 'Hide Shipping For WooCommerce', 'woo-hide-shipping-methods' ),
-            ),
-                'rewrite'         => false,
-                'query_var'       => false,
-                'public'          => false,
-                'capability_type' => 'page',
-            ) );
-        }
-        
-        /**
          * Display output
          *
          * @since 3.5
@@ -55,12 +36,12 @@ if ( !class_exists( 'WHSM_Shipping_Method_Page' ) ) {
         public static function whsmsmp_sz_output()
         {
             self::$admin_object = new Woo_Hide_Shipping_Methods_Admin( '', '' );
-            $action = filter_input( INPUT_GET, 'action', FILTER_SANITIZE_STRING );
+            $action = filter_input( INPUT_GET, 'action', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
             $post_id_request = filter_input( INPUT_GET, 'post', FILTER_SANITIZE_NUMBER_INT );
-            $cust_nonce = filter_input( INPUT_GET, 'cust_nonce', FILTER_SANITIZE_STRING );
-            $get_whsm_add = filter_input( INPUT_GET, '_wpnonce', FILTER_SANITIZE_STRING );
-            $get_tab = filter_input( INPUT_GET, 'tab', FILTER_SANITIZE_STRING );
-            $message = filter_input( INPUT_GET, 'message', FILTER_SANITIZE_STRING );
+            $cust_nonce = filter_input( INPUT_GET, 'cust_nonce', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
+            $get_whsm_add = filter_input( INPUT_GET, '_wpnonce', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
+            $get_tab = filter_input( INPUT_GET, 'tab', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
+            $message = filter_input( INPUT_GET, 'message', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
             
             if ( isset( $action ) && !empty($action) ) {
                 
@@ -122,8 +103,8 @@ if ( !class_exists( 'WHSM_Shipping_Method_Page' ) ) {
          */
         public static function whsmsmp_sz_delete_method( $id )
         {
-            $cust_nonce = filter_input( INPUT_GET, 'cust_nonce', FILTER_SANITIZE_STRING );
-            $get_tab = filter_input( INPUT_GET, 'tab', FILTER_SANITIZE_STRING );
+            $cust_nonce = filter_input( INPUT_GET, 'cust_nonce', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
+            $get_tab = filter_input( INPUT_GET, 'tab', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
             $getnonce = wp_verify_nonce( $cust_nonce, 'del_' . $id );
             
             if ( isset( $getnonce ) && 1 === $getnonce ) {
@@ -151,10 +132,10 @@ if ( !class_exists( 'WHSM_Shipping_Method_Page' ) ) {
          * @since    1.0.0
          *
          */
-        public function whsmsmp_sz_duplicate_method( $id )
+        public static function whsmsmp_sz_duplicate_method( $id )
         {
-            $cust_nonce = filter_input( INPUT_GET, 'cust_nonce', FILTER_SANITIZE_STRING );
-            $get_tab = filter_input( INPUT_GET, 'tab', FILTER_SANITIZE_STRING );
+            $cust_nonce = filter_input( INPUT_GET, 'cust_nonce', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
+            $get_tab = filter_input( INPUT_GET, 'tab', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
             $getnonce = wp_verify_nonce( $cust_nonce, 'duplicate_' . $id );
             $whsm_add = wp_create_nonce( 'whsm_add' );
             $post_id = ( isset( $id ) ? absint( $id ) : '' );
@@ -256,18 +237,18 @@ if ( !class_exists( 'WHSM_Shipping_Method_Page' ) ) {
         private static function whsmsmp_sz_save_method( $method_id = 0 )
         {
             global  $sitepress ;
-            $action = filter_input( INPUT_GET, 'action', FILTER_SANITIZE_STRING );
-            $get_tab = filter_input( INPUT_GET, 'tab', FILTER_SANITIZE_STRING );
-            $whsm_save = filter_input( INPUT_POST, 'whsm_save', FILTER_SANITIZE_STRING );
-            $woocommerce_save_method_nonce = filter_input( INPUT_POST, 'woocommerce_save_method_nonce', FILTER_SANITIZE_STRING );
+            $action = filter_input( INPUT_GET, 'action', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
+            $get_tab = filter_input( INPUT_GET, 'tab', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
+            $whsm_save = filter_input( INPUT_POST, 'whsm_save', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
+            $woocommerce_save_method_nonce = filter_input( INPUT_POST, 'woocommerce_save_method_nonce', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
             if ( isset( $action ) && !empty($action) ) {
                 
                 if ( isset( $whsm_save ) ) {
                     if ( empty($woocommerce_save_method_nonce) || !wp_verify_nonce( sanitize_text_field( $woocommerce_save_method_nonce ), 'woocommerce_save_method' ) ) {
                         self::$admin_object->whsma_updated_message( 'nonce_check', $get_tab, '' );
                     }
-                    $sm_status = filter_input( INPUT_POST, 'sm_status', FILTER_SANITIZE_STRING );
-                    $fee_settings_product_fee_title = filter_input( INPUT_POST, 'fee_settings_product_fee_title', FILTER_SANITIZE_STRING );
+                    $sm_status = filter_input( INPUT_POST, 'sm_status', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
+                    $fee_settings_product_fee_title = filter_input( INPUT_POST, 'fee_settings_product_fee_title', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
                     $shipping_method_count = self::whsmsmp_sm_count_method();
                     settype( $method_id, 'integer' );
                     
@@ -304,25 +285,25 @@ if ( !class_exists( 'WHSM_Shipping_Method_Page' ) ) {
                             $fees = filter_input(
                                 INPUT_POST,
                                 'fees',
-                                FILTER_SANITIZE_STRING,
+                                FILTER_SANITIZE_FULL_SPECIAL_CHARS,
                                 FILTER_REQUIRE_ARRAY
                             );
                             $get_condition_key = filter_input(
                                 INPUT_POST,
                                 'condition_key',
-                                FILTER_SANITIZE_STRING,
+                                FILTER_SANITIZE_FULL_SPECIAL_CHARS,
                                 FILTER_REQUIRE_ARRAY
                             );
                             $shipping_method_list = filter_input(
                                 INPUT_POST,
                                 'shipping_method_list',
-                                FILTER_SANITIZE_STRING,
+                                FILTER_SANITIZE_FULL_SPECIAL_CHARS,
                                 FILTER_REQUIRE_ARRAY
                             );
                             $get_cost_rule_match = filter_input(
                                 INPUT_POST,
                                 'cost_rule_match',
-                                FILTER_SANITIZE_STRING,
+                                FILTER_SANITIZE_FULL_SPECIAL_CHARS,
                                 FILTER_REQUIRE_ARRAY
                             );
                             $cost_rule_match = ( isset( $get_cost_rule_match ) ? array_map( 'sanitize_text_field', $get_cost_rule_match ) : array() );
@@ -466,17 +447,17 @@ if ( !class_exists( 'WHSM_Shipping_Method_Page' ) ) {
 			<div class="whsm-section-left">
 	            <h1 class="wp-heading-inline">
 					<?php 
-            echo  esc_html( __( 'Conditional Hide Shipping Method Rules', 'woo-hide-shipping-methods' ) ) ;
+            echo  esc_html( __( 'Hide Shipping Rules', 'woo-hide-shipping-methods' ) ) ;
             ?>
 	            </h1>
 	            <a href="<?php 
             echo  esc_url( $link ) ;
             ?>"
-	               class="page-title-action"><?php 
+	               class="page-title-action dots-btn-with-brand-color"><?php 
             echo  esc_html__( 'Add New', 'woo-hide-shipping-methods' ) ;
             ?></a>
 				<?php 
-            $request_s = filter_input( INPUT_POST, 's', FILTER_SANITIZE_STRING );
+            $request_s = filter_input( INPUT_GET, 's', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
             if ( isset( $request_s ) && !empty($request_s) ) {
                 echo  sprintf( '<span class="subtitle">' . esc_html__( 'Search results for &#8220;%s&#8221;', 'woo-hide-shipping-methods' ) . '</span>', esc_html( $request_s ) ) ;
             }
@@ -485,13 +466,15 @@ if ( !class_exists( 'WHSM_Shipping_Method_Page' ) ) {
             $WC_Shipping_Methods_Table = new WC_Shipping_Methods_Table();
             $WC_Shipping_Methods_Table->process_bulk_action();
             $WC_Shipping_Methods_Table->prepare_items();
-            $WC_Shipping_Methods_Table->search_box( esc_html__( 'Search Hide Shipping Rule', 'woo-hide-shipping-methods' ), 'whsm-shipping' );
+            $WC_Shipping_Methods_Table->search_box( esc_html__( 'Search', 'woo-hide-shipping-methods' ), 'whsm-shipping' );
             $WC_Shipping_Methods_Table->display();
             ?>
 			</div>
-
+			</div>
+			</div>
+			</div>
+			</div>
 			<?php 
-            require_once plugin_dir_path( __FILE__ ) . 'header/plugin-sidebar.php';
         }
         
         /**

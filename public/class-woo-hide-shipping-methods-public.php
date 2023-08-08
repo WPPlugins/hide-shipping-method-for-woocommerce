@@ -77,7 +77,6 @@ class Woo_Hide_Shipping_Methods_Public
          * between the defined hooks and the functions defined in this
          * class.
          */
-        
         if ( function_exists( 'is_cart' ) && is_cart() || function_exists( 'is_checkout' ) && is_checkout() ) {
             wp_enqueue_style(
                 $this->plugin_name,
@@ -86,14 +85,7 @@ class Woo_Hide_Shipping_Methods_Public
                 $this->version,
                 'all'
             );
-            wp_enqueue_style(
-                'font-awesome-min',
-                plugin_dir_url( __FILE__ ) . 'css/font-awesome.min.css',
-                array(),
-                $this->version
-            );
         }
-    
     }
     
     /**
@@ -227,25 +219,8 @@ class Woo_Hide_Shipping_Methods_Public
             }
         }
         $variation_cart_products_array = array();
-        $variation_cart_product = $this->whsma_fee_array_column_public( $cart_array, 'variation' );
-        if ( isset( $variation_cart_product ) && !empty($variation_cart_product) ) {
-            foreach ( $variation_cart_product as $cart_product_id ) {
-                
-                if ( !empty($sitepress) ) {
-                    $variation_cart_products_array[] = apply_filters(
-                        'wpml_object_id',
-                        $cart_product_id,
-                        'product',
-                        true,
-                        $default_lang
-                    );
-                } else {
-                    foreach ( $cart_product_id as $v ) {
-                        $variation_cart_products_array[] = $v;
-                    }
-                }
-            
-            }
+        if ( whsm_fs()->is__premium_only() && whsm_fs()->can_use_premium_code() ) {
+            $variation_cart_products_array = $this->whsma_get_var_name__premium_only( $sitepress, $default_lang );
         }
         $sm_status = get_post_status( $sm_post_data );
         if ( isset( $sm_status ) && 'publish' !== $sm_status ) {
@@ -374,7 +349,6 @@ class Woo_Hide_Shipping_Methods_Public
                 
                 if ( is_array( $cart_total_array ) && isset( $cart_total_array ) && !empty($cart_total_array) && !empty($cart_product_ids_array) ) {
                     $cart_total_before_passed = $this->whsma_match_cart_subtotal_before_discount_rule( $wc_curr_version, $cart_total_array, $general_rule_match );
-                    // if ( in_array( 'yes', $cart_total_before_passed, true ) ) {
                     
                     if ( 'yes' === $cart_total_before_passed ) {
                         $is_passed['has_fee_based_on_cart_total_before'] = 'yes';
@@ -553,7 +527,6 @@ class Woo_Hide_Shipping_Methods_Public
      * @param array $product_array
      *
      * @return array $is_passed
-     * @uses     whsma_fee_array_column_public()
      *
      * @since    1.0.0
      *
@@ -609,7 +582,6 @@ class Woo_Hide_Shipping_Methods_Public
      *
      * @since    1.0.0
      *
-     * @uses     whsma_fee_array_column_public()
      * @uses     WC_Product class
      */
     public function whsma_match_category_rule( $cart_product_ids_array, $category_array, $general_rule_match )
@@ -676,7 +648,6 @@ class Woo_Hide_Shipping_Methods_Public
      *
      * @since    1.0.0
      *
-     * @uses     whsma_fee_array_column_public()
      * @uses     WC_Product class
      */
     public function whsma_match_tag_rule( $cart_product_ids_array, $tag_array, $general_rule_match )
@@ -732,6 +703,572 @@ class Woo_Hide_Shipping_Methods_Public
     }
     
     /**
+     * Count qty for product based and cart based when apply per qty option is on. This rule will apply when advance pricing rule will disable
+     *
+     * @param array  $cart_array
+     * @param int    $products_based_qty
+     * @param float  $products_based_subtotal
+     * @param string $sitepress
+     * @param string $default_lang
+     *
+     * @return array $products_based_qty, $products_based_subtotal
+     * @since 1.3.3
+     *
+     * @uses  get_post_meta()
+     * @uses  get_post()
+     * @uses  get_terms()
+     *
+     */
+    public function whsma_fees_per_qty_on_ap_rules_off(
+        $cart_product_ids_array,
+        $cart_array,
+        $product_qty_array,
+        $get_condition_array
+    )
+    {
+        global  $sitepress ;
+        $productFeesArray = $get_condition_array;
+        $all_rule_check = array();
+        $products_based_qty = 0;
+        $products_based_subtotal = 0;
+        $default_lang = self::$admin_object->whsma_get_default_language_with_sitepress();
+        if ( !empty($productFeesArray) ) {
+            foreach ( $productFeesArray as $condition ) {
+                
+                if ( array_search( 'product', $condition, true ) ) {
+                    $condition['product_fees_conditions_values'] = array_map( 'intval', $condition['product_fees_conditions_values'] );
+                    $site_product_id = '';
+                    $cart_final_products_array = array();
+                    // Product Condition Start
+                    
+                    if ( 'is_equal_to' === $condition['product_fees_conditions_is'] ) {
+                        if ( !empty($condition['product_fees_conditions_values']) ) {
+                            foreach ( $cart_array as $value ) {
+                                
+                                if ( !empty($value['variation_id']) && 0 !== $value['variation_id'] ) {
+                                    $product_id_lan = $value['variation_id'];
+                                } else {
+                                    $product_id_lan = $value['product_id'];
+                                }
+                                
+                                $_product = wc_get_product( $product_id_lan );
+                                $line_item_subtotal = (double) $value['line_subtotal'] + (double) $value['line_subtotal_tax'];
+                                
+                                if ( !empty($sitepress) ) {
+                                    $site_product_id = apply_filters(
+                                        'wpml_object_id',
+                                        $product_id_lan,
+                                        'product',
+                                        true,
+                                        $default_lang
+                                    );
+                                } else {
+                                    $site_product_id = $product_id_lan;
+                                }
+                                
+                                
+                                if ( !$_product->is_virtual( 'yes' ) && false === strpos( $_product->get_type(), 'bundle' ) ) {
+                                    
+                                    if ( in_array( $site_product_id, $condition['product_fees_conditions_values'], true ) ) {
+                                        $prod_qty = ( $value['quantity'] ? $value['quantity'] : 0 );
+                                        
+                                        if ( array_key_exists( $site_product_id, $cart_final_products_array ) ) {
+                                            $product_data_explode = explode( "||", $cart_final_products_array[$site_product_id] );
+                                            $cart_product_qty = json_decode( $product_data_explode[0] );
+                                            $prod_qty += $cart_product_qty;
+                                        }
+                                        
+                                        $cart_final_products_array[$site_product_id] = $prod_qty . "||" . $line_item_subtotal;
+                                    }
+                                
+                                } else {
+                                    
+                                    if ( false !== strpos( $_product->get_type(), 'bundle' ) ) {
+                                        $prod_qty = 0;
+                                        $cart_final_products_array[$site_product_id] = $prod_qty . "||" . $line_item_subtotal;
+                                    }
+                                
+                                }
+                            
+                            }
+                        }
+                    } elseif ( 'not_in' === $condition['product_fees_conditions_is'] ) {
+                        if ( !empty($condition['product_fees_conditions_values']) ) {
+                            foreach ( $cart_array as $value ) {
+                                
+                                if ( !empty($value['variation_id']) && 0 !== $value['variation_id'] ) {
+                                    $product_id_lan = $value['variation_id'];
+                                } else {
+                                    $product_id_lan = $value['product_id'];
+                                }
+                                
+                                $_product = wc_get_product( $product_id_lan );
+                                $line_item_subtotal = (double) $value['line_subtotal'] + (double) $value['line_subtotal_tax'];
+                                
+                                if ( !empty($sitepress) ) {
+                                    $site_product_id = apply_filters(
+                                        'wpml_object_id',
+                                        $product_id_lan,
+                                        'product',
+                                        true,
+                                        $default_lang
+                                    );
+                                } else {
+                                    $site_product_id = $product_id_lan;
+                                }
+                                
+                                
+                                if ( !$_product->is_virtual( 'yes' ) && false === strpos( $_product->get_type(), 'bundle' ) ) {
+                                    
+                                    if ( !in_array( $site_product_id, $condition['product_fees_conditions_values'], true ) ) {
+                                        $prod_qty = ( $value['quantity'] ? $value['quantity'] : 0 );
+                                        
+                                        if ( array_key_exists( $site_product_id, $cart_final_products_array ) ) {
+                                            $product_data_explode = explode( "||", $cart_final_products_array[$site_product_id] );
+                                            $cart_product_qty = json_decode( $product_data_explode[0] );
+                                            $prod_qty += $cart_product_qty;
+                                        }
+                                        
+                                        $cart_final_products_array[$product_id_lan] = $prod_qty . "||" . $line_item_subtotal;
+                                    }
+                                
+                                } else {
+                                    
+                                    if ( false !== strpos( $_product->get_type(), 'bundle' ) ) {
+                                        $prod_qty = 0;
+                                        $cart_final_products_array[$site_product_id] = $prod_qty . "||" . $line_item_subtotal;
+                                    }
+                                
+                                }
+                            
+                            }
+                        }
+                    }
+                    
+                    if ( !empty($cart_final_products_array) ) {
+                        foreach ( $cart_final_products_array as $prd_id => $cart_item ) {
+                            $cart_item_explode = explode( "||", $cart_item );
+                            $all_rule_check[$prd_id]['qty'] = $cart_item_explode[0];
+                            $all_rule_check[$prd_id]['subtotal'] = $cart_item_explode[1];
+                        }
+                    }
+                    // Product Condition End
+                }
+                
+                
+                if ( array_search( 'variableproduct', $condition, true ) ) {
+                    $site_product_id = '';
+                    $cart_final_var_products_array = array();
+                    $condition['product_fees_conditions_values'] = array_map( 'intval', $condition['product_fees_conditions_values'] );
+                    // Variable Product Condition Start
+                    
+                    if ( 'is_equal_to' === $condition['product_fees_conditions_is'] ) {
+                        if ( !empty($condition['product_fees_conditions_values']) ) {
+                            foreach ( $cart_array as $value ) {
+                                
+                                if ( !empty($value['variation_id']) && 0 !== $value['variation_id'] ) {
+                                    $product_id_lan = $value['variation_id'];
+                                } else {
+                                    $product_id_lan = $value['product_id'];
+                                }
+                                
+                                $_product = wc_get_product( $product_id_lan );
+                                $line_item_subtotal = (double) $value['line_subtotal'] + (double) $value['line_subtotal_tax'];
+                                
+                                if ( !empty($sitepress) ) {
+                                    $site_product_id = apply_filters(
+                                        'wpml_object_id',
+                                        $product_id_lan,
+                                        'product',
+                                        true,
+                                        $default_lang
+                                    );
+                                } else {
+                                    $site_product_id = $product_id_lan;
+                                }
+                                
+                                
+                                if ( false === strpos( $_product->get_type(), 'bundle' ) ) {
+                                    
+                                    if ( in_array( $site_product_id, $condition['product_fees_conditions_values'], true ) ) {
+                                        $prod_qty = ( $value['quantity'] ? $value['quantity'] : 0 );
+                                        $cart_final_var_products_array[] = $prod_qty . "||" . $line_item_subtotal;
+                                    }
+                                
+                                } else {
+                                    
+                                    if ( false !== strpos( $_product->get_type(), 'bundle' ) ) {
+                                        $prod_qty = 0;
+                                        $cart_final_var_products_array[] = $prod_qty . "||" . $line_item_subtotal;
+                                    }
+                                
+                                }
+                            
+                            }
+                        }
+                    } elseif ( 'not_in' === $condition['product_fees_conditions_is'] ) {
+                        if ( !empty($condition['product_fees_conditions_values']) ) {
+                            foreach ( $cart_array as $value ) {
+                                
+                                if ( !empty($value['variation_id']) && 0 !== $value['variation_id'] ) {
+                                    $product_id_lan = $value['variation_id'];
+                                } else {
+                                    $product_id_lan = $value['product_id'];
+                                }
+                                
+                                $_product = wc_get_product( $product_id_lan );
+                                $line_item_subtotal = (double) $value['line_subtotal'] + (double) $value['line_subtotal_tax'];
+                                
+                                if ( !empty($sitepress) ) {
+                                    $site_product_id = apply_filters(
+                                        'wpml_object_id',
+                                        $product_id_lan,
+                                        'product',
+                                        true,
+                                        $default_lang
+                                    );
+                                } else {
+                                    $site_product_id = $product_id_lan;
+                                }
+                                
+                                
+                                if ( !$_product->is_virtual( 'yes' ) && false === strpos( $_product->get_type(), 'bundle' ) ) {
+                                    
+                                    if ( !in_array( $site_product_id, $condition['product_fees_conditions_values'], true ) ) {
+                                        $prod_qty = ( $value['quantity'] ? $value['quantity'] : 0 );
+                                        $cart_final_var_products_array[] = $prod_qty . "||" . $line_item_subtotal;
+                                    }
+                                
+                                } else {
+                                    
+                                    if ( false !== strpos( $_product->get_type(), 'bundle' ) ) {
+                                        $prod_qty = 0;
+                                        $cart_final_var_products_array[] = $prod_qty . "||" . $line_item_subtotal;
+                                    }
+                                
+                                }
+                            
+                            }
+                        }
+                    }
+                    
+                    if ( !empty($cart_final_var_products_array) ) {
+                        foreach ( $cart_final_var_products_array as $prd_id => $cart_item ) {
+                            $cart_item_explode = explode( "||", $cart_item );
+                            $all_rule_check[$prd_id]['qty'] = $cart_item_explode[0];
+                            $all_rule_check[$prd_id]['subtotal'] = $cart_item_explode[1];
+                        }
+                    }
+                    // Variable Product Condition End
+                }
+                
+                
+                if ( array_search( 'category', $condition, true ) ) {
+                    $final_cart_products_cats_ids = array();
+                    $cart_final_cat_products_array = array();
+                    $condition['product_fees_conditions_values'] = array_map( 'intval', $condition['product_fees_conditions_values'] );
+                    $all_cats = get_terms( array(
+                        'taxonomy' => 'product_cat',
+                        'fields'   => 'ids',
+                    ) );
+                    
+                    if ( 'is_equal_to' === $condition['product_fees_conditions_is'] ) {
+                        if ( !empty($condition['product_fees_conditions_values']) ) {
+                            foreach ( $condition['product_fees_conditions_values'] as $category_id ) {
+                                settype( $category_id, 'integer' );
+                                $final_cart_products_cats_ids[] = $category_id;
+                            }
+                        }
+                    } elseif ( 'not_in' === $condition['product_fees_conditions_is'] ) {
+                        if ( !empty($condition['product_fees_conditions_values']) ) {
+                            $final_cart_products_cats_ids = array_diff( $all_cats, $condition['product_fees_conditions_values'] );
+                        }
+                    }
+                    
+                    $final_cart_products_cats_ids = array_map( 'intval', $final_cart_products_cats_ids );
+                    $terms = array();
+                    $cart_value_array = array();
+                    foreach ( $cart_array as $value ) {
+                        
+                        if ( !empty($value['variation_id']) && 0 !== $value['variation_id'] ) {
+                            $product_id = $value['variation_id'];
+                        } else {
+                            $product_id = $value['product_id'];
+                        }
+                        
+                        $_product = wc_get_product( $product_id );
+                        $line_item_subtotal = (double) $value['line_subtotal'] + (double) $value['line_subtotal_tax'];
+                        $cart_value_array[] = $value;
+                        $term_ids = wp_get_post_terms( $value['product_id'], 'product_cat', array(
+                            'fields' => 'ids',
+                        ) );
+                        foreach ( $term_ids as $term_id ) {
+                            $prod_qty = ( $value['quantity'] ? $value['quantity'] : 0 );
+                            if ( false !== strpos( $_product->get_type(), 'bundle' ) ) {
+                                $prod_qty = 0;
+                            }
+                            $product_id = ( $value['variation_id'] ? $value['variation_id'] : $product_id );
+                            if ( 'is_equal_to' === $condition['product_fees_conditions_is'] ) {
+                                
+                                if ( in_array( $term_id, $final_cart_products_cats_ids, true ) ) {
+                                    
+                                    if ( array_key_exists( $product_id, $terms ) && array_key_exists( $term_id, $terms[$product_id] ) ) {
+                                        $term_data_explode = explode( "||", $terms[$product_id][$term_id] );
+                                        $cart_term_qty = json_decode( $term_data_explode[0] );
+                                        $prod_qty += $cart_term_qty;
+                                    }
+                                    
+                                    $terms[$product_id][$term_id] = $prod_qty . "||" . $line_item_subtotal;
+                                }
+                            
+                            }
+                        }
+                    }
+                    foreach ( $terms as $cart_product_key => $main_term_data ) {
+                        foreach ( $main_term_data as $cart_term_id => $term_data ) {
+                            $term_data_explode = explode( "||", $term_data );
+                            $cart_term_qty = json_decode( $term_data_explode[0] );
+                            $cart_term_subtotal = json_decode( $term_data_explode[1] );
+                            if ( in_array( $cart_term_id, $final_cart_products_cats_ids, true ) ) {
+                                $cart_final_cat_products_array[$cart_product_key][$cart_term_id] = $cart_term_qty . "||" . $cart_term_subtotal;
+                            }
+                        }
+                    }
+                    if ( !empty($cart_final_cat_products_array) ) {
+                        foreach ( $cart_final_cat_products_array as $prd_id => $main_cart_item ) {
+                            foreach ( $main_cart_item as $term_id => $cart_item ) {
+                                $cart_item_explode = explode( "||", $cart_item );
+                                $all_rule_check[$prd_id]['qty'] = $cart_item_explode[0];
+                                $all_rule_check[$prd_id]['subtotal'] = $cart_item_explode[1];
+                            }
+                        }
+                    }
+                }
+                
+                
+                if ( array_search( 'tag', $condition, true ) ) {
+                    // Tag Condition Start
+                    $final_cart_products_tag_ids = array();
+                    $cart_final_tag_products_array = array();
+                    $condition['product_fees_conditions_values'] = array_map( 'intval', $condition['product_fees_conditions_values'] );
+                    $all_tags = get_terms( array(
+                        'taxonomy' => 'product_tag',
+                        'fields'   => 'ids',
+                    ) );
+                    
+                    if ( 'is_equal_to' === $condition['product_fees_conditions_is'] ) {
+                        if ( !empty($condition['product_fees_conditions_values']) ) {
+                            foreach ( $condition['product_fees_conditions_values'] as $tag_id ) {
+                                $final_cart_products_tag_ids[] = $tag_id;
+                            }
+                        }
+                    } elseif ( 'not_in' === $condition['product_fees_conditions_is'] ) {
+                        if ( !empty($condition['product_fees_conditions_values']) ) {
+                            $final_cart_products_tag_ids = array_diff( $all_tags, $condition['product_fees_conditions_values'] );
+                        }
+                    }
+                    
+                    $final_cart_products_tag_ids = array_map( 'intval', $final_cart_products_tag_ids );
+                    $tags = array();
+                    $cart_value_array = array();
+                    foreach ( $cart_array as $value ) {
+                        
+                        if ( !empty($value['variation_id']) && 0 !== $value['variation_id'] ) {
+                            $product_id = $value['variation_id'];
+                        } else {
+                            $product_id = $value['product_id'];
+                        }
+                        
+                        $_product = wc_get_product( $product_id );
+                        $line_item_subtotal = (double) $value['line_subtotal'] + (double) $value['line_subtotal_tax'];
+                        $cart_value_array[] = $value;
+                        $tag_ids = wp_get_post_terms( $value['product_id'], 'product_tag', array(
+                            'fields' => 'ids',
+                        ) );
+                        foreach ( $tag_ids as $tag_id ) {
+                            $prod_qty = ( $value['quantity'] ? $value['quantity'] : 0 );
+                            if ( false !== strpos( $_product->get_type(), 'bundle' ) ) {
+                                $prod_qty = 0;
+                            }
+                            $product_id = ( $value['variation_id'] ? $value['variation_id'] : $product_id );
+                            
+                            if ( in_array( $tag_id, $final_cart_products_tag_ids, true ) ) {
+                                
+                                if ( array_key_exists( $product_id, $tags ) && array_key_exists( $tag_id, $tags[$product_id] ) ) {
+                                    $term_data_explode = explode( "||", $tags[$product_id][$tag_id] );
+                                    $cart_term_qty = json_decode( $term_data_explode[0] );
+                                    $prod_qty += $cart_term_qty;
+                                }
+                                
+                                $tags[$product_id][$tag_id] = $prod_qty . "||" . $line_item_subtotal;
+                            }
+                        
+                        }
+                    }
+                    foreach ( $tags as $cart_product_key => $main_tag_data ) {
+                        foreach ( $main_tag_data as $cart_tag_id => $tag_data ) {
+                            $tag_data_explode = explode( "||", $tag_data );
+                            $cart_tag_qty = json_decode( $tag_data_explode[0] );
+                            $cart_tag_subtotal = json_decode( $tag_data_explode[1] );
+                            if ( !empty($final_cart_products_tag_ids) ) {
+                                if ( in_array( $cart_tag_id, $final_cart_products_tag_ids, true ) ) {
+                                    $cart_final_tag_products_array[$cart_product_key][$cart_tag_id] = $cart_tag_qty . "||" . $cart_tag_subtotal;
+                                }
+                            }
+                        }
+                    }
+                    if ( !empty($cart_final_tag_products_array) ) {
+                        foreach ( $cart_final_tag_products_array as $prd_id => $main_cart_item ) {
+                            foreach ( $main_cart_item as $term_id => $cart_item ) {
+                                $cart_item_explode = explode( "||", $cart_item );
+                                $all_rule_check[$prd_id]['qty'] = $cart_item_explode[0];
+                                $all_rule_check[$prd_id]['subtotal'] = $cart_item_explode[1];
+                            }
+                        }
+                    }
+                }
+                
+                
+                if ( array_search( 'sku', $condition, true ) ) {
+                    $pids = array();
+                    if ( !empty($condition['product_fees_conditions_values']) ) {
+                        foreach ( $condition['product_fees_conditions_values'] as $id ) {
+                            $pids[] = wc_get_product_id_by_sku( $id );
+                        }
+                    }
+                    $site_product_id = '';
+                    $cart_final_products_array = array();
+                    // Product Condition Start
+                    
+                    if ( 'is_equal_to' === $condition['product_fees_conditions_is'] ) {
+                        if ( !empty($condition['product_fees_conditions_values']) ) {
+                            foreach ( $cart_array as $value ) {
+                                
+                                if ( !empty($value['variation_id']) && 0 !== $value['variation_id'] ) {
+                                    $product_id_lan = $value['variation_id'];
+                                } else {
+                                    $product_id_lan = $value['product_id'];
+                                }
+                                
+                                $_product = wc_get_product( $product_id_lan );
+                                $line_item_subtotal = (double) $value['line_subtotal'] + (double) $value['line_subtotal_tax'];
+                                
+                                if ( !empty($sitepress) ) {
+                                    $site_product_id = apply_filters(
+                                        'wpml_object_id',
+                                        $product_id_lan,
+                                        'product',
+                                        true,
+                                        $default_lang
+                                    );
+                                } else {
+                                    $site_product_id = $product_id_lan;
+                                }
+                                
+                                
+                                if ( !$_product->is_virtual( 'yes' ) && false === strpos( $_product->get_type(), 'bundle' ) ) {
+                                    
+                                    if ( in_array( $site_product_id, $pids, true ) ) {
+                                        $prod_qty = ( $value['quantity'] ? $value['quantity'] : 0 );
+                                        
+                                        if ( array_key_exists( $site_product_id, $cart_final_products_array ) ) {
+                                            $product_data_explode = explode( "||", $cart_final_products_array[$site_product_id] );
+                                            $cart_product_qty = json_decode( $product_data_explode[0] );
+                                            $prod_qty += $cart_product_qty;
+                                        }
+                                        
+                                        $cart_final_products_array[$site_product_id] = $prod_qty . "||" . $line_item_subtotal;
+                                    }
+                                
+                                } else {
+                                    
+                                    if ( false !== strpos( $_product->get_type(), 'bundle' ) ) {
+                                        $prod_qty = 0;
+                                        $cart_final_products_array[$site_product_id] = $prod_qty . "||" . $line_item_subtotal;
+                                    }
+                                
+                                }
+                            
+                            }
+                        }
+                    } elseif ( 'not_in' === $condition['product_fees_conditions_is'] ) {
+                        if ( !empty($condition['product_fees_conditions_values']) ) {
+                            foreach ( $cart_array as $value ) {
+                                
+                                if ( !empty($value['variation_id']) && 0 !== $value['variation_id'] ) {
+                                    $product_id_lan = $value['variation_id'];
+                                } else {
+                                    $product_id_lan = $value['product_id'];
+                                }
+                                
+                                $_product = wc_get_product( $product_id_lan );
+                                $line_item_subtotal = (double) $value['line_subtotal'] + (double) $value['line_subtotal_tax'];
+                                
+                                if ( !empty($sitepress) ) {
+                                    $site_product_id = apply_filters(
+                                        'wpml_object_id',
+                                        $product_id_lan,
+                                        'product',
+                                        true,
+                                        $default_lang
+                                    );
+                                } else {
+                                    $site_product_id = $product_id_lan;
+                                }
+                                
+                                
+                                if ( !$_product->is_virtual( 'yes' ) && false === strpos( $_product->get_type(), 'bundle' ) ) {
+                                    
+                                    if ( !in_array( $site_product_id, $pids, true ) ) {
+                                        $prod_qty = ( $value['quantity'] ? $value['quantity'] : 0 );
+                                        
+                                        if ( array_key_exists( $site_product_id, $cart_final_products_array ) ) {
+                                            $product_data_explode = explode( "||", $cart_final_products_array[$site_product_id] );
+                                            $cart_product_qty = json_decode( $product_data_explode[0] );
+                                            $prod_qty += $cart_product_qty;
+                                        }
+                                        
+                                        $cart_final_products_array[$product_id_lan] = $prod_qty . "||" . $line_item_subtotal;
+                                    }
+                                
+                                } else {
+                                    
+                                    if ( false !== strpos( $_product->get_type(), 'bundle' ) ) {
+                                        $prod_qty = 0;
+                                        $cart_final_products_array[$site_product_id] = $prod_qty . "||" . $line_item_subtotal;
+                                    }
+                                
+                                }
+                            
+                            }
+                        }
+                    }
+                    
+                    if ( !empty($cart_final_products_array) ) {
+                        foreach ( $cart_final_products_array as $prd_id => $cart_item ) {
+                            $cart_item_explode = explode( "||", $cart_item );
+                            $all_rule_check[$prd_id]['qty'] = $cart_item_explode[0];
+                            $all_rule_check[$prd_id]['subtotal'] = $cart_item_explode[1];
+                        }
+                    }
+                    // Product Condition End
+                }
+            
+            }
+        }
+        if ( !empty($all_rule_check) ) {
+            foreach ( $all_rule_check as $cart_item ) {
+                $products_based_qty += ( isset( $cart_item['qty'] ) ? $cart_item['qty'] : 0 );
+                $products_based_subtotal += ( isset( $cart_item['subtotal'] ) ? $cart_item['subtotal'] : 0 );
+            }
+        }
+        if ( 0 === $products_based_qty ) {
+            $products_based_qty = 1;
+        }
+        return array( $products_based_qty, $products_based_subtotal );
+    }
+    
+    /**
      * Match user rules
      *
      * @param array $user_array
@@ -745,9 +1282,6 @@ class Woo_Hide_Shipping_Methods_Public
      */
     public function whsma_match_user_rule( $user_array, $general_rule_match )
     {
-        // if ( ! is_user_logged_in() ) {
-        // 	return false;
-        // }
         $current_user_id = get_current_user_id();
         $is_passed = array();
         foreach ( $user_array as $key => $user ) {
@@ -793,7 +1327,6 @@ class Woo_Hide_Shipping_Methods_Public
         global  $woocommerce, $woocommerce_wpml ;
         
         if ( $wc_curr_version >= 3.0 ) {
-            // echo $total = WC()->cart->subtotal;
             $total = WC()->cart->get_subtotal();
         } else {
             $total = $woocommerce->cart->subtotal;
@@ -1103,9 +1636,7 @@ class Woo_Hide_Shipping_Methods_Public
      */
     public function whsm_shipping_match_methods()
     {
-        global  $sitepress ;
         $matched_methods = array();
-        $default_lang = self::$admin_object->whsma_get_default_language_with_sitepress();
         $sm_posts = self::$admin_object->whsma_get_shipping_method();
         
         if ( !empty($sm_posts) ) {

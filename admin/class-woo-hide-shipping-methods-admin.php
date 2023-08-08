@@ -74,7 +74,7 @@ class Woo_Hide_Shipping_Methods_Admin
     public function whsma_enqueue_styles( $hook )
     {
         
-        if ( false !== strpos( $hook, 'woocommerce_page_whsm' ) ) {
+        if ( false !== strpos( $hook, '_page_whsm' ) ) {
             wp_enqueue_style(
                 $this->plugin_name . 'select2-min',
                 plugin_dir_url( __FILE__ ) . 'css/select2.min.css',
@@ -95,7 +95,7 @@ class Woo_Hide_Shipping_Methods_Admin
                 'all'
             );
             wp_enqueue_style(
-                $this->plugin_name . 'font-awesome',
+                $this->plugin_name . '-font-awesome',
                 plugin_dir_url( __FILE__ ) . 'css/font-awesome.min.css',
                 array(),
                 $this->version,
@@ -113,6 +113,26 @@ class Woo_Hide_Shipping_Methods_Admin
                 array(),
                 'all'
             );
+            wp_enqueue_style(
+                $this->plugin_name . 'plugin-new-style',
+                plugin_dir_url( __FILE__ ) . 'css/plugin-new-style.css',
+                array(),
+                'all'
+            );
+            wp_enqueue_style(
+                $this->plugin_name . '-plugin-setup-wizard',
+                plugin_dir_url( __FILE__ ) . 'css/plugin-setup-wizard.css',
+                array(),
+                'all'
+            );
+            if ( !(whsm_fs()->is__premium_only() && whsm_fs()->can_use_premium_code()) ) {
+                wp_enqueue_style(
+                    $this->plugin_name . '-upgrade-dashboard-style',
+                    plugin_dir_url( __FILE__ ) . 'css/upgrade-dashboard.css',
+                    array(),
+                    'all'
+                );
+            }
         }
     
     }
@@ -128,8 +148,7 @@ class Woo_Hide_Shipping_Methods_Admin
     public function whsma_enqueue_scripts( $hook )
     {
         
-        if ( false !== strpos( $hook, 'woocommerce_page_whsm' ) ) {
-            global  $wp ;
+        if ( false !== strpos( $hook, '_page_whsm' ) ) {
             wp_enqueue_script( 'jquery-ui-accordion' );
             wp_enqueue_script( 'jquery-ui-draggable' );
             wp_enqueue_script(
@@ -161,15 +180,17 @@ class Woo_Hide_Shipping_Methods_Admin
             );
             wp_enqueue_script( 'jquery-tiptip' );
             wp_enqueue_script( 'jquery-blockui' );
-            $current_url = home_url( add_query_arg( $wp->query_vars, $wp->request ) );
             $dimension_unit = get_option( 'woocommerce_dimension_unit' );
             $dimension_unit = ( !empty($dimension_unit) ? '(' . $dimension_unit . ')' : '' );
+            $weight_unit = get_option( 'woocommerce_weight_unit' );
+            $weight_unit = ( !empty($weight_unit) ? '(' . $weight_unit . ')' : '' );
             wp_localize_script( $this->plugin_name, 'coditional_vars', array(
                 'ajaxurl'                        => admin_url( 'admin-ajax.php' ),
                 'ajax_icon'                      => esc_url( plugin_dir_url( __FILE__ ) . '/images/ajax-loader.gif' ),
                 'plugin_url'                     => plugin_dir_url( __FILE__ ),
                 'dsm_ajax_nonce'                 => wp_create_nonce( 'dsm_nonce' ),
                 'country'                        => esc_html__( 'Country', 'woo-hide-shipping-methods' ),
+                'city'                           => esc_html__( 'City ( In Pro )', 'woo-hide-shipping-methods' ),
                 'state'                          => esc_html__( 'State ( In Pro )', 'woo-hide-shipping-methods' ),
                 'postcode'                       => esc_html__( 'Postcode ( In Pro )', 'woo-hide-shipping-methods' ),
                 'zone'                           => esc_html__( 'Zone ( In Pro )', 'woo-hide-shipping-methods' ),
@@ -182,7 +203,7 @@ class Woo_Hide_Shipping_Methods_Admin
                 'user_role'                      => esc_html__( 'User Role ( In Pro )', 'woo-hide-shipping-methods' ),
                 'cart_subtotal_before_discount'  => esc_html__( 'Cart Subtotal (Before Discount)', 'woo-hide-shipping-methods' ),
                 'cart_subtotal_after_discount'   => esc_html__( 'Cart Subtotal (After Discount) ( In Pro )', 'woo-hide-shipping-methods' ),
-                'weight'                         => esc_html__( 'Weight (kg) ( In Pro )', 'woo-hide-shipping-methods' ),
+                'weight'                         => sprintf( __( 'Weight %s ( In Pro )', 'woo-hide-shipping-methods' ), $weight_unit ),
                 'length'                         => sprintf( __( 'Length %s ( In Pro )', 'woo-hide-shipping-methods' ), $dimension_unit ),
                 'width'                          => sprintf( __( 'Width %s ( In Pro )', 'woo-hide-shipping-methods' ), $dimension_unit ),
                 'height'                         => sprintf( __( 'Height %s ( In Pro )', 'woo-hide-shipping-methods' ), $dimension_unit ),
@@ -194,16 +215,9 @@ class Woo_Hide_Shipping_Methods_Admin
                 'not_equal_to'                   => esc_html__( 'Not Equal to ( != )', 'woo-hide-shipping-methods' ),
                 'less_or_equal_to'               => esc_html__( 'Less or Equal to ( <= )', 'woo-hide-shipping-methods' ),
                 'less_than'                      => esc_html__( 'Less then ( < )', 'woo-hide-shipping-methods' ),
-                'greater_or_equal_to'            => esc_html__( 'greater or Equal to ( >= )', 'woo-hide-shipping-methods' ),
-                'greater_than'                   => esc_html__( 'greater then ( > )', 'woo-hide-shipping-methods' ),
-                'validation_length1'             => esc_html__( 'Please enter 3 or more characters', 'woo-hide-shipping-methods' ),
-                'product_placeholder'            => esc_html__( 'Please enter 3 or more characters', 'woo-hide-shipping-methods' ),
-                'category_placeholder'           => esc_html__( 'Select category', 'woo-hide-shipping-methods' ),
-                'select_some_options'            => esc_html__( 'Select some options', 'woo-hide-shipping-methods' ),
-                'select_category'                => esc_html__( 'Select Category', 'woo-hide-shipping-methods' ),
+                'greater_or_equal_to'            => esc_html__( 'Greater or Equal to ( >= )', 'woo-hide-shipping-methods' ),
+                'greater_than'                   => esc_html__( 'Greater then ( > )', 'woo-hide-shipping-methods' ),
                 'delete'                         => esc_html__( 'Delete', 'woo-hide-shipping-methods' ),
-                'validation_length2'             => esc_html__( 'Please enter', 'woo-hide-shipping-methods' ),
-                'validation_length3'             => esc_html__( 'or more characters', 'woo-hide-shipping-methods' ),
                 'location_specific'              => esc_html__( 'Location Specific', 'woo-hide-shipping-methods' ),
                 'product_specific'               => esc_html__( 'Product Specific', 'woo-hide-shipping-methods' ),
                 'user_specific'                  => esc_html__( 'User Specific', 'woo-hide-shipping-methods' ),
@@ -213,12 +227,18 @@ class Woo_Hide_Shipping_Methods_Admin
                 'attribute_specific'             => esc_html__( 'Attribute Specific', 'woo-hide-shipping-methods' ),
                 'attribute_list'                 => esc_html__( 'Attribute ( In Pro )', 'woo-hide-shipping-methods' ),
                 'note'                           => esc_html__( 'Note: ', 'woo-hide-shipping-methods' ),
-                'click_here'                     => esc_html__( 'Click Here', 'woo-hide-shipping-methods' ),
-                'current_url'                    => $current_url,
-                'doc_url'                        => "https://www.thedotstore.com/docs/plugin/hide-shipping-methods-for-woocommerce/",
-                'list_page_url'                  => add_query_arg( array(
-                'page' => 'whsm-start-page',
-            ), admin_url( 'admin.php' ) ),
+                'select_shipping'                => esc_html__( 'Select shipping method', 'woo-hide-shipping-methods' ),
+                'setup_wizard_ajax_nonce'        => wp_create_nonce( 'wizard_ajax_nonce' ),
+                'dpb_api_url'                    => WHSM_STORE_URL,
+                'select_product'                 => esc_html__( 'Select a product', 'woo-hide-shipping-methods' ),
+                'select_category'                => esc_html__( 'Select a category', 'woo-hide-shipping-methods' ),
+                'select_country'                 => esc_html__( 'Select a country', 'woo-hide-shipping-methods' ),
+                'select_tag'                     => esc_html__( 'Select a product tag', 'woo-hide-shipping-methods' ),
+                'select_user'                    => esc_html__( 'Select a user', 'woo-hide-shipping-methods' ),
+                'select_float_number'            => esc_html__( '0.00', 'woo-hide-shipping-methods' ),
+                'select_integer_number'          => esc_html__( '10', 'woo-hide-shipping-methods' ),
+                'select_city'                    => esc_html__( "City 1\nCity 2", 'woo-hide-shipping-methods' ),
+                'delete_confirm'                 => esc_html__( 'Are you sure want to delete this rule?', 'woo-hide-shipping-methods' ),
             ) );
         }
     
@@ -274,7 +294,7 @@ class Woo_Hide_Shipping_Methods_Admin
      */
     public function whsma_screen_options()
     {
-        $get_action = filter_input( INPUT_GET, 'tab', FILTER_SANITIZE_STRING );
+        $get_action = filter_input( INPUT_GET, 'tab', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
         
         if ( isset( $get_action ) && 'woo_hide_shipping' === $get_action ) {
             $args = array(
@@ -283,8 +303,24 @@ class Woo_Hide_Shipping_Methods_Admin
                 'option'  => 'whsm_per_page',
             );
             add_screen_option( 'per_page', $args );
+            if ( !class_exists( 'WC_Shipping_Methods_Table' ) ) {
+                require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/list-tables/class-wc-hide-shipping-methods-table.php';
+            }
+            $list_table_obj = new WC_Shipping_Methods_Table();
+            $list_table_obj->_column_headers = $list_table_obj->get_column_info();
         }
     
+    }
+    
+    /**
+     * Remove submenu from admin section
+     *
+     * @since 1.4.0
+     */
+    public function whsma_remove_admin_submenus()
+    {
+        remove_submenu_page( 'woocommerce', 'whsm-start-page-account' );
+        remove_submenu_page( 'woocommerce', 'whsm-start-page-pricing' );
     }
     
     /**
@@ -301,7 +337,7 @@ class Woo_Hide_Shipping_Methods_Admin
         // Delete the redirect transient
         delete_transient( '_welcome_screen_whsm_mode_activation_redirect_data' );
         // if activating from network, or bulk
-        $activate_multi = filter_input( INPUT_GET, 'activate-multi', FILTER_SANITIZE_STRING );
+        $activate_multi = filter_input( INPUT_GET, 'activate-multi', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
         if ( is_network_admin() || isset( $activate_multi ) ) {
             return;
         }
@@ -333,7 +369,7 @@ class Woo_Hide_Shipping_Methods_Admin
      */
     public function whsma_product_fees_conditions_values_ajax()
     {
-        $get_condition = filter_input( INPUT_GET, 'condition', FILTER_SANITIZE_STRING );
+        $get_condition = filter_input( INPUT_GET, 'condition', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
         $get_count = filter_input( INPUT_GET, 'count', FILTER_SANITIZE_NUMBER_INT );
         $condition = ( isset( $get_condition ) ? sanitize_text_field( $get_condition ) : '' );
         $count = ( isset( $get_count ) ? sanitize_text_field( $get_count ) : '' );
@@ -342,7 +378,12 @@ class Woo_Hide_Shipping_Methods_Admin
         if ( 'country' === $condition ) {
             $html .= wp_json_encode( $this->whsma_get_country_list( $count, [], true ) );
         } elseif ( 'product' === $condition ) {
-            $html .= wp_json_encode( $this->whsma_get_product_list( $count, [], true ) );
+            $html .= wp_json_encode( $this->whsma_get_product_list(
+                $count,
+                [],
+                '',
+                true
+            ) );
         } elseif ( 'category' === $condition ) {
             $html .= wp_json_encode( $this->whsma_get_category_list( $count, [], true ) );
         } elseif ( 'tag' === $condition ) {
@@ -404,14 +445,27 @@ class Woo_Hide_Shipping_Methods_Admin
      * @uses   whsma_get_default_language_with_sitepress()
      *
      */
-    public function whsma_get_product_list( $count = '', $selected = array(), $json = false )
+    public function whsma_get_product_list(
+        $count = '',
+        $selected = array(),
+        $action = '',
+        $json = false
+    )
     {
-        $default_lang = $this->whsma_get_default_language_with_sitepress();
+        
+        if ( 'edit' === $action ) {
+            $posts_per_page = -1;
+        } else {
+            $posts_per_page = 10;
+        }
+        
         $get_all_products = new WP_Query( array(
             'post_type'      => 'product',
             'post_status'    => 'publish',
-            'posts_per_page' => -1,
+            'post__in'       => $selected,
+            'posts_per_page' => $posts_per_page,
         ) );
+        $default_lang = $this->whsma_get_default_language_with_sitepress();
         $defaultlang_simple_product_ids = array();
         if ( isset( $get_all_products->posts ) && !empty($get_all_products->posts) ) {
             foreach ( $get_all_products->posts as $get_all_product ) {
@@ -462,14 +516,16 @@ class Woo_Hide_Shipping_Methods_Admin
         if ( !empty($selected) && is_array( $selected ) ) {
             foreach ( $selected as $product_id ) {
                 $_product = wc_get_product( $product_id );
+                if ( isset( $_product ) && !empty($_product) ) {
+                    
+                    if ( 'product_variation' === $_product->post_type ) {
+                        $all_selected_product_ids[] = $_product->get_parent_id();
+                        //parent_id;
+                    } else {
+                        $all_selected_product_ids[] = $product_id;
+                    }
                 
-                if ( 'product_variation' === $_product->post_type ) {
-                    $all_selected_product_ids[] = $_product->get_parent_id();
-                    //parent_id;
-                } else {
-                    $all_selected_product_ids[] = $product_id;
                 }
-            
             }
         }
         $get_all_products = new WP_Query( array(
@@ -484,13 +540,17 @@ class Woo_Hide_Shipping_Methods_Admin
         if ( isset( $get_all_products->posts ) && !empty($get_all_products->posts) ) {
             foreach ( $get_all_products->posts as $get_all_product ) {
                 $_product = wc_get_product( $get_all_product->ID );
-                $baselang_variation_product_ids = $this->whsma_variable_product_id( $baselang_variation_product_ids, $_product, $default_lang );
-                $defaultlang_simple_product_ids = $this->whsma_simple_product_id(
-                    $defaultlang_simple_product_ids,
-                    $get_all_product->ID,
-                    $_product,
-                    $default_lang
-                );
+                
+                if ( isset( $_product ) && !empty($_product) ) {
+                    $baselang_variation_product_ids = $this->whsma_variable_product_id( $baselang_variation_product_ids, $_product, $default_lang );
+                    $defaultlang_simple_product_ids = $this->whsma_simple_product_id(
+                        $defaultlang_simple_product_ids,
+                        $get_all_product->ID,
+                        $_product,
+                        $default_lang
+                    );
+                }
+            
             }
         }
         $baselang_product_ids = array_merge( $baselang_variation_product_ids, $defaultlang_simple_product_ids );
@@ -518,7 +578,7 @@ class Woo_Hide_Shipping_Methods_Admin
      * @since  1.0.0
      *
      */
-    public function whsma_get_category_options( $selected = array(), $json )
+    public function whsma_get_category_options( $selected = array(), $json = false )
     {
         global  $sitepress ;
         $default_lang = $this->whsma_get_default_language_with_sitepress();
@@ -769,7 +829,9 @@ class Woo_Hide_Shipping_Methods_Admin
         $json = true;
         $filter_product_list = [];
         $default_lang = $this->whsma_get_default_language_with_sitepress();
-        $request_value = filter_input( INPUT_GET, 'value', FILTER_SANITIZE_STRING );
+        $request_value = filter_input( INPUT_GET, 'value', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
+        $posts_per_page = filter_input( INPUT_GET, 'posts_per_page', FILTER_SANITIZE_NUMBER_INT );
+        $_page = filter_input( INPUT_GET, '_page', FILTER_SANITIZE_NUMBER_INT );
         $post_value = ( isset( $request_value ) ? sanitize_text_field( $request_value ) : '' );
         $baselang_product_ids = array();
         function whsma_posts_where( $where, $wp_query )
@@ -787,7 +849,8 @@ class Woo_Hide_Shipping_Methods_Admin
         
         $product_args = array(
             'post_type'        => 'product',
-            'posts_per_page'   => -1,
+            'posts_per_page'   => $posts_per_page,
+            'offset'           => ($_page - 1) * $posts_per_page,
             'search_pro_title' => $post_value,
             'post_status'      => 'publish',
             'orderby'          => 'title',
@@ -833,6 +896,67 @@ class Woo_Hide_Shipping_Methods_Admin
         
         echo  wp_kses( $html, self::whsma_allowed_html_tags() ) ;
         wp_die();
+    }
+    
+    /**
+     * Display simple and variable product list based product specific option in Advance Pricing Rules
+     *
+     * @return string $html
+     * @uses   whsma_get_default_language_with_sitepress()
+     * @uses   wc_get_product()
+     * @uses   WC_Product::is_type()
+     * @uses   get_available_variations()
+     * @uses   whsma_allowed_html_tags()
+     *
+     * @since  1.0.0
+     *
+     */
+    public function whsm_change_status_from_list_section()
+    {
+        $active_items = 0;
+        /* Check for post request */
+        $get_current_shipping_id = filter_input( INPUT_GET, 'current_shipping_id', FILTER_SANITIZE_NUMBER_INT );
+        $get_current_shipping_id = $get_current_shipping_id;
+        $get_current_value = filter_input( INPUT_GET, 'current_value', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
+        $get_post_id = ( isset( $get_current_shipping_id ) ? absint( $get_current_shipping_id ) : '' );
+        
+        if ( empty($get_post_id) ) {
+            echo  '<strong>' . esc_html__( 'Something went wrong', 'woo-hide-shipping-methods' ) . '</strong>' ;
+            wp_die();
+        }
+        
+        $current_value = ( isset( $get_current_value ) ? sanitize_text_field( $get_current_value ) : '' );
+        
+        if ( 'true' === $current_value ) {
+            // bhavesh working here
+            $post_args = array(
+                'ID'          => $get_post_id,
+                'post_status' => 'publish',
+                'post_type'   => self::post_type,
+            );
+            $post_update = wp_update_post( $post_args );
+            update_post_meta( $get_post_id, 'whsm_status', 'on' );
+        } else {
+            $post_args = array(
+                'ID'          => $get_post_id,
+                'post_status' => 'draft',
+                'post_type'   => self::post_type,
+            );
+            $post_update = wp_update_post( $post_args );
+            update_post_meta( $get_post_id, 'whsm_status', 'off' );
+        }
+        
+        
+        if ( !empty($post_update) ) {
+            $message = esc_html__( 'Status changed successfully.', 'woo-hide-shipping-methods' );
+        } else {
+            $message = esc_html__( 'Something went wrong', 'woo-hide-shipping-methods' );
+        }
+        
+        wp_send_json( array(
+            'active_count' => $active_items,
+            'message'      => $message,
+        ) );
     }
     
     /**
@@ -1066,25 +1190,28 @@ class Woo_Hide_Shipping_Methods_Admin
             'id'    => array(),
         ),
             'select'   => array(
-            'rel-id'   => array(),
-            'id'       => array(),
-            'name'     => array(),
-            'class'    => array(),
-            'multiple' => array(),
-            'style'    => array(),
+            'rel-id'      => array(),
+            'id'          => array(),
+            'name'        => array(),
+            'class'       => array(),
+            'multiple'    => array(),
+            'style'       => array(),
+            'placeholder' => array(),
         ),
             'input'    => array(
-            'id'         => array(),
-            'value'      => array(),
-            'name'       => array(),
-            'class'      => array(),
-            'type'       => array(),
-            'data-index' => array(),
+            'id'          => array(),
+            'value'       => array(),
+            'name'        => array(),
+            'class'       => array(),
+            'type'        => array(),
+            'data-index'  => array(),
+            'placeholder' => array(),
         ),
             'textarea' => array(
-            'id'    => array(),
-            'name'  => array(),
-            'class' => array(),
+            'id'          => array(),
+            'name'        => array(),
+            'class'       => array(),
+            'placeholder' => array(),
         ),
             'option'   => array(
             'id'       => array(),
@@ -1152,9 +1279,10 @@ class Woo_Hide_Shipping_Methods_Admin
         
         if ( in_array( $hide_shipping_option, $hide_tab_array, true ) ) {
             $tab_array = array(
-                'general_setting' => esc_html__( 'General Setting', 'woo-hide-shipping-methods' ),
-                'get_started'     => esc_html__( 'Get Started', 'woo-hide-shipping-methods' ),
-                'quick_info'      => esc_html__( 'Quick info', 'woo-hide-shipping-methods' ),
+                'general_setting'   => esc_html__( 'General Setting', 'woo-hide-shipping-methods' ),
+                'get_started'       => esc_html__( 'Get Started', 'woo-hide-shipping-methods' ),
+                'quick_info'        => esc_html__( 'Quick info', 'woo-hide-shipping-methods' ),
+                'upgrade_dashboard' => esc_html__( 'Upgrade Dashboard', 'woo-hide-shipping-methods' ),
             );
         } else {
             $tab_array = array(
@@ -1162,6 +1290,7 @@ class Woo_Hide_Shipping_Methods_Admin
                 'woo_hide_shipping' => esc_html__( 'Manage Conditional Hide Shipping Rules', 'woo-hide-shipping-methods' ),
                 'get_started'       => esc_html__( 'Get Started', 'woo-hide-shipping-methods' ),
                 'quick_info'        => esc_html__( 'Quick info', 'woo-hide-shipping-methods' ),
+                'upgrade_dashboard' => esc_html__( 'Upgrade Dashboard', 'woo-hide-shipping-methods' ),
             );
         }
         
@@ -1212,7 +1341,7 @@ class Woo_Hide_Shipping_Methods_Admin
             }
         } else {
             if ( 'saved' === $message ) {
-                $updated_message = esc_html__( "Settings saved successfully", 'woo-hide-shipping-methods' );
+                $updated_message = esc_html__( "Settings have been saved successfully.", 'woo-hide-shipping-methods' );
             }
             if ( 'nonce_check' === $message ) {
                 $failed_messsage = esc_html__( "There was an error with security check.", 'woo-hide-shipping-methods' );
@@ -1253,8 +1382,8 @@ class Woo_Hide_Shipping_Methods_Admin
      */
     public function whsma_admin_body_class( $classes )
     {
-        $get_page = filter_input( INPUT_GET, 'page', FILTER_SANITIZE_STRING );
-        $get_tab = filter_input( INPUT_GET, 'tab', FILTER_SANITIZE_STRING );
+        $get_page = filter_input( INPUT_GET, 'page', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
+        $get_tab = filter_input( INPUT_GET, 'tab', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
         if ( isset( $get_page ) && 'whsm-start-page' === $get_page ) {
             if ( isset( $get_tab ) && 'woo_hide_shipping' === $get_tab ) {
                 $classes = 'shipping-method-class';
@@ -1355,6 +1484,20 @@ class Woo_Hide_Shipping_Methods_Admin
                 }
             }
         }
+        // Include default zone shipping methods
+        $default_zone = new WC_Shipping_Zone( 0 );
+        // ADD ZONE "0" MANUALLY
+        $default_zone_name = $default_zone->get_zone_name();
+        $default_zone_shipping_methods = $default_zone->get_shipping_methods();
+        if ( !empty($default_zone_shipping_methods) && is_array( $default_zone_shipping_methods ) ) {
+            foreach ( $default_zone_shipping_methods as $default_zone_shipping_method ) {
+                $method_user_title = $default_zone_shipping_method->get_title();
+                // e.g. "Flat Rate"
+                $method_rate_id = $default_zone_shipping_method->get_rate_id();
+                // e.g. "flat_rate:18"
+                $zone_status_array[$method_rate_id] = $default_zone_name . ' - ' . $method_user_title;
+            }
+        }
         $default_woo_list = array();
         foreach ( $zone_status_array as $unique_shipping => $zone_id ) {
             $default_woo_list[$unique_shipping] = $zone_id;
@@ -1449,7 +1592,6 @@ class Woo_Hide_Shipping_Methods_Admin
                                     if ( !empty($wbs_meta_value['title']) ) {
                                         
                                         if ( 'advanced' === $args ) {
-                                            // if ( ! empty( $wbs_meta_value['base'] ) ) {
                                             $idParts = array();
                                             $hash = substr( md5( $wbs_meta_value['title'] ), 0, 8 );
                                             $idParts[] = $hash;
@@ -1538,10 +1680,10 @@ class Woo_Hide_Shipping_Methods_Admin
      *
      * @since 1.0.0
      */
-    public function whsma_pro_admin_footer_review()
+    public function whsma_admin_footer_review()
     {
         $url = '';
-        $url = esc_url( 'https://wordpress.org/plugins/woo-hide-shipping-methods/#reviews' );
+        $url = esc_url( 'https://wordpress.org/plugins/hide-shipping-method-for-woocommerce/#reviews' );
         $html = sprintf(
             '%s<strong>%s</strong>%s<a href=%s target="_blank">%s</a>',
             esc_html__( 'If you like ', 'woo-hide-shipping-methods' ),
@@ -1558,7 +1700,7 @@ class Woo_Hide_Shipping_Methods_Admin
      *
      * @since    1.3.2
      */
-    public function whsm_pro_fetch_slug( $id_array, $condition )
+    public function whsm_fetch_slug( $id_array, $condition )
     {
         $return_array = array();
         if ( !empty($id_array) ) {
@@ -1607,11 +1749,11 @@ class Woo_Hide_Shipping_Methods_Admin
      *
      * @since    1.3.2
      */
-    public function whsm_pro_fetch_id( $slug_array, $condition )
+    public function whsm_fetch_id( $slug_array, $condition )
     {
         $return_array = array();
         if ( !empty($slug_array) ) {
-            foreach ( $slug_array as $key => $slugs ) {
+            foreach ( $slug_array as $slugs ) {
                 if ( !empty($slugs) ) {
                     
                     if ( 'product' === $condition ) {
@@ -1630,6 +1772,7 @@ class Woo_Hide_Shipping_Methods_Admin
                             'name'      => $slugs,
                         );
                         $variable_posts = get_posts( $args );
+                        // phpcs:ignore
                         if ( !empty($variable_posts) ) {
                             foreach ( $variable_posts as $val ) {
                                 $return_array[] = $val;
@@ -1656,6 +1799,7 @@ class Woo_Hide_Shipping_Methods_Admin
                             'name'      => $slugs,
                         );
                         $variable_posts = get_posts( $args );
+                        // phpcs:ignore
                         if ( !empty($variable_posts) ) {
                             foreach ( $variable_posts as $val ) {
                                 $return_array[] = $val->ID;
@@ -1678,6 +1822,253 @@ class Woo_Hide_Shipping_Methods_Admin
             }
         }
         return $return_array;
+    }
+    
+    /**
+     * Get and save plugin setup wizard data
+     * 
+     * @since 1.4.0
+     * 
+     */
+    public function whsm_plugin_setup_wizard_submit()
+    {
+        check_ajax_referer( 'wizard_ajax_nonce', 'nonce' );
+        $survey_list = filter_input( INPUT_GET, 'survey_list', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
+        if ( !empty($survey_list) && 'Select One' !== $survey_list ) {
+            update_option( 'whsm_where_hear_about_us', $survey_list );
+        }
+        wp_die();
+    }
+    
+    /**
+     * Send setup wizard data to sendinblue
+     * 
+     * @since 1.4.0
+     * 
+     */
+    public function whsm_send_wizard_data_after_plugin_activation()
+    {
+        $send_wizard_data = filter_input( INPUT_GET, 'send-wizard-data', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
+        if ( isset( $send_wizard_data ) && !empty($send_wizard_data) ) {
+            
+            if ( !get_option( 'whsm_data_submited_in_sendiblue' ) ) {
+                $whsm_where_hear = get_option( 'whsm_where_hear_about_us' );
+                $get_user = whsm_fs()->get_user();
+                $data_insert_array = array();
+                if ( isset( $get_user ) && !empty($get_user) ) {
+                    $data_insert_array = array(
+                        'user_email'              => $get_user->email,
+                        'ACQUISITION_SURVEY_LIST' => $whsm_where_hear,
+                    );
+                }
+                $feedback_api_url = WHSM_STORE_URL . 'wp-json/dotstore-sendinblue-data/v2/dotstore-sendinblue-data?' . wp_rand();
+                $query_url = $feedback_api_url . '&' . http_build_query( $data_insert_array );
+                
+                if ( function_exists( 'vip_safe_wp_remote_get' ) ) {
+                    $response = vip_safe_wp_remote_get(
+                        $query_url,
+                        3,
+                        1,
+                        20
+                    );
+                } else {
+                    $response = wp_remote_get( $query_url );
+                }
+                
+                
+                if ( !is_wp_error( $response ) && 200 === wp_remote_retrieve_response_code( $response ) ) {
+                    update_option( 'whsm_data_submited_in_sendiblue', '1' );
+                    delete_option( 'whsm_where_hear_about_us' );
+                }
+            
+            }
+        
+        }
+    }
+    
+    /**
+     * Get dynamic promotional bar of plugin
+     *
+     * @param   String  $plugin_slug  slug of the plugin added in the site option
+     * @since   1.4.0
+     * 
+     * @return  null
+     */
+    public function whsm_get_promotional_bar( $plugin_slug = '' )
+    {
+        $promotional_bar_upi_url = WHSM_STORE_URL . 'wp-json/dpb-promotional-banner/v2/dpb-promotional-banner?' . wp_rand();
+        $promotional_banner_request = wp_remote_get( $promotional_bar_upi_url );
+        //phpcs:ignore
+        
+        if ( empty($promotional_banner_request->errors) ) {
+            $promotional_banner_request_body = $promotional_banner_request['body'];
+            $promotional_banner_request_body = json_decode( $promotional_banner_request_body, true );
+            echo  '<div class="dynamicbar_wrapper">' ;
+            if ( !empty($promotional_banner_request_body) && is_array( $promotional_banner_request_body ) ) {
+                foreach ( $promotional_banner_request_body as $promotional_banner_request_body_data ) {
+                    $promotional_banner_id = $promotional_banner_request_body_data['promotional_banner_id'];
+                    $promotional_banner_cookie = $promotional_banner_request_body_data['promotional_banner_cookie'];
+                    $promotional_banner_image = $promotional_banner_request_body_data['promotional_banner_image'];
+                    $promotional_banner_description = $promotional_banner_request_body_data['promotional_banner_description'];
+                    $promotional_banner_button_group = $promotional_banner_request_body_data['promotional_banner_button_group'];
+                    $dpb_schedule_campaign_type = $promotional_banner_request_body_data['dpb_schedule_campaign_type'];
+                    $promotional_banner_target_audience = $promotional_banner_request_body_data['promotional_banner_target_audience'];
+                    
+                    if ( !empty($promotional_banner_target_audience) ) {
+                        $plugin_keys = array();
+                        
+                        if ( is_array( $promotional_banner_target_audience ) ) {
+                            foreach ( $promotional_banner_target_audience as $list ) {
+                                $plugin_keys[] = $list['value'];
+                            }
+                        } else {
+                            $plugin_keys[] = $promotional_banner_target_audience['value'];
+                        }
+                        
+                        $display_banner_flag = false;
+                        if ( in_array( 'all_customers', $plugin_keys, true ) || in_array( $plugin_slug, $plugin_keys, true ) ) {
+                            $display_banner_flag = true;
+                        }
+                    }
+                    
+                    if ( true === $display_banner_flag ) {
+                        
+                        if ( 'default' === $dpb_schedule_campaign_type ) {
+                            $banner_cookie_show = filter_input( INPUT_COOKIE, 'banner_show_' . $promotional_banner_cookie, FILTER_SANITIZE_FULL_SPECIAL_CHARS );
+                            $banner_cookie_visible_once = filter_input( INPUT_COOKIE, 'banner_show_once_' . $promotional_banner_cookie, FILTER_SANITIZE_FULL_SPECIAL_CHARS );
+                            $flag = false;
+                            
+                            if ( empty($banner_cookie_show) && empty($banner_cookie_visible_once) ) {
+                                setcookie( 'banner_show_' . $promotional_banner_cookie, 'yes', time() + 86400 * 7 );
+                                //phpcs:ignore
+                                setcookie( 'banner_show_once_' . $promotional_banner_cookie, 'yes' );
+                                //phpcs:ignore
+                                $flag = true;
+                            }
+                            
+                            $banner_cookie_show = filter_input( INPUT_COOKIE, 'banner_show_' . $promotional_banner_cookie, FILTER_SANITIZE_FULL_SPECIAL_CHARS );
+                            
+                            if ( !empty($banner_cookie_show) || true === $flag ) {
+                                $banner_cookie = filter_input( INPUT_COOKIE, 'banner_' . $promotional_banner_cookie, FILTER_SANITIZE_FULL_SPECIAL_CHARS );
+                                $banner_cookie = ( isset( $banner_cookie ) ? $banner_cookie : '' );
+                                
+                                if ( empty($banner_cookie) && 'yes' !== $banner_cookie ) {
+                                    ?>
+                            	<div class="dpb-popup <?php 
+                                    echo  ( isset( $promotional_banner_cookie ) ? esc_html( $promotional_banner_cookie ) : 'default-banner' ) ;
+                                    ?>">
+                                    <?php 
+                                    
+                                    if ( !empty($promotional_banner_image) ) {
+                                        ?>
+                                        <img src="<?php 
+                                        echo  esc_url( $promotional_banner_image ) ;
+                                        ?>"/>
+                                        <?php 
+                                    }
+                                    
+                                    ?>
+                                    <div class="dpb-popup-meta">
+                                        <p>
+                                            <?php 
+                                    echo  wp_kses_post( str_replace( array( '<p>', '</p>' ), '', $promotional_banner_description ) ) ;
+                                    if ( !empty($promotional_banner_button_group) ) {
+                                        foreach ( $promotional_banner_button_group as $promotional_banner_button_group_data ) {
+                                            ?>
+                                                    <a href="<?php 
+                                            echo  esc_url( $promotional_banner_button_group_data['promotional_banner_button_link'] ) ;
+                                            ?>" target="_blank"><?php 
+                                            echo  esc_html( $promotional_banner_button_group_data['promotional_banner_button_text'] ) ;
+                                            ?></a>
+                                                    <?php 
+                                        }
+                                    }
+                                    ?>
+                                    	</p>
+                                    </div>
+                                    <a href="javascript:void(0);" data-bar-id="<?php 
+                                    echo  esc_attr( $promotional_banner_id ) ;
+                                    ?>" data-popup-name="<?php 
+                                    echo  ( isset( $promotional_banner_cookie ) ? esc_attr( $promotional_banner_cookie ) : 'default-banner' ) ;
+                                    ?>" class="dpbpop-close"><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10"><path id="Icon_material-close" data-name="Icon material-close" d="M17.5,8.507,16.493,7.5,12.5,11.493,8.507,7.5,7.5,8.507,11.493,12.5,7.5,16.493,8.507,17.5,12.5,13.507,16.493,17.5,17.5,16.493,13.507,12.5Z" transform="translate(-7.5 -7.5)" fill="#acacac"/></svg></a>
+                                </div>
+                                <?php 
+                                }
+                            
+                            }
+                        
+                        } else {
+                            $banner_cookie_show = filter_input( INPUT_COOKIE, 'banner_show_' . $promotional_banner_cookie, FILTER_SANITIZE_FULL_SPECIAL_CHARS );
+                            $banner_cookie_visible_once = filter_input( INPUT_COOKIE, 'banner_show_once_' . $promotional_banner_cookie, FILTER_SANITIZE_FULL_SPECIAL_CHARS );
+                            $flag = false;
+                            
+                            if ( empty($banner_cookie_show) && empty($banner_cookie_visible_once) ) {
+                                setcookie( 'banner_show_' . $promotional_banner_cookie, 'yes' );
+                                //phpcs:ignore
+                                setcookie( 'banner_show_once_' . $promotional_banner_cookie, 'yes' );
+                                //phpcs:ignore
+                                $flag = true;
+                            }
+                            
+                            $banner_cookie_show = filter_input( INPUT_COOKIE, 'banner_show_' . $promotional_banner_cookie, FILTER_SANITIZE_FULL_SPECIAL_CHARS );
+                            
+                            if ( !empty($banner_cookie_show) || true === $flag ) {
+                                $banner_cookie = filter_input( INPUT_COOKIE, 'banner_' . $promotional_banner_cookie, FILTER_SANITIZE_FULL_SPECIAL_CHARS );
+                                $banner_cookie = ( isset( $banner_cookie ) ? $banner_cookie : '' );
+                                
+                                if ( empty($banner_cookie) && 'yes' !== $banner_cookie ) {
+                                    ?>
+                    			<div class="dpb-popup <?php 
+                                    echo  ( isset( $promotional_banner_cookie ) ? esc_html( $promotional_banner_cookie ) : 'default-banner' ) ;
+                                    ?>">
+                                    <?php 
+                                    
+                                    if ( !empty($promotional_banner_image) ) {
+                                        ?>
+                                            <img src="<?php 
+                                        echo  esc_url( $promotional_banner_image ) ;
+                                        ?>"/>
+                                        <?php 
+                                    }
+                                    
+                                    ?>
+                                    <div class="dpb-popup-meta">
+                                        <p>
+                                            <?php 
+                                    echo  wp_kses_post( str_replace( array( '<p>', '</p>' ), '', $promotional_banner_description ) ) ;
+                                    if ( !empty($promotional_banner_button_group) ) {
+                                        foreach ( $promotional_banner_button_group as $promotional_banner_button_group_data ) {
+                                            ?>
+                                                    <a href="<?php 
+                                            echo  esc_url( $promotional_banner_button_group_data['promotional_banner_button_link'] ) ;
+                                            ?>" target="_blank"><?php 
+                                            echo  esc_html( $promotional_banner_button_group_data['promotional_banner_button_text'] ) ;
+                                            ?></a>
+                                                    <?php 
+                                        }
+                                    }
+                                    ?>
+                                        </p>
+                                    </div>
+                                    <a href="javascript:void(0);" data-bar-id="<?php 
+                                    echo  esc_attr( $promotional_banner_id ) ;
+                                    ?>" data-popup-name="<?php 
+                                    echo  ( isset( $promotional_banner_cookie ) ? esc_html( $promotional_banner_cookie ) : 'default-banner' ) ;
+                                    ?>" class="dpbpop-close"><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10"><path id="Icon_material-close" data-name="Icon material-close" d="M17.5,8.507,16.493,7.5,12.5,11.493,8.507,7.5,7.5,8.507,11.493,12.5,7.5,16.493,8.507,17.5,12.5,13.507,16.493,17.5,17.5,16.493,13.507,12.5Z" transform="translate(-7.5 -7.5)" fill="#acacac"/></svg></a>
+                                </div>
+                                <?php 
+                                }
+                            
+                            }
+                        
+                        }
+                    
+                    }
+                }
+            }
+            echo  '</div>' ;
+        }
+    
     }
 
 }

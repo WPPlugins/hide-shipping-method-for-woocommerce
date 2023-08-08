@@ -4,7 +4,7 @@
 if ( !defined( 'ABSPATH' ) ) {
     exit;
 }
-$get_action = filter_input( INPUT_GET, 'action', FILTER_SANITIZE_STRING );
+$get_action = filter_input( INPUT_GET, 'action', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
 $get_id = filter_input( INPUT_GET, 'post', FILTER_SANITIZE_NUMBER_INT );
 $allowed_tooltip_html = wp_kses_allowed_html( 'post' )['span'];
 /*
@@ -54,7 +54,7 @@ if ( $get_action === 'edit' ) {
             $general_rule_match = 'any';
         }
         
-        $title_text = esc_html__( 'Edit Conditional Hide Shipping Method Rules', 'woo-hide-shipping-methods' );
+        $title_text = esc_html__( 'Edit Hide Shipping Rule', 'woo-hide-shipping-methods' );
     }
 
 } else {
@@ -65,7 +65,7 @@ if ( $get_action === 'edit' ) {
     $sm_metabox = array();
     $cost_rule_match = array();
     $general_rule_match = 'any';
-    $title_text = esc_html__( 'Add Conditional Hide Shipping Method Rules', 'woo-hide-shipping-methods' );
+    $title_text = esc_html__( 'Add Hide Shipping Rule', 'woo-hide-shipping-methods' );
 }
 
 $sm_status = ( !empty($sm_status) && 'publish' === $sm_status || empty($sm_status) ? 'checked' : '' );
@@ -74,21 +74,24 @@ $whsm_admin_object = new Woo_Hide_Shipping_Methods_Admin( '', '' );
 require_once plugin_dir_path( __FILE__ ) . 'header/plugin-header.php';
 ?>
 <div class="whsm-section-left">
-	<h2><?php 
+	<div class="whsm-rule-general-settings whsm-table-tooltip">
+		<h2><?php 
 echo  esc_html( $title_text ) ;
 ?></h2>
 		<table class="form-table table-outer shipping-method-table main-shipping-conf">
 			<tbody>
 			<tr valign="top">
 				<th class="titledesc" scope="row">
-					<label for="onoffswitch"><?php 
+					<label for="onoffswitch">
+						<?php 
 esc_html_e( 'Status', 'woo-hide-shipping-methods' );
-?></label>
-                    <?php 
-echo  wp_kses( wc_help_tip( esc_html__( 'Enable this will hide shipping method from customers', 'woo-hide-shipping-methods' ) ), array(
+?>
+						<?php 
+echo  wp_kses( wc_help_tip( esc_html__( 'Enabling this option will hide the shipping method from customers during checkout.', 'woo-hide-shipping-methods' ) ), array(
     'span' => $allowed_tooltip_html,
 ) ) ;
 ?>
+					</label>
 				</th>
 				<td class="forminp">
 					<label class="switch">
@@ -101,12 +104,13 @@ echo  esc_attr( $sm_status ) ;
 			</tr>
 			<tr valign="top">
 				<th class="titledesc" scope="row">
-					<label for="fee_settings_product_fee_title"><?php 
+					<label for="fee_settings_product_fee_title">
+						<?php 
 esc_html_e( 'Hide Shipping Rule Name', 'woo-hide-shipping-methods' );
 ?>
 						<span class="required-star">*</span>
-                        <?php 
-echo  wp_kses( wc_help_tip( esc_html__( 'This can be rule name', 'woo-hide-shipping-methods' ) ), array(
+	                    <?php 
+echo  wp_kses( wc_help_tip( esc_html__( 'Enter a name for the shipping rule that will be hidden. (For admin use only).', 'woo-hide-shipping-methods' ) ), array(
     'span' => $allowed_tooltip_html,
 ) ) ;
 ?>
@@ -125,64 +129,62 @@ esc_attr_e( 'Enter hide shipping rule name', 'woo-hide-shipping-methods' );
 			</tr>
 			<?php 
 ?>
-                <tr valign="top" class='shipping_drp'>
-                    <th class="titledesc" scope="row">
-                        <label class="whsm-pro-feature" for="fee_settings_shipping_method_list"><?php 
-esc_html_e( 'Select Shipping Source - ', 'woo-hide-shipping-methods' );
-?><span class="in-pro"><?php 
-esc_html_e( 'Available in pro', 'woo-hide-shipping-methods' );
-?></span></label>
-                        <?php 
-echo  wp_kses( wc_help_tip( esc_html__( 'Shipping method which you want to hide on front side', 'woo-hide-shipping-methods' ) ), array(
+	            <tr valign="top" class='shipping_drp'>
+	                <th class="titledesc" scope="row">
+	                    <label class="whsm-pro-feature" for="fee_settings_shipping_method_list">
+	                    	<?php 
+esc_html_e( 'Select Shipping Source', 'woo-hide-shipping-methods' );
+?><span class="whsm-pro-label"></span>
+	                    	<?php 
+echo  wp_kses( wc_help_tip( esc_html__( 'Choose a shipping method selection/source option.', 'woo-hide-shipping-methods' ) ), array(
     'span' => $allowed_tooltip_html,
 ) ) ;
 ?>
-                    </th>
-                    <td>
-                        <label class="whsm-pro-feature">
-                            <input type="radio" name="shipping_method_option" id="main_shipping_method_option"
-                                    value="main_shipping_method" disabled="disabled" checked="checked"/>
-                            <span
-                                class="date-time-text format-i18n"><?php 
+	                    </label>
+	                </th>
+	                <td>
+	                    <label class="whsm-pro-feature">
+	                        <input type="radio" name="shipping_method_option" id="main_shipping_method_option"
+	                                value="main_shipping_method" disabled="disabled" checked="checked"/>
+	                        <span
+	                            class="date-time-text format-i18n"><?php 
 esc_html_e( 'Default shipping method and Compatible with Hide shipping method plugin', 'woo-hide-shipping-methods' );
 ?></span>
-                        </label>
-                        <br>
-                        <label class="whsm-pro-feature">
-                            <input type="radio" name="shipping_method_option" id="custom_shipping_method_option"
-                                    value="custom_shipping_method" disabled="disabled" />
-                            <span
-                                class="date-time-text format-i18n"><?php 
+	                    </label>
+	                    <br>
+	                    <label class="whsm-pro-feature">
+	                        <input type="radio" name="shipping_method_option" id="custom_shipping_method_option"
+	                                value="custom_shipping_method" disabled="disabled" />
+	                        <span class="date-time-text format-i18n">
+	                        	<?php 
 esc_html_e( 'None Compatible with Hide shipping method plugin', 'woo-hide-shipping-methods' );
-?></span>
-                        </label>
-                        <p class="description">
-                            <?php 
-$html = sprintf(
-    '%s<a href=%s target="_blank">%s</a>',
-    esc_html__( 'You need to enter shipping method value manually. ', 'woo-hide-shipping-methods' ),
-    esc_url( 'https://ibb.co/P50C70x' ),
-    esc_html__( 'Click Here', 'woo-hide-shipping-methods' )
-);
-echo  wp_kses_post( $html ) ;
 ?>
-                        </p>
-                    </td>
-                </tr>
-                <?php 
+	                        	<?php 
+echo  wp_kses( wc_help_tip( esc_html__( 'If you select this option, you will need to manually enter the shipping method value. <a href="https://docs.thedotstore.com/article/298-how-to-hide-incompatible-shipping-methods" target="_blank">Click here</a> for further instructions.', 'woo-hide-shipping-methods' ) ), array(
+    'span' => $allowed_tooltip_html,
+    'a'    => $allowed_tooltip_html,
+) ) ;
+?>		
+                        	</span>
+						</label>
+	                </td>
+	            </tr>
+	            <?php 
 ?>
 			<tr valign="top" id="shipping_list_tr">
 				<?php 
 ?>
 				<th class="titledesc" scope="row">
-					<label for="fee_settings_shipping_method_list"><?php 
+					<label for="fee_settings_shipping_method_list">
+						<?php 
 esc_html_e( 'Select shipping method', 'woo-hide-shipping-methods' );
-?></label>
-                    <?php 
-echo  wp_kses( wc_help_tip( esc_html__( 'Select shipping method which you want to hide on front side', 'woo-hide-shipping-methods' ) ), array(
+?>
+						<?php 
+echo  wp_kses( wc_help_tip( esc_html__( 'Choose the shipping method you wish to hide on the frontend.', 'woo-hide-shipping-methods' ) ), array(
     'span' => $allowed_tooltip_html,
 ) ) ;
-?>
+?>		
+					</label>
 				</th>
 				<?php 
 $combine_shipping_method_list = $whsm_admin_object->whsma_list_out_shipping( 'general' );
@@ -218,42 +220,149 @@ if ( !empty($combine_shipping_method_list) && count( $combine_shipping_method_li
 }
 ?>
 					</select>
+					<div>
+						<a href="javascript:void(0);" class="whsm_chk_advanced_settings"><?php 
+esc_html_e( 'Advance settings', 'woo-hide-shipping-methods' );
+?></a>
+					</div>
 				</td>
 			</tr>
 			<?php 
 ?>
-					<tr valign="top">
+					<tr valign="top" id="custom_shipping_list_tr">
 						<?php 
 ?>
 						<th class="titledesc" scope="row">
-							<label class="whsm-pro-feature"><?php 
-esc_html_e( 'Shipping Method Option - ', 'woo-hide-shipping-methods' );
-?><span class="in-pro"><?php 
-esc_html_e( 'Available in pro', 'woo-hide-shipping-methods' );
-?></span></label>
-                            <?php 
-echo  wp_kses( wc_help_tip( esc_html__( 'Enter shipping method option with comma separated which you want to hide on front side.(Remove extra space)', 'woo-hide-shipping-methods' ) ), array(
+							<label class="whsm-pro-feature">
+								<?php 
+esc_html_e( 'Shipping Method Option', 'woo-hide-shipping-methods' );
+?><span class="whsm-pro-label"></span>
+								<?php 
+echo  wp_kses( wc_help_tip( esc_html__( 'Enter the shipping method options you want to hide on the frontend, separated by commas. (Remove any extra spaces).', 'woo-hide-shipping-methods' ) ), array(
     'span' => $allowed_tooltip_html,
 ) ) ;
 ?>
+							</label>
 						</th>
 						<td class="forminp">
-	                        <textarea id="shipping_option" class="whsm-pro-data" disabled="disabled"></textarea>
+	                        <textarea id="shipping_option" placeholder="<?php 
+echo  esc_attr( 'flat_rate:1, flat_rate:2' ) ;
+?>" class="whsm-pro-data" disabled="disabled"></textarea>
+	                        <div>
+								<a href="javascript:void(0);" class="whsm_chk_advanced_settings"><?php 
+esc_html_e( 'Advance settings', 'woo-hide-shipping-methods' );
+?></a>
+							</div>
 						</td>
 					</tr>
-
-					<tr valign="top">
+					<tr valign="top" class="whsm_advanced_setting_section">
 						<th class="titledesc" scope="row">
-							<label class="whsm-pro-feature"><?php 
-esc_html_e( 'Apply Extra Rule - ', 'woo-hide-shipping-methods' );
-?><span class="in-pro"><?php 
-esc_html_e( 'Available in pro', 'woo-hide-shipping-methods' );
-?></span></label>
-                            <?php 
-echo  wp_kses( wc_help_tip( esc_html__( 'Apply this extra rule to hide shipping method', 'woo-hide-shipping-methods' ) ), array(
+							<label for="sm_start_date" class="whsm-pro-feature">
+								<?php 
+esc_html_e( 'Start Date', 'woo-hide-shipping-methods' );
+?><span class="whsm-pro-label"></span>
+								<?php 
+echo  wp_kses( wc_help_tip( esc_html__( 'Choose the start date from which you want to hide shipping methods.', 'woo-hide-shipping-methods' ) ), array(
     'span' => $allowed_tooltip_html,
 ) ) ;
 ?>
+							</label>
+						</th>
+						<td class="forminp">
+							<input type="text" class="text-class whsm-pro-data" id="sm_start_date" placeholder="<?php 
+esc_attr_e( 'Select start date', 'woo-hide-shipping-methods' );
+?>" disabled="disabled">
+						</td>
+					</tr>
+					<tr valign="top" class="whsm_advanced_setting_section">
+						<th class="titledesc" scope="row">
+							<label for="sm_end_date"  class="whsm-pro-feature">
+								<?php 
+esc_html_e( 'End Date', 'woo-hide-shipping-methods' );
+?><span class="whsm-pro-label"></span>
+								<?php 
+echo  wp_kses( wc_help_tip( esc_html__( 'Choose the end date on which you want to hide shipping methods.', 'woo-hide-shipping-methods' ) ), array(
+    'span' => $allowed_tooltip_html,
+) ) ;
+?>
+							</label>
+						</th>
+						<td class="forminp">
+							<input type="text" class="text-class whsm-pro-data" id="sm_end_date" placeholder="<?php 
+esc_attr_e( 'Select end date', 'woo-hide-shipping-methods' );
+?>" disabled="disabled">
+						</td>
+					</tr>
+					<tr valign="top" class="whsm_advanced_setting_section">
+						<th class="titledesc" scope="row">
+							<label for="sm_select_day_of_week" class="whsm-pro-feature">
+								<?php 
+esc_html_e( 'Day of the Week', 'woo-hide-shipping-methods' );
+?><span class="whsm-pro-label"></span>
+								<?php 
+echo  wp_kses( wc_help_tip( sprintf( wp_kses( __( 'Choose the days on which you want to hide the shipping method. This rule matches with the day set by your WordPress <a href="%s" target="_blank">timezone</a>.', 'woo-hide-shipping-methods' ), array(
+    'a' => array(
+    'href'   => array(),
+    'target' => array(),
+),
+) ), esc_url( admin_url( 'options-general.php' ) ) ) ), array(
+    'span' => $allowed_tooltip_html,
+) ) ;
+?>
+							</label>
+						</th>
+						<td class="forminp">
+							<select id="sm_select_day_of_week" class="whsm-pro-data sm_select_day_of_week multiselect2 whsm_select" multiple="multiple" disabled="disabled">
+								<option><?php 
+esc_html_e( 'Select day of the week', 'woo-hide-shipping-methods' );
+?></option>
+							</select>
+						</td>
+					</tr>
+					<tr valign="top" class="whsm_advanced_setting_section">
+						<th class="titledesc" scope="row">
+							<label for="sm_time" class="whsm-pro-feature">
+								<?php 
+esc_html_e( 'Time', 'woo-hide-shipping-methods' );
+?><span class="whsm-pro-label"></span>
+								<?php 
+echo  wp_kses( wc_help_tip( sprintf( wp_kses( __( 'Choose the time at which the shipping method will be hidden on the website. This rule matches with the current time set by your WordPress <a href="%s" target="_blank">timezone</a>.', 'woo-hide-shipping-methods' ), array(
+    'a' => array(
+    'href'   => array(),
+    'target' => array(),
+),
+) ), esc_url( admin_url( 'options-general.php' ) ) ) ), array(
+    'span' => $allowed_tooltip_html,
+) ) ;
+?>
+							</label>
+						</th>
+						<td class="forminp">
+							<span class="sm_time_from"><?php 
+esc_html_e( 'From:', 'woo-hide-shipping-methods' );
+?></span>
+							<input type="text" class="text-class whsm-pro-data" id="sm_time_from" placeholder='Select start time' disabled="disabled">
+							<span class="sm_time_to"><?php 
+esc_html_e( 'To:', 'woo-hide-shipping-methods' );
+?></span>
+							<input type="text" class="text-class whsm-pro-data" id="sm_time_to" placeholder='Select end time' disabled="disabled">
+							<a href="javascript:void(0)" class="whsm_reset_time" title="<?php 
+esc_attr_e( 'Reset Time', 'woo-hide-shipping-methods' );
+?>"></a>
+						</td>
+					</tr>
+					<tr valign="top">
+						<th class="titledesc" scope="row">
+							<label class="whsm-pro-feature">
+								<?php 
+esc_html_e( 'Apply Extra Rule', 'woo-hide-shipping-methods' );
+?><span class="whsm-pro-label"></span>
+								<?php 
+echo  wp_kses( wc_help_tip( esc_html__( 'Select the "Advanced Rule" option to enable advanced rules for hiding shipping methods.', 'woo-hide-shipping-methods' ) ), array(
+    'span' => $allowed_tooltip_html,
+) ) ;
+?>
+							</label>
 						</th>
 						<td class="forminp">
 							<select id="how_to_apply" class="whsm-pro-data" disabled="disabled">
@@ -266,155 +375,61 @@ esc_html_e( 'Advance Rule', 'woo-hide-shipping-methods' );
 							</select>
 						</td>
 					</tr>
-					<tr valign="top">
-						<th class="titledesc" scope="row">
-							<label for="sm_start_date" class="whsm-pro-feature"><?php 
-esc_html_e( 'Start Date - ', 'woo-hide-shipping-methods' );
-?><span class="in-pro"><?php 
-esc_html_e( 'Available in pro', 'woo-hide-shipping-methods' );
-?></span></label>
-                            <?php 
-echo  wp_kses( wc_help_tip( esc_html__( 'Select start date on which date you want to hide shipping method.', 'woo-hide-shipping-methods' ) ), array(
-    'span' => $allowed_tooltip_html,
-) ) ;
-?>
-						</th>
-						<td class="forminp">
-							<input type="text" class="text-class whsm-pro-data" id="sm_start_date" placeholder="<?php 
-esc_attr_e( 'Select start date', 'woo-hide-shipping-methods' );
-?>" disabled="disabled">
-						</td>
-					</tr>
-					<tr valign="top">
-						<th class="titledesc" scope="row">
-							<label for="sm_end_date"  class="whsm-pro-feature"><?php 
-esc_html_e( 'End Date - ', 'woo-hide-shipping-methods' );
-?><span class="in-pro"><?php 
-esc_html_e( 'Available in pro', 'woo-hide-shipping-methods' );
-?></span></label>
-                            <?php 
-echo  wp_kses( wc_help_tip( esc_html__( 'Select end date on which date you want to hide shipping method', 'woo-hide-shipping-methods' ) ), array(
-    'span' => $allowed_tooltip_html,
-) ) ;
-?>
-						</th>
-						<td class="forminp">
-							<input type="text" class="text-class whsm-pro-data" id="sm_end_date" placeholder="<?php 
-esc_attr_e( 'Select end date', 'woo-hide-shipping-methods' );
-?>" disabled="disabled">
-						</td>
-					</tr>
-					<tr valign="top">
-						<th class="titledesc" scope="row">
-							<label for="sm_select_day_of_week" class="whsm-pro-feature"><?php 
-esc_html_e( 'Days of the Week - ', 'woo-hide-shipping-methods' );
-?><span class="in-pro"><?php 
-esc_html_e( 'Available in pro', 'woo-hide-shipping-methods' );
-?></span></label>
-                            <?php 
-echo  wp_kses( wc_help_tip( sprintf( wp_kses( __( 'Select days on which day you want to hide shipping method. This rule match with current day which is set by wordpress <a href="%s" target="_blank">Timezone</a>.', 'woo-hide-shipping-methods' ), array(
-    'a' => array(
-    'href'   => array(),
-    'target' => array(),
-),
-) ), esc_url( admin_url( 'options-general.php' ) ) ) ), array(
-    'span' => $allowed_tooltip_html,
-) ) ;
-?>
-						</th>
-						<td class="forminp">
-							<select id="sm_select_day_of_week" class="whsm-pro-data sm_select_day_of_week multiselect2 whsm_select" multiple="multiple" disabled="disabled">
-								<option><?php 
-esc_html_e( 'Select days of the week', 'woo-hide-shipping-methods' );
-?></option>
-							</select>
-						</td>
-					</tr>
-					<tr valign="top">
-						<th class="titledesc" scope="row">
-							<label for="sm_time" class="whsm-pro-feature"><?php 
-esc_html_e( 'Time - ', 'woo-hide-shipping-methods' );
-?><span class="in-pro"><?php 
-esc_html_e( 'Available in pro', 'woo-hide-shipping-methods' );
-?></span></label>
-                            <?php 
-echo  wp_kses( wc_help_tip( sprintf( wp_kses( __( 'Select time on which time shipping method will hide on the website. This rule match with current time which is set by wordpress <a href="%s" target="_blank">Timezone</a>.', 'woo-hide-shipping-methods' ), array(
-    'a' => array(
-    'href'   => array(),
-    'target' => array(),
-),
-) ), esc_url( admin_url( 'options-general.php' ) ) ) ), array(
-    'span' => $allowed_tooltip_html,
-) ) ;
-?>
-						</th>
-						<td class="forminp">
-							<span class="sm_time_from"><?php 
-esc_html_e( 'From:', 'woo-hide-shipping-methods' );
-?></span>
-							<input type="text" class="text-class whsm-pro-data" id="sm_time_from" placeholder='Select start time' disabled="disabled">
-							<span class="sm_time_to"><?php 
-esc_html_e( 'To:', 'woo-hide-shipping-methods' );
-?></span>
-							<input type="text" class="text-class whsm-pro-data" id="sm_time_to" placeholder='Select end time' disabled="disabled">
-						</td>
-					</tr>
 					<?php 
 ?>
 			</tbody>
 		</table>
+	</div>
 
-	<?php 
-//Hide Shipping Method Rules
-?>
-		<div class="shipping-method-rules">
-			<div class="sub-title">
-				<h2><?php 
+	<!-- Hide Shipping Method Rules -->
+	<div class="shipping-method-rules">
+		<div class="sub-title">
+			<h2><?php 
 esc_html_e( 'Basic Hide Shipping Rules', 'woo-hide-shipping-methods' );
 ?></h2>
-				<div class="tap">
-					<a id="fee-add-field" class="button button-large"
-					   href="javascript:;"><?php 
+			<div class="tap">
+				<a id="fee-add-field" class="button"
+				   href="javascript:;"><?php 
 esc_html_e( '+ Add Rule', 'woo-hide-shipping-methods' );
 ?></a>
-				</div>
-				<div class="advance_rule_condition_match_type">
-					<p class="switch_in_pricing_rules_description_left">
-						<?php 
+			</div>
+			<div class="advance_rule_condition_match_type">
+				<p class="switch_in_pricing_rules_description_left">
+					<?php 
 esc_html_e( 'below', 'woo-hide-shipping-methods' );
 ?>
-					</p>
-					<select name="cost_rule_match[general_rule_match]" id="general_rule_match" class="arcmt_select">
-						<option
-							value="any" <?php 
+				</p>
+				<select name="cost_rule_match[general_rule_match]" id="general_rule_match" class="arcmt_select">
+					<option
+						value="any" <?php 
 selected( $general_rule_match, 'any' );
 ?>><?php 
 esc_html_e( 'Any One', 'woo-hide-shipping-methods' );
 ?></option>
-						<option
-							value="all" <?php 
+					<option
+						value="all" <?php 
 selected( $general_rule_match, 'all' );
 ?>><?php 
 esc_html_e( 'All', 'woo-hide-shipping-methods' );
 ?></option>
-					</select>
-					<p class="switch_in_pricing_rules_description">
-						<?php 
+				</select>
+				<p class="switch_in_pricing_rules_description">
+					<?php 
 esc_html_e( 'rule match', 'woo-hide-shipping-methods' );
 ?>
-					</p>
-				</div>
+				</p>
 			</div>
-			<div class="tap">
+		</div>
+		<div class="tap">
+			<?php 
+?>
+				<input type="hidden" class="whsm-flag" value="1">
 				<?php 
 ?>
-					<input type="hidden" class="whsm-flag" value="1">
-					<?php 
-?>
-				<table id="tbl-shipping-method"
-				       class="tbl_product_fee table-outer tap-cas form-table shipping-method-table">
-					<tbody>
-					<?php 
+			<table id="tbl-shipping-method"
+			       class="tbl_product_fee table-outer tap-cas form-table shipping-method-table">
+				<tbody>
+				<?php 
 $attribute_taxonomies = wc_get_attribute_taxonomies();
 $attribute_taxonomies_name = wc_get_attribute_taxonomy_names();
 
@@ -425,117 +440,123 @@ if ( isset( $sm_metabox ) && !empty($sm_metabox) ) {
         $condition_is = ( isset( $productfees['product_fees_conditions_is'] ) ? $productfees['product_fees_conditions_is'] : '' );
         $condtion_value = ( isset( $productfees['product_fees_conditions_values'] ) ? $productfees['product_fees_conditions_values'] : array() );
         ?>
-							<tr id="row_<?php 
+						<tr id="row_<?php 
         echo  esc_attr( $i ) ;
         ?>" valign="top">
-								<th class="titledesc th_product_fees_conditions_condition" scope="row">
-									<select rel-id="<?php 
+							<td class="titledesc th_product_fees_conditions_condition" scope="row">
+								<select rel-id="<?php 
         echo  esc_attr( $i ) ;
         ?>"
-									        id="product_fees_conditions_condition_<?php 
+								        id="product_fees_conditions_condition_<?php 
         echo  esc_attr( $i ) ;
         ?>"
-									        name="fees[product_fees_conditions_condition][]"
-									        id="product_fees_conditions_condition"
-									        class="product_fees_conditions_condition">
-										<optgroup
-											label="<?php 
+								        name="fees[product_fees_conditions_condition][]"
+								        id="product_fees_conditions_condition"
+								        class="product_fees_conditions_condition">
+									<optgroup
+										label="<?php 
         esc_attr_e( 'Location Specific', 'woo-hide-shipping-methods' );
         ?>">
-											<option
-												value="country" <?php 
+										<option
+											value="country" <?php 
         echo  ( 'country' === $fees_conditions ? 'selected' : '' ) ;
         ?>><?php 
         esc_html_e( 'Country', 'woo-hide-shipping-methods' );
         ?></option>
-											<?php 
+										<?php 
         ?>
-												<option disabled="disabled"><?php 
+											<option disabled="disabled"><?php 
+        esc_html_e( 'City ( In Pro )', 'woo-hide-shipping-methods' );
+        ?></option>
+											<option disabled="disabled"><?php 
         esc_html_e( 'State ( In Pro )', 'woo-hide-shipping-methods' );
         ?></option>
-												<option disabled="disabled"><?php 
+											<option disabled="disabled"><?php 
         esc_html_e( 'Postcode ( In Pro )', 'woo-hide-shipping-methods' );
         ?></option>
-												<option disabled="disabled"><?php 
+											<option disabled="disabled"><?php 
         esc_html_e( 'Zone ( In Pro )', 'woo-hide-shipping-methods' );
         ?></option>
-												<?php 
+											<?php 
         ?>
-										</optgroup>
-										<optgroup
-											label="<?php 
+									</optgroup>
+									<optgroup
+										label="<?php 
         esc_attr_e( 'Product Specific', 'woo-hide-shipping-methods' );
         ?>">
-											<option
-												value="product" <?php 
+										<option
+											value="product" <?php 
         echo  ( 'product' === $fees_conditions ? 'selected' : '' ) ;
         ?>><?php 
         esc_html_e( 'Cart contains product', 'woo-hide-shipping-methods' );
         ?></option>
-											<?php 
+										<?php 
         ?>
-												<option disabled="disabled"><?php 
+											<option disabled="disabled"><?php 
         esc_html_e( 'Cart contains variable product ( In Pro )', 'woo-hide-shipping-methods' );
         ?></option>
-												<?php 
+											<?php 
         ?>
-											<option
-												value="category" <?php 
+										<option
+											value="category" <?php 
         echo  ( 'category' === $fees_conditions ? 'selected' : '' ) ;
         ?>><?php 
         esc_html_e( 'Cart contains category\'s product', 'woo-hide-shipping-methods' );
         ?></option>
-											<option
-												value="tag" <?php 
+										<option
+											value="tag" <?php 
         echo  ( 'tag' === $fees_conditions ? 'selected' : '' ) ;
         ?>><?php 
         esc_html_e( 'Cart contains tag\'s product', 'woo-hide-shipping-methods' );
         ?></option>
-											<?php 
+										<?php 
         ?>
-												<option disabled="disabled"><?php 
+											<option disabled="disabled"><?php 
         esc_html_e( 'Cart contains SKU\'s product ( In Pro )', 'woo-hide-shipping-methods' );
         ?></option>
-												<?php 
+											<option disabled="disabled"><?php 
+        esc_html_e( 'Cart contains product\'s quantity', 'woo-hide-shipping-methods' );
+        ?></option>
+											<?php 
         ?>
 
-										</optgroup>
-                                        <optgroup
-                                            label="<?php 
+									</optgroup>
+                                    <optgroup
+                                        label="<?php 
         esc_attr_e( 'Attribute Specific', 'woo-hide-shipping-methods' );
         ?>">
-                                            <?php 
+                                        <?php 
         ?>
-                                                    <option value="" disabled="disabled"><?php 
+                                                <option value="" disabled="disabled"><?php 
         esc_html_e( 'Attribute ( In Pro )', 'woo-hide-shipping-methods' );
         ?></option>
-                                                <?php 
+                                            <?php 
         ?>
-                                        </optgroup>
-										<optgroup
-											label="<?php 
+                                    </optgroup>
+									<optgroup
+										label="<?php 
         esc_attr_e( 'User Specific', 'woo-hide-shipping-methods' );
         ?>">
-											<option
-												value="user" <?php 
+										<option
+											value="user" <?php 
         echo  ( 'user' === $fees_conditions ? 'selected' : '' ) ;
         ?>><?php 
         esc_html_e( 'User', 'woo-hide-shipping-methods' );
         ?></option>
-											<?php 
+										<?php 
         ?>
-												<option disabled="disabled"><?php 
+											<option disabled="disabled"><?php 
         esc_html_e( 'User Role ( In Pro )', 'woo-hide-shipping-methods' );
         ?></option>
-												<?php 
+											<?php 
         ?>
 
-										</optgroup>
-										<optgroup
-											label="<?php 
+									</optgroup>
+									<optgroup
+										label="<?php 
         esc_attr_e( 'Cart Specific', 'woo-hide-shipping-methods' );
         ?>">
-											<?php 
+										<?php 
         $currency_symbol = get_woocommerce_currency_symbol();
         $currency_symbol = ( !empty($currency_symbol) ? '(' . $currency_symbol . ')' : '' );
         $weight_unit = get_option( 'woocommerce_weight_unit' );
@@ -544,153 +565,149 @@ if ( isset( $sm_metabox ) && !empty($sm_metabox) ) {
         $dimension_unit = ( !empty($dimension_unit) ? '(' . $dimension_unit . ')' : '' );
         ?>
 
-											<option
-												value="cart_total" <?php 
+										<option
+											value="cart_total" <?php 
         echo  ( 'cart_total' === $fees_conditions ? 'selected' : '' ) ;
         ?>><?php 
         esc_html_e( 'Cart Subtotal (Before Discount) ', 'woo-hide-shipping-methods' );
         echo  esc_html( $currency_symbol ) ;
         ?></option>
-											<?php 
+										<?php 
         ?>
-												<option disabled="disabled"><?php 
+											<option disabled="disabled"><?php 
         esc_html_e( 'Cart Subtotal (After Discount) ', 'woo-hide-shipping-methods' );
         echo  esc_html( $currency_symbol . ' ( In Pro )' ) ;
         ?></option>
-												<?php 
+											<?php 
         ?>
 
-											<option
-												value="quantity" <?php 
+										<option
+											value="quantity" <?php 
         echo  ( 'quantity' === $fees_conditions ? 'selected' : '' ) ;
         ?>><?php 
         esc_html_e( 'Quantity', 'woo-hide-shipping-methods' );
         ?></option>
-											<?php 
+										<?php 
         ?>
-												<option disabled="disabled"><?php 
+											<option disabled="disabled"><?php 
         esc_html_e( 'Weight ', 'woo-hide-shipping-methods' );
         echo  wp_kses_post( $weight_unit . ' ( In Pro )' ) ;
         ?></option>
-                                                <option disabled="disabled"><?php 
+                                            <option disabled="disabled"><?php 
         printf( esc_html__( 'Length %s ( In Pro )', 'woo-hide-shipping-methods' ), esc_html( $dimension_unit ) );
         ?></option>
-                                                <option disabled="disabled"><?php 
+                                            <option disabled="disabled"><?php 
         printf( esc_html__( 'Width %s ( In Pro )', 'woo-hide-shipping-methods' ), esc_html( $dimension_unit ) );
         ?></option>
-                                                <option disabled="disabled"><?php 
+                                            <option disabled="disabled"><?php 
         printf( esc_html__( 'Height %s ( In Pro )', 'woo-hide-shipping-methods' ), esc_html( $dimension_unit ) );
         ?></option>
-                                                <option disabled="disabled"><?php 
+                                            <option disabled="disabled"><?php 
         printf( esc_html__( 'Volume %s ( In Pro )', 'woo-hide-shipping-methods' ), esc_html( $dimension_unit ) );
         ?></option>
-												<option disabled="disabled"><?php 
+											<option disabled="disabled"><?php 
         esc_html_e( 'Coupon ( In Pro )', 'woo-hide-shipping-methods' );
         ?></option>
-												<option disabled="disabled"><?php 
+											<option disabled="disabled"><?php 
         esc_html_e( 'Shipping Class ( In Pro )', 'woo-hide-shipping-methods' );
         ?></option>
-												<?php 
-        ?>
-										</optgroup>
-										<optgroup label="<?php 
-        esc_attr_e( 'Checkout Specific', 'woo-hide-shipping-methods' );
-        ?>">
 											<?php 
         ?>
-												<option disabled="disabled"><?php 
+									</optgroup>
+									<optgroup label="<?php 
+        esc_attr_e( 'Checkout Specific', 'woo-hide-shipping-methods' );
+        ?>">
+										<?php 
+        ?>
+											<option disabled="disabled"><?php 
         esc_html_e( 'Payment Method ( In Pro )', 'woo-hide-shipping-methods' );
         ?></option>
-												<?php 
+											<?php 
         ?>
-										</optgroup>
-									</select>
-								</th>
-								<td class="select_condition_for_in_notin">
-									<?php 
+									</optgroup>
+								</select>
+							</td>
+							<td class="select_condition_for_in_notin">
+								<?php 
         
-        if ( 'cart_total' === $fees_conditions || 'cart_totalafter' === $fees_conditions || 'quantity' === $fees_conditions || 'weight' === $fees_conditions || 'length' === $fees_conditions || 'width' === $fees_conditions || 'height' === $fees_conditions || 'volume' === $fees_conditions ) {
+        if ( 'cart_total' === $fees_conditions || 'cart_totalafter' === $fees_conditions || 'quantity' === $fees_conditions || 'weight' === $fees_conditions || 'length' === $fees_conditions || 'width' === $fees_conditions || 'height' === $fees_conditions || 'volume' === $fees_conditions || 'product_qty' === $fees_conditions ) {
             ?>
-										<select name="fees[product_fees_conditions_is][]"
-										        class="product_fees_conditions_is_<?php 
+									<select name="fees[product_fees_conditions_is][]"
+									        class="product_fees_conditions_is_<?php 
             echo  esc_attr( $i ) ;
             ?>">
-											<option
-												value="is_equal_to" <?php 
+										<option
+											value="is_equal_to" <?php 
             echo  ( 'is_equal_to' === $condition_is ? 'selected' : '' ) ;
             ?>><?php 
             esc_html_e( 'Equal to ( = )', 'woo-hide-shipping-methods' );
             ?></option>
-											<option
-												value="less_equal_to" <?php 
+										<option
+											value="less_equal_to" <?php 
             echo  ( 'less_equal_to' === $condition_is ? 'selected' : '' ) ;
             ?>><?php 
             esc_html_e( 'Less or Equal to ( <= )', 'woo-hide-shipping-methods' );
             ?></option>
-											<option
-												value="less_then" <?php 
+										<option
+											value="less_then" <?php 
             echo  ( 'less_then' === $condition_is ? 'selected' : '' ) ;
             ?>><?php 
             esc_html_e( 'Less than ( < )', 'woo-hide-shipping-methods' );
             ?></option>
-											<option
-												value="greater_equal_to" <?php 
+										<option
+											value="greater_equal_to" <?php 
             echo  ( 'greater_equal_to' === $condition_is ? 'selected' : '' ) ;
             ?>><?php 
             esc_html_e( 'Greater or Equal to ( >= )', 'woo-hide-shipping-methods' );
             ?></option>
-											<option
-												value="greater_then" <?php 
+										<option
+											value="greater_then" <?php 
             echo  ( 'greater_then' === $condition_is ? 'selected' : '' ) ;
             ?>><?php 
             esc_html_e( 'Greater than ( > )', 'woo-hide-shipping-methods' );
             ?></option>
-											<option
-												value="not_in" <?php 
+										<option
+											value="not_in" <?php 
             echo  ( 'not_in' === $condition_is ? 'selected' : '' ) ;
             ?>><?php 
             esc_html_e( 'Not Equal to ( != )', 'woo-hide-shipping-methods' );
             ?></option>
-										</select>
-									<?php 
+									</select>
+								<?php 
         } else {
             ?>
-										<select name="fees[product_fees_conditions_is][]"
-										        class="product_fees_conditions_is_<?php 
+									<select name="fees[product_fees_conditions_is][]"
+									        class="product_fees_conditions_is_<?php 
             echo  esc_attr( $i ) ;
             ?>">
-											<option
-												value="is_equal_to" <?php 
+										<option
+											value="is_equal_to" <?php 
             echo  ( 'is_equal_to' === $condition_is ? 'selected' : '' ) ;
             ?>><?php 
             esc_html_e( 'Equal to ( = )', 'woo-hide-shipping-methods' );
             ?></option>
-											<option
-												value="not_in" <?php 
+										<option
+											value="not_in" <?php 
             echo  ( 'not_in' === $condition_is ? 'selected' : '' ) ;
             ?>><?php 
             esc_html_e( 'Not Equal to ( != )', 'woo-hide-shipping-methods' );
             ?> </option>
-										</select>
-									<?php 
+									</select>
+								<?php 
         }
         
         ?>
-								</td>
-								<td class="condition-value" id="column_<?php 
+							</td>
+							<td class="condition-value" id="column_<?php 
         echo  esc_attr( $i ) ;
-        ?>" <?php 
-        if ( $i <= 2 ) {
-            echo  'colspan="2"' ;
-        }
-        ?>>
-									<?php 
+        ?>">
+								<?php 
         $html = '';
         
         if ( 'country' === $fees_conditions ) {
             $html .= $whsm_admin_object->whsma_get_country_list( $i, $condtion_value );
         } elseif ( 'product' === $fees_conditions ) {
-            $html .= $whsm_admin_object->whsma_get_product_list( $i, $condtion_value );
+            $html .= $whsm_admin_object->whsma_get_product_list( $i, $condtion_value, 'edit' );
         } elseif ( 'category' === $fees_conditions ) {
             $html .= $whsm_admin_object->whsma_get_category_list( $i, $condtion_value );
         } elseif ( 'tag' === $fees_conditions ) {
@@ -698,133 +715,133 @@ if ( isset( $sm_metabox ) && !empty($sm_metabox) ) {
         } elseif ( 'user' === $fees_conditions ) {
             $html .= $whsm_admin_object->whsma_get_user_list( $i, $condtion_value );
         } elseif ( 'cart_total' === $fees_conditions ) {
-            $html .= '<input type = "text" name = "fees[product_fees_conditions_values][value_' . esc_attr( $i ) . ']" id = "product_fees_conditions_values" class = "product_fees_conditions_values" value = "' . esc_attr( $condtion_value ) . '">';
+            $html .= '<input type = "text" name = "fees[product_fees_conditions_values][value_' . esc_attr( $i ) . ']" id = "product_fees_conditions_values" class = "product_fees_conditions_values" placeholder="' . esc_attr( "0.00" ) . '" value = "' . esc_attr( $condtion_value ) . '">';
         } elseif ( 'quantity' === $fees_conditions ) {
-            $html .= '<input type = "text" name = "fees[product_fees_conditions_values][value_' . esc_attr( $i ) . ']" id = "product_fees_conditions_values" class = "product_fees_conditions_values" value = "' . esc_attr( $condtion_value ) . '">';
+            $html .= '<input type = "text" name = "fees[product_fees_conditions_values][value_' . esc_attr( $i ) . ']" id = "product_fees_conditions_values" class = "product_fees_conditions_values" placeholder="' . esc_attr( "10" ) . '" value = "' . esc_attr( $condtion_value ) . '">';
         }
         
         echo  wp_kses( $html, $whsm_admin_object::whsma_allowed_html_tags() ) ;
         ?>
-									<input type="hidden" name="condition_key[value_<?php 
+								<input type="hidden" name="condition_key[value_<?php 
         echo  esc_attr( $i ) ;
         ?>]"
-									       value="">
-								</td>
-                                <?php 
-        
-        if ( $i > 2 ) {
-            ?>
-								<td class="fee-delete-field-outer">
-									<a id="fee-delete-field" rel-id="<?php 
-            echo  esc_attr( $i ) ;
-            ?>"
-									   class="delete-row" href="javascript:void(0);" title="Delete"><i
-											class="fa fa-trash"></i></a>
-								</td>
-                                <?php 
-        }
-        
-        ?>
-							</tr>
-							<?php 
+								       value="">
+							</td>
+							<td>
+								<a id="fee-delete-field" rel-id="<?php 
+        echo  esc_attr( $i ) ;
+        ?>"
+								   class="delete-row" href="javascript:void(0);" title="<?php 
+        esc_attr_e( 'Delete', 'woo-hide-shipping-methods' );
+        ?>"><i
+										class="dashicons dashicons-trash"></i></a>
+							</td>
+						</tr>
+						<?php 
         $i++;
     }
     ?>
-						<?php 
+					<?php 
 } else {
     $i = 1;
     ?>
-						<tr id="row_1" valign="top">
-							<th class="titledesc th_product_fees_conditions_condition" scope="row">
-								<select rel-id="1" id="product_fees_conditions_condition_1"
-								        name="fees[product_fees_conditions_condition][]"
-								        id="product_fees_conditions_condition"
-								        class="product_fees_conditions_condition">
-									<optgroup
-										label="<?php 
+					<tr id="row_1" valign="top">
+						<td class="titledesc th_product_fees_conditions_condition" scope="row">
+							<select rel-id="1" id="product_fees_conditions_condition_1"
+							        name="fees[product_fees_conditions_condition][]"
+							        id="product_fees_conditions_condition"
+							        class="product_fees_conditions_condition">
+								<optgroup
+									label="<?php 
     esc_attr_e( 'Location Specific', 'woo-hide-shipping-methods' );
     ?>">
-										<option
-											value="country"><?php 
+									<option
+										value="country"><?php 
     esc_html_e( 'Country', 'woo-hide-shipping-methods' );
     ?></option>
-										<?php 
+									<?php 
     ?>
-											<option disabled="disabled"><?php 
+										<option disabled="disabled"><?php 
+    esc_html_e( 'City ( In Pro )', 'woo-hide-shipping-methods' );
+    ?></option>
+										<option disabled="disabled"><?php 
     esc_html_e( 'State ( In Pro )', 'woo-hide-shipping-methods' );
     ?></option>
-											<option disabled="disabled"><?php 
+										<option disabled="disabled"><?php 
     esc_html_e( 'Postcode ( In Pro )', 'woo-hide-shipping-methods' );
     ?></option>
-											<option disabled="disabled"><?php 
+										<option disabled="disabled"><?php 
     esc_html_e( 'Zone ( In Pro )', 'woo-hide-shipping-methods' );
     ?></option>
-											<?php 
+										<?php 
     ?>
-									</optgroup>
-									<optgroup
-										label="<?php 
+								</optgroup>
+								<optgroup
+									label="<?php 
     esc_attr_e( 'Product Specific', 'woo-hide-shipping-methods' );
     ?>">
-										<option
-											value="product"><?php 
+									<option
+										value="product"><?php 
     esc_html_e( 'Cart contains product', 'woo-hide-shipping-methods' );
     ?></option>
-										<?php 
+									<?php 
     ?>
-											<option disabled="disabled"><?php 
+										<option disabled="disabled"><?php 
     esc_html_e( 'Cart contains variable product ( In Pro )', 'woo-hide-shipping-methods' );
     ?></option>
-											<?php 
+										<?php 
     ?>
-										<option
-											value="category"><?php 
+									<option
+										value="category"><?php 
     esc_html_e( 'Cart contains category\'s product', 'woo-hide-shipping-methods' );
     ?></option>
-										<option
-											value="tag"><?php 
+									<option
+										value="tag"><?php 
     esc_html_e( 'Cart contains tag\'s product', 'woo-hide-shipping-methods' );
+    ?></option>
+									<?php 
+    ?>
+										<option disabled="disabled"><?php 
+    esc_html_e( 'Cart contains SKU\'s product ( In Pro )', 'woo-hide-shipping-methods' );
+    ?></option>
+										<option disabled="disabled"><?php 
+    esc_html_e( 'Cart contains product\'s quantity', 'woo-hide-shipping-methods' );
     ?></option>
 										<?php 
     ?>
-											<option disabled="disabled"><?php 
-    esc_html_e( 'Cart contains SKU\'s product ( In Pro )', 'woo-hide-shipping-methods' );
-    ?></option>
-											<?php 
+								</optgroup>
+								<?php 
     ?>
+									<optgroup label="<?php 
+    esc_attr_e( 'Attribute Specific', 'woo-hide-shipping-methods' );
+    ?>">
+										<option value="" disabled="disabled"><?php 
+    esc_html_e( 'Attribute ( In Pro )', 'woo-hide-shipping-methods' );
+    ?></option>
 									</optgroup>
 									<?php 
     ?>
-										<optgroup label="<?php 
-    esc_attr_e( 'Attribute Specific', 'woo-hide-shipping-methods' );
-    ?>">
-											<option value="" disabled="disabled"><?php 
-    esc_html_e( 'Attribute ( In Pro )', 'woo-hide-shipping-methods' );
-    ?></option>
-										</optgroup>
-										<?php 
-    ?>
-									<optgroup
-										label="<?php 
+								<optgroup
+									label="<?php 
     esc_attr_e( 'User Specific', 'woo-hide-shipping-methods' );
     ?>">
-										<option
-											value="user"><?php 
+									<option
+										value="user"><?php 
     esc_html_e( 'User', 'woo-hide-shipping-methods' );
     ?></option>
-										<?php 
+									<?php 
     ?>
-											<option disabled="disabled"><?php 
+										<option disabled="disabled"><?php 
     esc_html_e( 'User Role ( In Pro )', 'woo-hide-shipping-methods' );
     ?></option>
-											<?php 
+										<?php 
     ?>
-									</optgroup>
-									<optgroup
-										label="<?php 
+								</optgroup>
+								<optgroup
+									label="<?php 
     esc_attr_e( 'Cart Specific', 'woo-hide-shipping-methods' );
     ?>">
-										<?php 
+									<?php 
     $get_woocommerce_currency_symbol = get_woocommerce_currency_symbol();
     $woocommerce_weight_unit = get_option( 'woocommerce_weight_unit' );
     $woocommerce_dimension_unit = get_option( 'woocommerce_dimension_unit' );
@@ -832,117 +849,107 @@ if ( isset( $sm_metabox ) && !empty($sm_metabox) ) {
     $weight_unit = ( !empty($woocommerce_weight_unit) ? '(' . $woocommerce_weight_unit . ')' : '' );
     $dimension_unit = ( !empty($woocommerce_dimension_unit) ? '(' . $woocommerce_dimension_unit . ')' : '' );
     ?>
-										<option
-											value="cart_total"><?php 
+									<option
+										value="cart_total"><?php 
     esc_html_e( 'Cart Subtotal (Before Discount) ', 'woo-hide-shipping-methods' );
     echo  esc_html( $currency_symbol ) ;
     ?></option>
-										<?php 
+									<?php 
     ?>
-											<option disabled="disabled"><?php 
+										<option disabled="disabled"><?php 
     esc_html_e( 'Cart Subtotal (After Discount) ', 'woo-hide-shipping-methods' );
     echo  esc_html( $currency_symbol . ' ( In Pro )' ) ;
     ?></option>
-											<?php 
-    ?>
-										<option
-											value="quantity"><?php 
-    esc_html_e( 'Quantity', 'woo-hide-shipping-methods' );
-    ?></option>
 										<?php 
     ?>
-											<option disabled="disabled"><?php 
+									<option
+										value="quantity"><?php 
+    esc_html_e( 'Quantity', 'woo-hide-shipping-methods' );
+    ?></option>
+									<?php 
+    ?>
+										<option disabled="disabled"><?php 
     esc_html_e( 'Weight ', 'woo-hide-shipping-methods' );
     echo  wp_kses_post( $weight_unit . ' ( In Pro )' ) ;
     ?></option>
-                                            <option disabled="disabled"><?php 
+                                        <option disabled="disabled"><?php 
     printf( esc_html__( 'Length %s ( In Pro )', 'woo-hide-shipping-methods' ), esc_html( $dimension_unit ) );
     ?></option>
-                                            <option disabled="disabled"><?php 
+                                        <option disabled="disabled"><?php 
     printf( esc_html__( 'Width %s ( In Pro )', 'woo-hide-shipping-methods' ), esc_html( $dimension_unit ) );
     ?></option>
-                                            <option disabled="disabled"><?php 
+                                        <option disabled="disabled"><?php 
     printf( esc_html__( 'Height %s ( In Pro )', 'woo-hide-shipping-methods' ), esc_html( $dimension_unit ) );
     ?></option>
-                                            <option disabled="disabled"><?php 
+                                        <option disabled="disabled"><?php 
     printf( esc_html__( 'Volume %s ( In Pro )', 'woo-hide-shipping-methods' ), esc_html( $dimension_unit ) );
     ?></option>
-											<option disabled="disabled"><?php 
+										<option disabled="disabled"><?php 
     esc_html_e( 'Coupon ( In Pro )', 'woo-hide-shipping-methods' );
     ?></option>
-											<option disabled="disabled"><?php 
+										<option disabled="disabled"><?php 
     esc_html_e( 'Shipping Class ( In Pro )', 'woo-hide-shipping-methods' );
     ?></option>
-											<?php 
-    ?>
-									</optgroup>
-									<optgroup label="<?php 
-    esc_attr_e( 'Checkout Specific', 'woo-hide-shipping-methods' );
-    ?>">
 										<?php 
     ?>
-											<option disabled="disabled"><?php 
+								</optgroup>
+								<optgroup label="<?php 
+    esc_attr_e( 'Checkout Specific', 'woo-hide-shipping-methods' );
+    ?>">
+									<?php 
+    ?>
+										<option disabled="disabled"><?php 
     esc_html_e( 'Payment Method ( In Pro )', 'woo-hide-shipping-methods' );
     ?></option>
-											<?php 
+										<?php 
     ?>
-									</optgroup>
-								</select>
-							<td class="select_condition_for_in_notin">
-								<select name="fees[product_fees_conditions_is][]"
-								        class="product_fees_conditions_is product_fees_conditions_is_1">
-									<option
-										value="is_equal_to"><?php 
+								</optgroup>
+							</select>
+						</td>
+						<td class="select_condition_for_in_notin">
+							<select name="fees[product_fees_conditions_is][]"
+							        class="product_fees_conditions_is product_fees_conditions_is_1">
+								<option
+									value="is_equal_to"><?php 
     esc_html_e( 'Equal to ( = )', 'woo-hide-shipping-methods' );
     ?></option>
-									<option
-										value="not_in"><?php 
+								<option
+									value="not_in"><?php 
     esc_html_e( 'Not Equal to ( != )', 'woo-hide-shipping-methods' );
     ?></option>
-								</select>
-							</td>
-							<td id="column_1" class="condition-value">
-								<?php 
+							</select>
+						</td>
+						<td id="column_1" class="condition-value">
+							<?php 
     echo  wp_kses( $whsm_admin_object->whsma_get_country_list( 1 ), $whsm_admin_object::whsma_allowed_html_tags() ) ;
     ?>
-								<input type="hidden" name="condition_key[value_1][]" value="">
-							</td>
-						</tr>
-					<?php 
+							<input type="hidden" name="condition_key[value_1][]" value="">
+						</td>
+						<td>
+							<a id="fee-delete-field" rel-id="<?php 
+    echo  esc_attr( $i ) ;
+    ?>"
+							   class="delete-row" href="javascript:void(0);" title="<?php 
+    esc_attr_e( 'Delete', 'woo-hide-shipping-methods' );
+    ?>"><i
+									class="dashicons dashicons-trash"></i></a>
+						</td>
+					</tr>
+				<?php 
 }
 
 ?>
-					</tbody>
-				</table>
-				<?php 
+				</tbody>
+			</table>
+			<?php 
 ?>
-				<input type="hidden" name="total_row" id="total_row" value="<?php 
+			<input type="hidden" name="total_row" id="total_row" value="<?php 
 echo  esc_attr( $i ) ;
 ?>">
-			</div>
 		</div>
+	</div>
 
 	<?php 
-global  $sitepress ;
-
-if ( !empty($get_id) && $get_id > 0 && !empty($sitepress) ) {
-    $post_obj = get_post( $get_id );
-    $wpml_translation = $sitepress->post_translations();
-    $discount_metabox = new WPML_Meta_Boxes_Post_Edit_HTML( $sitepress, $wpml_translation );
-    ?>
-    <div id="icl_div" class="postbox whsma_translation_box">
-        <div class="postbox-header whsma_translation_title">
-            <h2 class="hndle ui-sortable-handle">Language</h2>
-        </div>
-        <div class="inside whsma_translation_content">
-            <?php 
-    $discount_metabox->render_languages( $post_obj );
-    ?>
-        </div>
-    </div>
-    <?php 
-}
-
 ?>
 	<p class="submit">
 		<input type="submit" class="button button-primary" name="whsm_save" value="<?php 
@@ -953,5 +960,7 @@ esc_attr_e( 'Save Changes', 'woo-hide-shipping-methods' );
 wp_nonce_field( 'woocommerce_save_method', 'woocommerce_save_method_nonce' );
 ?>
 </div>
-<?php 
-require_once plugin_dir_path( __FILE__ ) . 'header/plugin-sidebar.php';
+</div>
+</div>
+</div>
+</div>

@@ -10,7 +10,7 @@ require_once plugin_dir_path( __FILE__ ) . 'header/plugin-header.php';
 ?>
 
 <div class="whsm-section-left">
-    <div class="whsm-main-table res-cl">
+    <div class="whsm-main-table table-outer res-cl">
         <h2><?php 
 esc_html_e( 'Quick info', 'woo-hide-shipping-methods' );
 ?></h2>
@@ -93,5 +93,7 @@ esc_html_e( 'German, French, Polish, Spanish', 'woo-hide-shipping-methods' );
         </table>
     </div>
 </div>
-<?php 
-require_once plugin_dir_path( __FILE__ ) . 'header/plugin-sidebar.php';
+</div>
+</div>
+</div>
+</div>

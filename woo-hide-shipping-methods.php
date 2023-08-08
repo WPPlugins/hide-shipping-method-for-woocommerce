@@ -13,10 +13,10 @@
  * @package           Woo_Hide_Shipping_Methods
  *
  * @wordpress-plugin
- * Plugin Name:         Hide Shipping Method For WooCommerce
+ * Plugin Name: Hide Shipping Method For WooCommerce
  * Plugin URI:          https://www.thedotstore.com/hide-shipping-method-for-woocommerce
  * Description:         This is a short description of what the plugin does. It's displayed in the WordPress admin area.
- * Version:             1.3.3
+ * Version:             1.4.0
  * Author:              theDotstore
  * Author URI:          https://www.thedotstore.com/
  * License:             GPL-2.0+
@@ -25,7 +25,10 @@
  * Domain Path:         /languages
  *
  * WC requires at least: 4.1
- * WC tested up to: 7.9.0
+ * WC tested up to:      7.9.0
+ * WP tested up to:      6.2.2
+ * Requires PHP:         5.3
+ * Requires at least:    5.0
  */
 // If this file is called directly, abort.
 if ( !defined( 'ABSPATH' ) ) {
@@ -83,12 +86,17 @@ if ( function_exists( 'whsm_fs' ) ) {
         whsm_fs();
         // Signal that SDK was initiated.
         do_action( 'whsm_fs_loaded' );
+        function whsm_fs_connect_settings_url()
+        {
+            return admin_url( 'admin.php?page=whsm-start-page' );
+        }
+        
         function whsm_fs_settings_url()
         {
             return admin_url( 'admin.php?page=whsm-start-page' );
         }
         
-        whsm_fs()->add_filter( 'connect_url', 'whsm_fs_settings_url' );
+        whsm_fs()->add_filter( 'connect_url', 'whsm_fs_connect_settings_url' );
         whsm_fs()->add_filter( 'after_skip_url', 'whsm_fs_settings_url' );
         whsm_fs()->add_filter( 'after_connect_url', 'whsm_fs_settings_url' );
         whsm_fs()->add_filter( 'after_pending_connect_url', 'whsm_fs_settings_url' );
@@ -98,7 +106,7 @@ if ( function_exists( 'whsm_fs' ) ) {
 }
 
 if ( !defined( 'WOO_HIDE_SHIPPING_METHODS_VERSION' ) ) {
-    define( 'WOO_HIDE_SHIPPING_METHODS_VERSION', '1.3.3' );
+    define( 'WOO_HIDE_SHIPPING_METHODS_VERSION', '1.4.0' );
 }
 if ( !defined( 'WHSM_PLUGIN_URL' ) ) {
     define( 'WHSM_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -121,13 +129,13 @@ if ( !defined( 'WHSM_PLUGIN_NAME' ) ) {
 if ( !defined( 'WHSM_TEXT_DOMAIN' ) ) {
     define( 'WHSM_TEXT_DOMAIN', 'woo-hide-shipping-methods' );
 }
-if ( !defined( 'WHSM_FEE_AMOUNT_NOTICE' ) ) {
-    define( 'WHSM_FEE_AMOUNT_NOTICE', 'If entered fee amount is less than cart subtotal it will reflect with minus sign (EX: $ -10.00) <b>OR</b> If entered fee amount is more than cart subtotal then the total amount shown as zero (EX: Total: 0)' );
-}
 if ( !defined( 'WHSM_PERTICULAR_FEE_AMOUNT_NOTICE' ) ) {
-    define( 'WHSM_PERTICULAR_FEE_AMOUNT_NOTICE', 'Enable or disable below advanced hide shipping rules' );
+    define( 'WHSM_PERTICULAR_FEE_AMOUNT_NOTICE', 'Use this toggle to enable or disable the advanced hide shipping rules below.' );
 }
-add_action( 'plugins_loaded', 'whsm__initialize_plugin' );
+if ( !defined( 'WHSM_STORE_URL' ) ) {
+    define( 'WHSM_STORE_URL', 'https://www.thedotstore.com/' );
+}
+add_action( 'admin_init', 'whsm__initialize_plugin' );
 /**
  * Check Initialize plugin in case of WooCommerce plugin is missing.
  *
@@ -136,10 +144,22 @@ add_action( 'plugins_loaded', 'whsm__initialize_plugin' );
 if ( !function_exists( 'whsm__initialize_plugin' ) ) {
     function whsm__initialize_plugin()
     {
-        $wc_active = in_array( 'woocommerce/woocommerce.php', get_option( 'active_plugins' ), true );
-        if ( current_user_can( 'activate_plugins' ) && $wc_active !== true || $wc_active !== true ) {
-            add_action( 'admin_notices', 'whsm_plugin_admin_notice_required_plugin' );
+        /*Check WooCommerce Active or not*/
+        $active_plugins = get_option( 'active_plugins', array() );
+        
+        if ( is_multisite() ) {
+            $network_active_plugins = get_site_option( 'active_sitewide_plugins', array() );
+            $active_plugins = array_merge( $active_plugins, array_keys( $network_active_plugins ) );
+            $active_plugins = array_unique( $active_plugins );
+            if ( !in_array( 'woocommerce/woocommerce.php', apply_filters( 'active_plugins', $active_plugins ), true ) ) {
+                deactivate_plugins( '/woo-hide-shipping-methods-premium/woo-hide-shipping-methods.php', true );
+            }
+        } else {
+            if ( !in_array( 'woocommerce/woocommerce.php', apply_filters( 'active_plugins', get_option( 'active_plugins' ) ), true ) ) {
+                deactivate_plugins( '/woo-hide-shipping-methods-premium/woo-hide-shipping-methods.php', true );
+            }
         }
+        
         load_plugin_textdomain( 'woo-hide-shipping-methods', false, dirname( plugin_basename( __FILE__ ) ) . '/languages/' );
     }
 
@@ -177,10 +197,6 @@ register_deactivation_hook( __FILE__, 'deactivate_woo_hide_shipping_methods' );
  */
 require plugin_dir_path( __FILE__ ) . 'includes/class-woo-hide-shipping-methods.php';
 /**
- * User feedback admin notice
- */
-require plugin_dir_path( __FILE__ ) . 'includes/class-woo-hide-shipping-methods-user-feedback.php';
-/**
  * Begins execution of the plugin.
  *
  * Since everything within the plugin is registered via hooks,
@@ -198,128 +214,123 @@ if ( !function_exists( 'run_woo_hide_shipping_methods' ) ) {
 
 }
 run_woo_hide_shipping_methods();
-if ( !function_exists( 'woo_hide_shipping_methods_pro_plugin_path' ) ) {
-    function woo_hide_shipping_methods_pro_plugin_path()
-    {
-        return untrailingslashit( plugin_dir_path( __FILE__ ) );
-    }
-
-}
 /**
- * Helper function for logging
+ * Hide freemius account tab
  *
- * For valid levels, see `WC_Log_Levels` class
- *
- * Description of levels:
- *     'emergency': System is unusable.
- *     'alert': Action must be taken immediately.
- *     'critical': Critical conditions.
- *     'error': Error conditions.
- *     'warning': Warning conditions.
- *     'notice': Normal but significant condition.
- *     'info': Informational messages.
- *     'debug': Debug-level messages.
- *
- * @since    1.0.0
- *
- * @param string $message
- *
- * @return mixed log
+ * @since 1.4.0
  */
-if ( !function_exists( 'whsm_main_log' ) ) {
-    function whsm_main_log( $message, $level = 'debug' )
-    {
-        $chk_enable_logging = get_option( 'chk_enable_logging' );
-        if ( 'off' === $chk_enable_logging ) {
-            return;
-        }
-        $logger = wc_get_logger();
-        $context = array(
-            'source' => 'woo-hide-shipping-methods',
-        );
-        return $logger->log( $level, $message, $context );
-    }
 
-}
-add_action( 'admin_notices', 'whsm_main_notice_function' );
-/**
- * Notice function: When activate plugin then notice will display.
- *
- * @since    1.0.0
- *
- */
-if ( !function_exists( 'whsm_main_notice_function' ) ) {
-    function whsm_main_notice_function()
+if ( !function_exists( 'whsm_hide_account_tab' ) ) {
+    function whsm_hide_account_tab()
     {
-        $screen = get_current_screen();
-        $screen_id = ( $screen ? $screen->id : '' );
-        $screens = array( 'plugins', 'woocommerce_page_whsm-start-page' );
-        if ( !in_array( $screen_id, $screens, true ) ) {
-            return;
-        }
-        $whsm_admin = filter_input( INPUT_GET, 'whsm-hide-notice', FILTER_SANITIZE_STRING );
-        $wc_notice_nonce = filter_input( INPUT_GET, '_whsm_notice_nonce', FILTER_SANITIZE_STRING );
-        if ( isset( $whsm_admin ) && 'whsm_admin' === $whsm_admin && wp_verify_nonce( sanitize_text_field( $wc_notice_nonce ), 'whsm_hide_notices_nonce' ) ) {
-            delete_transient( 'whsm-admin-notice' );
-        }
-        /* Check transient, if available display notice */
-        
-        if ( get_transient( 'whsm-admin-notice' ) ) {
-            ?>
-            <div id="message" class="updated woocommerce-message woocommerce-admin-promo-messages welcome-panel whsm-panel">
-                <a class="woocommerce-message-close notice-dismiss" href="<?php 
-            echo  esc_url( wp_nonce_url( add_query_arg( 'whsm-hide-notice', 'whsm_admin' ), 'whsm_hide_notices_nonce', '_whsm_notice_nonce' ) ) ;
-            ?>"></a>
-                <p>
-                    <?php 
-            echo  sprintf( wp_kses( __( '<strong>Hide Shipping Method For WooCommerce is successfully installed and ready to go.</strong>', 'woo-hide-shipping-methods' ), array(
-                'strong' => array(),
-            ), esc_url( admin_url( 'options-general.php' ) ) ) ) ;
-            ?>
-                </p>
-                <p>
-                    <?php 
-            echo  wp_kses_post( __( 'Click on settings button and create your shipping method with multiple rules', 'woo-hide-shipping-methods' ) ) ;
-            ?>
-                </p>
-                <?php 
-            $url = add_query_arg( array(
-                'page' => 'whsm-start-page',
-            ), admin_url( 'admin.php' ) );
-            ?>
-                <p>
-                    <a href="<?php 
-            echo  esc_url( $url ) ;
-            ?>" class="button button-primary"><?php 
-            esc_html_e( 'Settings', 'woo-hide-shipping-methods' );
-            ?></a>
-                </p>
-            </div>
-            <?php 
-        }
+        return true;
+    }
     
-    }
-
+    whsm_fs()->add_filter( 'hide_account_tabs', 'whsm_hide_account_tab' );
 }
+
 /**
- * Show admin notice in case of WooCommerce plugin is missing.
+ * Include plugin header on freemius account page
  *
- * @since    1.0.0
+ * @since 1.4.0
  */
-if ( !function_exists( 'whsm_plugin_admin_notice_required_plugin' ) ) {
-    function whsm_plugin_admin_notice_required_plugin()
+
+if ( !function_exists( 'whsm_load_plugin_header_after_account' ) ) {
+    function whsm_load_plugin_header_after_account()
     {
-        $vpe_plugin = esc_html__( 'Hide Shipping Method For WooCommerce', 'woo-hide-shipping-methods' );
-        $wc_plugin = esc_html__( 'WooCommerce', 'woo-hide-shipping-methods' );
+        require_once plugin_dir_path( __FILE__ ) . 'admin/partials/header/plugin-header.php';
         ?>
-        <div class="error">
-            <p>
-                <?php 
-        echo  sprintf( esc_html__( '%1$s requires %2$s to be installed & activated!', 'woo-hide-shipping-methods' ), '<strong>' . esc_html( $vpe_plugin ) . '</strong>', '<a href="' . esc_url( 'https://wordpress.org/plugins/woocommerce/' ) . '" target="_blank"><strong>' . esc_html( $wc_plugin ) . '</strong></a>' ) ;
-        ?>
-            </p>
+        </div>
+        </div>
+        </div>
         </div>
         <?php 
     }
-
+    
+    whsm_fs()->add_action( 'after_account_details', 'whsm_load_plugin_header_after_account' );
 }
+
+/**
+ * Hide billing and payments details from freemius account page
+ *
+ * @since 1.4.0
+ */
+
+if ( !function_exists( 'whsm_hide_billing_and_payments_info' ) ) {
+    function whsm_hide_billing_and_payments_info()
+    {
+        return true;
+    }
+    
+    whsm_fs()->add_action( 'hide_billing_and_payments_info', 'whsm_hide_billing_and_payments_info' );
+}
+
+/**
+ * Hide powerd by popup from freemius account page
+ *
+ * @since 1.4.0
+ */
+
+if ( !function_exists( 'whsm_hide_freemius_powered_by' ) ) {
+    function whsm_hide_freemius_powered_by()
+    {
+        return true;
+    }
+    
+    whsm_fs()->add_action( 'hide_freemius_powered_by', 'whsm_hide_freemius_powered_by' );
+}
+
+/**
+ * Start plugin setup wizard before license activation screen
+ *
+ * @since 1.4.0
+ */
+
+if ( !function_exists( 'whsm_load_plugin_setup_wizard_connect_before' ) ) {
+    function whsm_load_plugin_setup_wizard_connect_before()
+    {
+        require_once plugin_dir_path( __FILE__ ) . 'admin/partials/dots-plugin-setup-wizard.php';
+        ?>
+        <div class="tab-panel" id="step5">
+            <div class="ds-wizard-wrap">
+                <div class="ds-wizard-content">
+                    <h2 class="cta-title"><?php 
+        echo  esc_html__( 'Activate Plugin', 'woo-hide-shipping-methods' ) ;
+        ?></h2>
+                </div>
+        <?php 
+    }
+    
+    whsm_fs()->add_action( 'connect/before', 'whsm_load_plugin_setup_wizard_connect_before' );
+}
+
+/**
+ * End plugin setup wizard after license activation screen
+ *
+ * @since 1.4.0
+ */
+
+if ( !function_exists( 'whsm_load_plugin_setup_wizard_connect_after' ) ) {
+    function whsm_load_plugin_setup_wizard_connect_after()
+    {
+        ?>
+        </div>
+        </div>
+        </div>
+        </div>
+        <?php 
+    }
+    
+    whsm_fs()->add_action( 'connect/after', 'whsm_load_plugin_setup_wizard_connect_after' );
+}
+
+/**
+ * Plugin compability with WooCommerce HPOS
+ *
+ * @since    1.4.0
+ */
+add_action( 'before_woocommerce_init', function () {
+    if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
+        \Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true );
+    }
+} );

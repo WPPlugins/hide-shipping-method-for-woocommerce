@@ -83,9 +83,9 @@ if ( ! class_exists( 'WC_Shipping_Methods_Table' ) ) {
 			$this->prepare_column_headers();
 			$per_page = $this->get_items_per_page( 'whsm_per_page' );
 
-			$get_search  = filter_input( INPUT_POST, 's', FILTER_SANITIZE_STRING );
-			$get_orderby = filter_input( INPUT_GET, 'orderby', FILTER_SANITIZE_STRING );
-			$get_order   = filter_input( INPUT_GET, 'order', FILTER_SANITIZE_STRING );
+			$get_search  = filter_input( INPUT_POST, 's', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
+			$get_orderby = filter_input( INPUT_GET, 'orderby', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
+			$get_order   = filter_input( INPUT_GET, 'order', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
 
 			$args = array(
 				'posts_per_page' => $per_page,
@@ -95,19 +95,34 @@ if ( ! class_exists( 'WC_Shipping_Methods_Table' ) ) {
 			);
 
 			if ( isset( $get_search ) && ! empty( $get_search ) ) {
-				$args['s'] = trim( wp_unslash( $get_search ) );
+				$new_url = esc_url_raw( add_query_arg('s', $get_search) );
+				
+				wp_safe_redirect($new_url);
+				wp_die();
+			} elseif( isset( $get_search ) && empty( $get_search ) ) {
+				$new_url = esc_url_raw( remove_query_arg('s') );
+				
+				wp_safe_redirect($new_url);
+				wp_die();
+			} else {
+				$get_search = filter_input( INPUT_GET, 's', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
+				if ( isset( $get_search ) && ! empty( $get_search ) ) {
+					$args['s'] = trim( wp_unslash( $get_search ) );
+				}
 			}
 
+			// phpcs:disable
 			if ( isset( $get_orderby ) && ! empty( $get_orderby ) ) {
 				if ( 'title' === $get_orderby ) {
 					$args['orderby'] = 'title';
 				} elseif ( 'amount' === $get_orderby ) {
-					$args['meta_key'] = 'sm_product_cost';// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+					$args['meta_key'] = 'sm_product_cost';
 					$args['orderby']  = 'meta_value_num';
 				} elseif ( 'date' === $get_orderby ) {
 					$args['orderby'] = 'date';
 				}
 			}
+			// phpcs:enable
 
 			if ( isset( $get_order ) && ! empty( $get_order ) ) {
 				if ( 'asc' === strtolower( $get_order ) ) {
@@ -243,13 +258,27 @@ if ( ! class_exists( 'WC_Shipping_Methods_Table' ) ) {
 			if ( 0 === $item->ID ) {
 				return esc_html__( 'Everywhere', 'woo-hide-shipping-methods' );
 			}
-            $shipping_method_list  = get_post_meta( $item->ID, 'shipping_method_list', true );
+
 			$shipping_array = array();
-			if (!empty($shipping_method_list)) {
-                foreach ($shipping_method_list as $val) {
-                    $shipping_array[] = $val;
-                }
-            }
+			$get_sm_option = get_post_meta( $item->ID, 'get_shipping_method_option', true );
+			if ( isset( $get_sm_option ) && !empty( $get_sm_option ) && 'custom_shipping_method' === $get_sm_option ) {
+				$get_shipping_option = get_post_meta( $item->ID, 'get_shipping_option', true );
+				if (!empty($get_shipping_option)) {
+					$shipping_method_list = explode(", ", $get_shipping_option);
+					$shipping_method_list = array_map('trim', $shipping_method_list);
+	                foreach ($shipping_method_list as $val) {
+	                    $shipping_array[] = $val;
+	                }
+	            }
+			} else {
+				$shipping_method_list = get_post_meta( $item->ID, 'shipping_method_list', true );
+				if (!empty($shipping_method_list)) {
+	                foreach ($shipping_method_list as $val) {
+	                    $shipping_array[] = $val;
+	                }
+	            }
+			}
+
             if (!empty($shipping_array)) {
                 $shipping_method_title =  implode( ', ', $shipping_array );
                 return $shipping_method_title;
@@ -269,11 +298,11 @@ if ( ! class_exists( 'WC_Shipping_Methods_Table' ) ) {
 			if ( 0 === $item->ID ) {
 				return esc_html__( 'Everywhere', 'woo-hide-shipping-methods' );
 			}
-
-			if ( 'publish' === $item->post_status ) {
-				$status = 'Enable';
+			$status = get_post_meta( $item->ID, 'whsm_status' );
+			if ( 'publish' === $item->post_status || 'on' === $status ) {
+				$status = '<label class="switch"><input type="checkbox" name="sm_status" value="on" data-smid='. esc_attr( $item->ID ) .' checked><div class="slider round"></div></label>';
 			} else {
-				$status = 'Disable';
+				$status = '<label class="switch"><input type="checkbox" name="sm_status" value="off" data-smid='. esc_attr( $item->ID ) .'><div class="slider round"></div></label>';
 			}
 
 			return $status;
@@ -334,10 +363,10 @@ if ( ! class_exists( 'WC_Shipping_Methods_Table' ) ) {
 		 * @since 1.0.0
 		 */
 		public function process_bulk_action() {
-			$delete_nonce     = filter_input( INPUT_POST, '_wpnonce', FILTER_SANITIZE_STRING );
+			$delete_nonce     = filter_input( INPUT_POST, '_wpnonce', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
 			$get_method_id_cb = filter_input( INPUT_POST, 'method_id_cb', FILTER_SANITIZE_NUMBER_INT, FILTER_REQUIRE_ARRAY );
 			$method_id_cb     = ! empty( $get_method_id_cb ) ? array_map( 'sanitize_text_field', wp_unslash( $get_method_id_cb ) ) : array();
-			$get_tab          = filter_input( INPUT_GET, 'tab', FILTER_SANITIZE_STRING );
+			$get_tab          = filter_input( INPUT_GET, 'tab', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
 
 			$action = $this->current_action();
 
@@ -397,7 +426,7 @@ if ( ! class_exists( 'WC_Shipping_Methods_Table' ) ) {
 		 * @since 1.0.0
 		 *
 		 */
-		public static function whsm_find( $args = '' , $get_orderby) {
+		public static function whsm_find( $args = '' ) {
 			$defaults = array(
 				'post_status'    => 'any',
 				'posts_per_page' => - 1,
@@ -430,16 +459,23 @@ if ( ! class_exists( 'WC_Shipping_Methods_Table' ) ) {
 		}
 
 		/**
-		 * Set column_headers property for table list
-		 *
-		 * @since 1.0.0
-		 */
-		protected function prepare_column_headers() {
-			$this->_column_headers = array(
-				$this->get_columns(),
-				array(),
-				$this->get_sortable_columns(),
-			);
-		}
+	     * Display the search box.
+	     *
+	     * @since 3.1.0
+	     * @access public
+	     *
+	     * @param string $text    The 'submit' button label.
+	     * @param string $input_id The input id.
+	     */
+	    public function search_box( $text, $input_id ) {
+	    	$input_id = $input_id . '-search-input';
+	        ?>
+	        <p class="search-box">
+				<label class="screen-reader-text" for="<?php echo esc_attr( $input_id ); ?>"><?php esc_html_e( $text, 'woo-hide-shipping-methods' ); ?>:</label>
+				<input type="search" id="<?php echo esc_attr( $input_id ); ?>" placeholder="<?php esc_attr_e( 'Rule title', 'woo-hide-shipping-methods' ) ?>" name="s" value="<?php _admin_search_query(); ?>" />
+					<?php submit_button( $text, '', '', false, array( 'id' => 'search-submit' ) ); ?>
+			</p>
+        	<?php
+    	}
 	}
 }
