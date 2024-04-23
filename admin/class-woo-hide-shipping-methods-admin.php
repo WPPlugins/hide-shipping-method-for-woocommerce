@@ -1553,11 +1553,11 @@ class Woo_Hide_Shipping_Methods_Admin
         if ( 'afrd' === $other_plugin ) {
             
             if ( class_exists( 'Advanced_Flat_Rate_Shipping_For_WooCommerce_Pro' ) ) {
-                /* Free */
+                $get_all_shipping = array();
                 
-                if ( class_exists( 'Advanced_Flat_Rate_Shipping_For_WooCommerce_Free_Admin' ) ) {
-                    $adrsfwp = new Advanced_Flat_Rate_Shipping_For_WooCommerce_Free_Admin( '', '' );
-                    $get_all_shipping = $adrsfwp::afrsm_get_shipping_method( 'not_list' );
+                if ( class_exists( 'Advanced_Flat_Rate_Shipping_For_WooCommerce_Pro_Admin' ) ) {
+                    $adrsfwp = new Advanced_Flat_Rate_Shipping_For_WooCommerce_Pro_Admin( '', '' );
+                    $get_all_shipping = $adrsfwp::afrsm_pro_get_shipping_method( 'not_list' );
                 }
                 
                 if ( !empty($get_all_shipping) ) {
@@ -1644,11 +1644,17 @@ class Woo_Hide_Shipping_Methods_Admin
      */
     public function whsm_compatible_shipping_plugin_list()
     {
-        $whsm_default_cslist = array( 'flat_rate', 'free_shipping', 'local_pickup' );
+        $whsm_default_cslist = array(
+            'flat_rate',
+            'free_shipping',
+            'local_pickup',
+            'per_product'
+        );
         $whsm_all_cslist = array(
             'flat_rate',
             'free_shipping',
             'local_pickup',
+            'per_product',
             'advanced_flat_rate_shipping',
             'table_rate',
             'flexible_shipping_single',

@@ -736,8 +736,8 @@
             $('.' + popupName).hide();
         });
 
-        $(document).on('click', '.dpb-popup', function () {
-            var promotional_id  = $(this).find('.dpbpop-close').attr('data-bar-id');
+        $(document).on('click', '.dpb-popup .dpb-popup-meta a', function () {
+            var promotional_id = $(this).parents().find('.dpbpop-close').attr('data-bar-id');
 
             //Create a new Student object using the values from the textfields
             var apiData = {

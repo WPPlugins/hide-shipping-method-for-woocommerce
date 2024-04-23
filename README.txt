@@ -3,112 +3,142 @@ Plugin URI: https://www.thedotstore.com/hide-shipping-method-for-woocommerce
 Author: Thedotstore
 Author URI: https://www.thedotstore.com/
 Contributors: dots, jitendrabanjara1991, jariwalasagar
-Stable tag: 1.4.0
+Stable tag: 1.4.1
 Tags: free shipping, hide shipping method, free shipping, local pickup, WooCommerce
 Requires PHP: 5.3
 Requires at least: 5.0
-Tested up to: 6.2.2
-WC tested up to: 7.9.0
+Tested up to: 6.4.2
+WC tested up to: 8.3.1
 Donate link: https://www.thedotstore.com/
 Copyright: (c) 2015-2019 Thedotstore all rights reserved (support@thedotstore.com)
-Here is a short description of the plugin.  This should be no more than 150 characters. No markup here.
+
+Allows store owners to hide shipping methods based on specific conditions!
 
 == Description ==
 
-<a href ="https://bit.ly/2Jmj9gc" target="_blank">Hide Shipping Method For WooCommerce plugin</a> allows you to hide WooCommerce default shipping methods as well as a third-party shipping plugin in your WordPress store.
+Struggling with unwanted shipping options cluttering your WooCommerce checkout? Clean up your checkout page with our <a href ="https://bit.ly/2Jmj9gc" target="_blank">Hide Shipping Method For WooCommerce plugin!</a>
 
-The plugin automatically hides all other shipping methods when “free shipping” is available during the cart/checkout process. It also includes an option to keep “local pickup” available alongside “free shipping”
+This powerful plugin gives you the ability <strong>to hide shipping methods based on custom conditions,</strong> providing a streamlined checkout experience for your customers. Upgrade your checkout process today!
 
-Conditional Hide Shipping Method Rules, you can hide shipping method by to hide WooCommerce Shipping methods on your cart and checkout pages.
 
-Pro Plugin Demo : <a href ="https://pluginsdemo.thedotstore.com/hide-shipping-method-for-woocommerce/" target="_blank">View Demo</a>
+[youtube https://www.youtube.com/watch?v=G8xIBIJbav4]
 
-= Key Features: =
 
-* Hide all other shipping methods and when "Free Shipping" available on the cart page.
-* Hide all other shipping methods and when "Free Shipping" and "Local Pickup" available on the cart page.
-* Conditional Hide shipping method Rules - you can hide different shipping methods as per different sets of rules.
-* Hide Shipping Methods & Options based on Various Conditions. 
-* Conditional Hide Shipping Method Rules-based by Product
-* Conditional Hide Shipping Method Rules-based by category product 
-* Conditional Hide Shipping Method Rules-based by Tag's Product
-* Conditional Hide Shipping Method Rules-based by user-specific
-* Conditional Hide Shipping Method Rules-based by Order Cart sub-total (Before discount)
-* Conditional Hide Shipping Method Rules-based by Quantity 
+* <strong>Plugin Demo:</strong> <a href ="https://pluginsdemo.thedotstore.com/hide-shipping-method-for-woocommerce/" target="_blank">View Demo</a>
 
-= Benefits of the Plugin for Your Customers: =
 
-* Reduced hassles
+== 📒 KEY FEATURES ==
 
-Multiple shipping methods make the shopping tough for buyers. Worst is when the non-applicable shipping methods aren’t disabled, and a customer completes the lengthy checkout process, just to go back to the checkout page and correct the shipping method before completing the purchase. Definitely not good! Use our plugin to avoid such a situation.
+* <strong> Hide Shipping Methods based on Shipping Classes:</strong> Hide specific shipping methods based on the classes you’ve created. You can select one, multiple, or even hide methods for products without a shipping class.
+* <strong> Hide All Shipping Methods when Free Shipping is Available:</strong> Optimize your free shipping offer by hiding other unnecessary shipping methods.
+* <strong> Conditional Hide Shipping:</strong> Create dynamic rules to hide shipping options based on delivery dates, days, times, product categories, and more.
+* <strong> Hide Unsupported Shipping Methods:</strong> Keep your shipping options relevant by hiding unsupported methods.
+* <strong> Manage Multiple Hide Shipping Options:</strong> Enjoy complete flexibility in managing multiple hide shipping conditions.
+* <strong> Smooth Free Shipping:</strong> Ensure a seamless free shipping experience for your customers.
+* <strong> Country-Based Shipping:</strong> Conditionally hide shipping methods based on the customer's country.
+* <strong> User Roles-Based Shipping:</strong> Customize shipping methods visibility based on user roles.
+* <strong> Product SKU-Based Shipping:</strong> You can even control the visibility of shipping methods based on product SKUs.
 
-* Minimal Options during Checkout
 
-An ideal the checkout page is that which has minimal options on it. The messy it will be, the lesser will be your chances of a successful sale. How to do it? Well, what about reducing the unnecessary shipping methods from your checkout pages as per the cart/items. It will surely enhance the clarity and usability of your checkout page.
+== 🚀 PLUGIN USE CASES ==
 
-* Better Purchasing Experience
-
-With a slight improved in the checkout speed and a fair checkout page that is quite understandable for even the naive buyers, your online store with definitely does better. So, utilize the basic and advanced shipping method hiding capabilities of hiding Shipping Method for WooCommerce Plugin to deliver a better purchase experience.
-
-= Compatibility: =
-
-Hide Shipping Method For WooCommerce Plugin will be compatible with the shipping methods displayed by a third party plugin. It is already tested for the following shipping methods and works perfectly fine.
-* <a href ="https://wordpress.org/plugins/woo-extra-flat-rate/" target="_blank">Advanced Flat Rate Shipping Method WooCommerce</a>
-* <a href ="https://wordpress.org/plugins/flexible-shipping/" target="_blank">Table Rate for WooCommerce by Flexible Shipping</a>
-* <a href ="https://woocommerce.com/products/table-rate-shipping/" target="_blank">Table Rate Shipping</a>
-* <a href ="https://wordpress.org/plugins/weight-based-shipping-for-woocommerce/" target="_blank">WooCommerce Weight Based Shipping</a> 
-
-= Plugin Use Case: =
-
-* Example 1:
-
-Let’s consider that your online store is shipping food items for free when the customer is in the same city as yours. Though you’ve applied all free shipping related features and shipping cost is zero, your store still has 3-4 shipping methods, out of which, choosing one is mandatory.
-
-In this case, the customer will have to choose the one that helps him avail of free shipping. However, is it how the process should move forward ideally?
-
-Obviously, no.
-
-Use Hide Shipping Method for WooCommerce & disable all other shipping methods when free shipping is applicable. And ta-da! Your buyer won’t have to get confused anymore.
-
- 
-
-* Example 2:
-
-Let’s say you want to apply this condition to your online store –
-
-If the product weighs more than 25 pounds or state is not Texas in the USA, or product a category is JEWELS,
-
-Show only one shipping method on the checkout page i.e. ‘CUSTOM’.
-
-Can you do it with your WooCommerce settings?
-
-Well, Hide Shipping Method for WooCommerce Plugin works well for this scenario.
-
-Just add all these rules (basic rules, as per plugin’s terminology) for a hide shipping method and enable the advanced setting ‘Any One Rule Match’ before saving the configuration!
-
-= Hide Shipping Method For WooCommerce Pro version: =
-
-Need even more features? upgrade to <a href ="https://bit.ly/2Jmj9gc">Hide Shipping Method For WooCommerce PRO</a> to get all the advanced features.
-
-<li>Hide Specific Shipping Methods when Free Shipping is enabled</li>
-<li>Manage Conditional Hide Shipping Rules</li>
-<li>Hide shipping method by Location Specific Rule - It could be related to the country, state, postal code or custom zone.</li>
-<li>Hide shipping method by Product Specific Rule - It could be related to the product name, product category, product SKU</li>
-<li>Hide shipping method by Variable product or tag. Attribute Specific Rule - It could be related to color or size or product or variable product.</li>
-<li>Hide shipping method by User Specific Rule - It could be related to the user or user role.</li>
-<li>Hide shipping method by Cart Specific Rule - It could be related to cart subtotal (before or after discount), cart quantity, cart weight (in kilograms), shipping class or coupon.</li>
-<li>You can set advanced rules (Min Quantity, Max Quantity & unique hide shipping) related to the following parameters - (Product Qty Product Weight Product Subtotal Category Subtotal Category Weight Total Cart Qty Total Cart Weight Total Cart Subtotal)</li>
-
-= Explore our other plugins to supercharge your WordPress website: =
 <ol>
-<li> <a href ="http://www.thedotstore.com/advanced-flat-rate-shipping-method-for-woocommerce">Advance Flat Rate Shipping Method For WooCommerce</a></li>
-<li> <a href ="https://www.thedotstore.com/woocommerce-blocker-lite-prevent-fake-orders-blacklist-fraud-customers/">Blocker – Prevent Fake Orders And Blacklist Fraud Customers for WooCommerce </a></li>
-<li> <a href ="http://www.thedotstore.com/woocommerce-enhanced-ecommerce-analytics-integration-with-conversion-tracking">Enhanced Ecommerce Google Analytics for WooCommerce</a></li>
-<li> <a href ="https://www.thedotstore.com/woocommerce-category-banner-management/">Category Banner Management for Woocommerce</a></li>
-<li> <a href ="https://www.thedotstore.com/woocommerce-conditional-product-fees-checkout/">Conditional Product Fees For WooCommerce Checkout</a></li>
-<li> <a href ="https://www.thedotstore.com/woocommerce-advanced-product-size-charts/">Advanced Product Size Charts for WooCommerce</a></li>
-<li> <a href ="http://www.thedotstore.com/advance-menu-manager-wordpress/">Advance Menu Manager for WordPress</a></li>
+<li><strong>Create a professional checkout experience:</strong> Hide unnecessary shipping methods for a cleaner and more professional checkout page.</li>
+<li><strong>Simplify shipping for certain products:</strong> If certain products only require specific shipping methods, you can hide the rest.</li>
+<li><strong>Optimizing free shipping promotion:</strong> Ensure customers take advantage of free shipping by hiding the alternatives.</li>
+<li><strong>Location specific shipping:</strong> Handle geographically complicated shipping options by hiding unsupported methods.</li>
+<li><strong>VIP Customers:</strong> Reward specific user roles by offering them exclusive shipping methods.</li>
+<li><strong>Weight-based items:</strong> Limit shipping methods for weight-based items to ensure appropriate delivery.</li>
 </ol>
+
+
+== ⭐ REVIEWS (5-star by 100+ users) ==
+
+* "The plugin is easily controlled on the backend. Good plugin." - Pablo Méndez
+* "The team is very helpful and responsive. They helped us to set the plugin. Thank you guys once again!" - Carlos Stubler
+* "Once familiarized with the interface, it's a powerful tool. Support was also fast and efficient." - Dom
+* "I can finally hide my shipping methods based on date & time. Thanks for this great add-on." - Kelly John
+* "Kindly reviewed our case and provided an instant solution. Please keep up the good work!" - Vineet Gray
+
+
+== 👀 WHAT MAKES US STAND OUT ==
+
+We at Dotstore firm focus on producing WooCommerce plugins that don't just solve problems, but do so with unmatched efficiency and ease of use.
+
+
+* <strong>Top-of-the-Line Customer Support:</strong> Our skilled support team is recognized for their speedy, accurate response to your queries.
+* <strong>Solutions you can trust:</strong> We develop each plugin with precision, ensuring performance optimization and functionality that'll help you get the most out of your WooCommerce store.
+* <strong>Flexibility for Customization:</strong> Our plugins are highly customizable and compatible, fulfilling the individual needs of your store be it retail or membership-based.
+
+
+With Dotstore, your WooCommerce store's success is our mission!
+
+
+== 📣 PREMIUM: Hide Shipping Methods —  <a href ="https://bit.ly/2Jmj9gc" target="_blank">Try Pro Version Today!</a> ==
+
+
+== ✅ NEED EVEN MORE FEATURES? ==
+
+
+Upgrade to <a href ="https://bit.ly/2Jmj9gc" target="_blank">Hide Shipping Method For WooCommerce PRO</a> to get all the advanced features.
+
+
+* Hide Specific Shipping Methods when Free Shipping is enabled
+* Manage Conditional Hide Shipping Rules
+* Hide shipping method by Location Specific Rule – It could be related to the country, state, postal code or custom zone.
+* Hide shipping method by Product Specific Rule – It could be related to the product name, product category, product SKU
+* Hide shipping method by Variable product or tag. Attribute Specific Rule – It could be related to color or size or product or variable product.
+* Hide shipping method by User Specific Rule – It could be related to the user or user role.
+* Hide shipping method by Cart Specific Rule – It could be related to cart subtotal (before or after discount), cart quantity, cart weight (in kilograms), shipping class or coupon.
+* You can set advanced rules (Min Quantity, Max Quantity & unique hide shipping) related to the following parameters – (Product Qty Product Weight Product Subtotal Category Subtotal Category Weight Total Cart Qty Total Cart Weight Total Cart Subtotal)
+
+
+== 💁 How to’s Plugin Guide ==
+
+
+🔖 <a href ="https://www.thedotstore.com/hide-shipping-cart-page/" target="_blank">How to Hide Shipping on WooCommerce Cart Page?</a>
+🔖 <a href ="https://www.thedotstore.com/hide-weight-based-shipping-options/" target="_blank">How to Hide Shipping Methods Based on Order Weight?</a>
+🔖 <a href ="https://www.thedotstore.com/condition-based-hide-woocommerce-shipping-methods/" target="_blank">How to Hide WooCommerce Shipping Methods For Certain Conditions?</a>
+🔖 <a href ="https://www.thedotstore.com/hide-shipping-method-depending-on-day-time/" target="_blank">How to Hide the Shipping Method Depending On Day Time in WooCommerce</a>
+🔖 <a href ="https://www.thedotstore.com/hide-shipping-methods-woocommerce/" target="_blank">How to Hide All Other Shipping Methods when the cart has Free Shipping</a>
+🔖 <a href ="https://www.thedotstore.com/hide-woocommerce-shipping-methods/" target="_blank">How to Hide WooCommerce Shipping Methods?</a>
+
+
+== 📣 PREMIUM: Hide Shipping Methods —  <a href ="https://bit.ly/2Jmj9gc" target="_blank">Try Pro Version Today!</a> ==
+
+
+== ☎️ CONTACT US ==
+
+<ul>
+ <li><strong>Free plugin:</strong> Need Technical Help? - <a href ="https://wordpress.org/support/plugin/hide-shipping-method-for-woocommerce/" target="_blank">Click here</a></li>
+ <li><strong>Pro Plugin:</strong>  PRE-SALE Questions - <a href ="https://www.thedotstore.com/support/" target="_blank">Click here</a> or <a href ="https://docs.thedotstore.com/category/178-introduction-getting-started" target="_blank">Review Help Document</a></li>
+</ul>
+
+
+== 💎 EXPLORE OUR OTHER PLUGINS TO SUPERCHARGE YOUR WEBSITE ==
+
+== 👉 Premium WooCommerce Plugins list ==
+
+<ol>
+<li>
+<a href ="https://www.thedotstore.com/flat-rate-shipping-plugin-for-woocommerce/" target="_blank">Flat-rate shipping plugins for WooCommerce</a></li>
+<li><a href ="https://www.thedotstore.com/woocommerce-extra-fees-plugin" target="_blank">WooCommerce Extra Fees</li>
+<li><a href ="https://www.thedotstore.com/hide-shipping-method-for-woocommerce" target="_blank">Hide Shipping Method For WooCommerce</a></li>
+<li><a href ="https://www.thedotstore.com/woocommerce-product-attachment" target="_blank">Product Attachment For WooCommerce</a></li>
+<li><a href ="https://www.thedotstore.com/woocommerce-advanced-product-size-charts/" target="_blank">Advanced Product Size Charts Plugin</a></li>
+<li><a href ="https://www.thedotstore.com/product-sample-woocommerce/" target="_blank">Product Sample for WooCommerce</a></li>
+<li><a href ="https://www.thedotstore.com/woocommerce-blocker-lite-prevent-fake-orders-blacklist-fraud-customers/" target="_blank">Blocker – Prevent Fake Orders And Blacklist Fraud Customers</a></li>
+<li><a href ="http://www.thedotstore.com/woocommerce-enhanced-ecommerce-analytics-integration-with-conversion-tracking" target="_blank">Enhanced Ecommerce Google Analytics for WooCommerce</a></li>
+<li><a href ="https://www.thedotstore.com/conditional-payments-for-woocommerce/" target="_blank">Conditional Payments For WooCommerce</a></li>
+<li><a href ="https://www.thedotstore.com/woocommerce-advanced-usps-shipping-method/" target="_blank">Advanced USPS Shipping Plugin</a></li>
+<li><a href ="https://www.thedotstore.com/woocommerce-multi-vendor-shipping-addon/" target="_blank">WooCommerce Multi-Vendor Shipping Addon</a></li>
+<li><a href ="https://www.thedotstore.com/woocommerce-category-banner-management/" target="_blank">Category Banner Management for Woocommerce</a></li>
+<li><a href ="https://www.thedotstore.com/woocommerce-product-finder" target="_blank">Product Finder For WooCommerce</a></li>
+<li><a href ="https://www.thedotstore.com/woocommerce-conditional-discount-rules-for-checkout" target="_blank">Conditional Discount Rules For WooCommerce Checkout</a></li>
+<li><a href ="https://www.thedotstore.com/woocommerce-checkout-for-digital-goods/" target="_blank">WooCommerce Checkout For Digital Goods</a></li>
+<li><a href ="https://www.thedotstore.com/attribute-stock-woocommerce/" target="_blank">WooCommerce Attribute Stock</a></li>
+</ol>
+
 
 == Installation ==
 
@@ -135,35 +165,63 @@ In the search field type Hide Shipping Method For WooCommerce and click Search P
 
 == Frequently Asked Questions ==
 
-= In which WordPress version this Plugin is compatible? =
+= What WordPress versions are compatible with this plugin? =
 
-It is compatible from 3.8 to 5.3 WordPress version.
+The Hide Shipping Method for WooCommerce Plugin is compatible with WordPress versions from 3.8 up to 5.3, ensuring broad compatibility across various site architectures.
 
-= In which WooCommerce version this Plugin is compatible? =
+= Which versions of WooCommerce does this plugin support? =
 
-It is compatible for 2.6 and greater than WooCommerce plugin
+This plugin is fine-tuned for WooCommerce versions 2.6 and above, guaranteeing seamless integration with a wide range of WooCommerce releases.
 
-= I want to hide a specific shipping method, and not all, when free shipping is there, and not all? Can I do it using Hide Shipping Method for WooCommerce Plugin? =
+=Can I hide only specific shipping methods when free shipping is available? =
 
-Yes. This plugin lets you hide specific shipping methods when free shipping is enabled. Just choose the relevant option, available for it in the plugin settings, and add the names of shipping method(s) to be hidden for your store. Once you’ll save settings, the desired configuration will work for the e-commerce store.
+Absolutely! Our plugin allows you to hide particular shipping methods whenever free shipping becomes available. Simply navigate to the plugin settings, select the relevant configuration option, and specify the shipping methods you wish to conceal. Your settings are activated immediately after saving, applying your preferences to the storefront.
 
-= Can I hide all Shipping methods when free shipping or local pickup shows up on the cart page? =
+= Is it possible to hide all shipping methods when free shipping or local pickup is selected? =
 
-Yes. And it’s very easy to do with our plugin.
+Yes, with ease. The plugin provides an option to hide all shipping methods when either free shipping or local pickup is chosen for the order, streamlining your shipping options efficiently.
 
-= Is it possible to hide a custom shipping method using the Hide Shipping Method for WooCommerce Plugin? =
+= How do I hide a custom shipping method with this plugin? =
 
-Yes. For this, go to any product page, on which your custom shipping method is applicable. Find the slug (in the ‘value’ field) assigned to the custom plugin and add it to the list of shipping methods that are to be hidden from the checkout page.
+To hide a custom shipping method, visit the product page where this shipping method is applicable. Locate the slug (found in the 'value' field) for the custom shipping method and incorporate it into your list of shipping methods to be hidden during checkout.
 
-= Is that possible to hide a custom shipping method? =
+= Can the plugin hide shipping methods based on specific conditions beyond free shipping? =
 
-Yes, you can set by its slug. Kindly please <a href ="https://ibb.co/P50C70x">click here</a> to check this screenshoot.
+The plugin excels in versatility, offering features to hide shipping methods under various conditions, such as:
+Based on Shipping Classes: Conceal shipping options based on the classes defined in your WooCommerce settings, including selecting specific classes or products without any shipping class.
+Conditional Hide Shipping: Develop basic or advanced rules for hiding shipping methods based on delivery dates, times, products, categories, and more.
+
+= Can shipping methods be hidden based on the destination country or state? =
+
+Yes, the premium version of the plugin allows you to hide shipping methods depending on the destination country or state, providing more control over your shipping options.
+
+= Is it possible to manage multiple hide shipping options? =
+
+Absolutely. The plugin facilitates the management of numerous hide shipping rules, letting you specify different conditions for when to display or hide shipping methods to cater to varied logistics strategies.
+
+= Can the plugin hide shipping methods based on the total order weight? =
+
+Yes, one of the practical use cases of our plugin is the ability to hide shipping methods based on the total weight of the order, enhancing the customization of shipping options for your store.
+
+= Does the plugin support hiding shipping for specific user roles? =
+
+Indeed, the plugin provides a sophisticated feature to hide shipping methods based on user roles, allowing for tailored shipping experiences for different customer segments.
+
+= Can I receive customer support if I encounter issues with the plugin? =
+
+Certainly! We pride ourselves on top-of-the-line customer support. Our team is responsive, fast, and ready to offer clear and quick solutions to any issues you may face, ensuring an exceptional experience with our plugin.
 
 == Upgrade Notice ==
 
 Automatic updates should work great for you.  As always, though, we recommend backing up your site prior to making any updates just to be sure nothing goes wrong.
 
 == Changelog ==
+= 1.4.1 - 12-12-2023 =
+* [Bug Fix] Minor fixes related to the compatibility issue with Flat Rate Shipping plugin
+* [Enhancement] Plugin compatibility with the Per Product Shipping by WooCommerce
+* [Enhancement] Compatible with WooCommerce 8.3.x
+* [Enhancement] Compatible with WordPress 6.4.x
+
 = 1.4.0 - 08-08-2023 =
 * [Enhancement] Added a toggle button on the listing page to change the rule status
 * [Enhancement] Added option in the "Screen Options" to hide/show rules listing columns

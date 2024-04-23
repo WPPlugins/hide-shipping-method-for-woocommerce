@@ -1707,6 +1707,10 @@ class Woo_Hide_Shipping_Methods_Public
                     $shipping_method_list = get_post_meta( $sm_id, 'shipping_method_list', true );
                     if ( !empty($available_shipping_methods) ) {
                         foreach ( $available_shipping_methods as $methods => $details ) {
+                            $per_prod_sm = $methods;
+                            if ( 'per_product' === $methods ) {
+                                $methods = esc_html( $methods . ':' . $details->instance_id );
+                            }
                             
                             if ( false !== strpos( $methods, ':' ) ) {
                                 $ship_method = explode( ':', $methods );
@@ -1717,7 +1721,13 @@ class Woo_Hide_Shipping_Methods_Public
                             if ( in_array( $ship_method[0], $whsm_cslist['compatible_shipping'], true ) ) {
                                 if ( !empty($shipping_method_list) ) {
                                     if ( in_array( $methods, $shipping_method_list, true ) ) {
-                                        unset( $available_shipping_methods[$methods] );
+                                        
+                                        if ( 'per_product' === $per_prod_sm ) {
+                                            unset( $available_shipping_methods[$per_prod_sm] );
+                                        } else {
+                                            unset( $available_shipping_methods[$methods] );
+                                        }
+                                    
                                     }
                                 }
                             }

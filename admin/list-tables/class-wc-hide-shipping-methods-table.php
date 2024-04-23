@@ -20,6 +20,7 @@ if ( ! class_exists( 'WC_Shipping_Methods_Table' ) ) {
 		const post_type = 'wc_whsm';
 		private static $wc_whsm_found_items = 0;
 		private static $admin_object = null;
+		public $_column_headers = null;
 
 		/**
 		 * get_columns function.
@@ -98,12 +99,12 @@ if ( ! class_exists( 'WC_Shipping_Methods_Table' ) ) {
 				$new_url = esc_url_raw( add_query_arg('s', $get_search) );
 				
 				wp_safe_redirect($new_url);
-				wp_die();
+				exit;
 			} elseif( isset( $get_search ) && empty( $get_search ) ) {
 				$new_url = esc_url_raw( remove_query_arg('s') );
 				
 				wp_safe_redirect($new_url);
-				wp_die();
+				exit;
 			} else {
 				$get_search = filter_input( INPUT_GET, 's', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
 				if ( isset( $get_search ) && ! empty( $get_search ) ) {
@@ -148,11 +149,7 @@ if ( ! class_exists( 'WC_Shipping_Methods_Table' ) ) {
 		/**
 		 */
 		public function no_items() {
-			if ( isset( $this->error ) ) {
-				echo esc_html($this->error->get_error_message());
-			} else {
-				esc_html_e( 'No rule found.', 'woo-hide-shipping-methods' );
-			}
+			esc_html_e( 'No rule found.', 'woo-hide-shipping-methods' );
 		}
 
 		/**

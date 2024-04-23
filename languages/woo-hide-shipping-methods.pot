@@ -3,9 +3,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Hide Shipping Method For WooCommerce Pro (Premium) "
-"1.4.0\n"
+"1.4.1\n"
 "Report-Msgid-Bugs-To: https://www.multidots.com/contact/\n"
-"POT-Creation-Date: 2023-08-07 14:05:27+00:00\n"
+"POT-Creation-Date: 2023-12-12 06:15:57+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -224,8 +224,8 @@ msgstr ""
 #: admin/class-woo-hide-shipping-methods-admin.php:154
 #: admin/class-woo-hide-shipping-methods-admin.php:241
 #: admin/class-woo-hide-shipping-methods-admin.php:300
-#: admin/list-tables/class-wc-hide-shipping-methods-table.php:242
-#: admin/list-tables/class-wc-hide-shipping-methods-table.php:354
+#: admin/list-tables/class-wc-hide-shipping-methods-table.php:239
+#: admin/list-tables/class-wc-hide-shipping-methods-table.php:351
 #: admin/partials/form-whsm.php:1215 admin/partials/form-whsm.php:1487
 #: admin/partials/form-whsm.php:1688 admin/partials/form-whsm.php:1828
 #: admin/partials/form-whsm.php:1968 admin/partials/form-whsm.php:2113
@@ -689,86 +689,86 @@ msgstr ""
 msgid "Settings have been saved successfully."
 msgstr ""
 
-#: admin/class-woo-hide-shipping-methods-admin.php:2175
+#: admin/class-woo-hide-shipping-methods-admin.php:2167
 msgid "If you like "
 msgstr ""
 
-#: admin/class-woo-hide-shipping-methods-admin.php:2175
+#: admin/class-woo-hide-shipping-methods-admin.php:2167
 msgid "Hide Shipping Method For WooCommerce "
 msgstr ""
 
-#: admin/class-woo-hide-shipping-methods-admin.php:2175
+#: admin/class-woo-hide-shipping-methods-admin.php:2167
 msgid "plugin, please leave us &#9733;&#9733;&#9733;&#9733;&#9733; ratings on "
 msgstr ""
 
-#: admin/class-woo-hide-shipping-methods-admin.php:2175
+#: admin/class-woo-hide-shipping-methods-admin.php:2167
 msgid "DotStore"
 msgstr ""
 
-#: admin/class-woo-hide-shipping-methods-admin.php:2567
+#: admin/class-woo-hide-shipping-methods-admin.php:2559
 msgid "Data has been Exported!"
 msgstr ""
 
-#: admin/class-woo-hide-shipping-methods-admin.php:2590
+#: admin/class-woo-hide-shipping-methods-admin.php:2582
 msgid "Please upload a file to import"
 msgstr ""
 
-#: admin/class-woo-hide-shipping-methods-admin.php:2597
+#: admin/class-woo-hide-shipping-methods-admin.php:2589
 msgid "Please upload a valid .json file"
 msgstr ""
 
-#: admin/class-woo-hide-shipping-methods-admin.php:2805
+#: admin/class-woo-hide-shipping-methods-admin.php:2797
 msgid "Blank .json file uploaded."
 msgstr ""
 
-#: admin/class-woo-hide-shipping-methods-admin.php:2808
+#: admin/class-woo-hide-shipping-methods-admin.php:2800
 msgid "Data has been Imported!"
 msgstr ""
 
-#: admin/list-tables/class-wc-hide-shipping-methods-table.php:34
+#: admin/list-tables/class-wc-hide-shipping-methods-table.php:35
 msgid "Title"
 msgstr ""
 
-#: admin/list-tables/class-wc-hide-shipping-methods-table.php:35
+#: admin/list-tables/class-wc-hide-shipping-methods-table.php:36
 msgid "Shipping Method"
 msgstr ""
 
-#: admin/list-tables/class-wc-hide-shipping-methods-table.php:36
+#: admin/list-tables/class-wc-hide-shipping-methods-table.php:37
 #: admin/partials/form-whsm.php:281
 msgid "Status"
 msgstr ""
 
-#: admin/list-tables/class-wc-hide-shipping-methods-table.php:37
+#: admin/list-tables/class-wc-hide-shipping-methods-table.php:38
 msgid "Date"
 msgstr ""
 
-#: admin/list-tables/class-wc-hide-shipping-methods-table.php:154
+#: admin/list-tables/class-wc-hide-shipping-methods-table.php:152
 msgid "No rule found."
 msgstr ""
 
-#: admin/list-tables/class-wc-hide-shipping-methods-table.php:241
+#: admin/list-tables/class-wc-hide-shipping-methods-table.php:238
 msgid "Edit"
 msgstr ""
 
-#: admin/list-tables/class-wc-hide-shipping-methods-table.php:243
+#: admin/list-tables/class-wc-hide-shipping-methods-table.php:240
 msgid "Duplicate"
 msgstr ""
 
-#: admin/list-tables/class-wc-hide-shipping-methods-table.php:259
-#: admin/list-tables/class-wc-hide-shipping-methods-table.php:299
-#: admin/list-tables/class-wc-hide-shipping-methods-table.php:322
+#: admin/list-tables/class-wc-hide-shipping-methods-table.php:256
+#: admin/list-tables/class-wc-hide-shipping-methods-table.php:296
+#: admin/list-tables/class-wc-hide-shipping-methods-table.php:319
 msgid "Everywhere"
 msgstr ""
 
-#: admin/list-tables/class-wc-hide-shipping-methods-table.php:352
+#: admin/list-tables/class-wc-hide-shipping-methods-table.php:349
 msgid "Disable"
 msgstr ""
 
-#: admin/list-tables/class-wc-hide-shipping-methods-table.php:353
+#: admin/list-tables/class-wc-hide-shipping-methods-table.php:350
 msgid "Enable"
 msgstr ""
 
-#: admin/list-tables/class-wc-hide-shipping-methods-table.php:475
+#: admin/list-tables/class-wc-hide-shipping-methods-table.php:472
 msgid "Rule title"
 msgstr ""
 
