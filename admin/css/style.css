@@ -50,7 +50,7 @@ ul.tabs li.current{background:#ededed;color:#222;}
 .switch{position:relative;display:inline-block;width:35px;height:19px;}
 .slider{position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background-color:#c3c3c3;-webkit-transition:.4s;-o-transition:.4s;transition:.4s;}
 .slider:before{position:absolute;content:"";height:15px;width:15px;left:2px;bottom:2px;background-color:#FFF;-webkit-transition:.4s;-o-transition:.4s;transition:.4s;}
-input:checked + .slider{background-color:#FF7966;}
+input:checked + .slider{background-color:var(--dotstore-primary);}
 input:focus + .slider{-webkit-box-shadow:0 0 1px #2196F3;box-shadow:0 0 1px #2196F3;}
 input:checked + .slider:before{-webkit-transform:translateX(16px);-ms-transform:translateX(16px);transform:translateX(16px);}
 .slider.round{border-radius:34px;}

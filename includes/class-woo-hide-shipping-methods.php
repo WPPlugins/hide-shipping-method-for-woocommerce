@@ -31,8 +31,7 @@ if ( !defined( 'ABSPATH' ) ) {
  * @author     theDotstore <wordpress@multidots.in>
  */
 if ( !class_exists( 'Woo_Hide_Shipping_Methods' ) ) {
-    class Woo_Hide_Shipping_Methods
-    {
+    class Woo_Hide_Shipping_Methods {
         /**
          * The loader that's responsible for maintaining and registering all hooks that power
          * the plugin.
@@ -41,7 +40,8 @@ if ( !class_exists( 'Woo_Hide_Shipping_Methods' ) ) {
          * @access   protected
          * @var      Woo_Hide_Shipping_Methods_Loader    $loader    Maintains and registers all hooks for the plugin.
          */
-        protected  $loader ;
+        protected $loader;
+
         /**
          * The unique identifier of this plugin.
          *
@@ -49,7 +49,8 @@ if ( !class_exists( 'Woo_Hide_Shipping_Methods' ) ) {
          * @access   protected
          * @var      string    $plugin_name    The string used to uniquely identify this plugin.
          */
-        protected  $plugin_name ;
+        protected $plugin_name;
+
         /**
          * The current version of the plugin.
          *
@@ -57,7 +58,8 @@ if ( !class_exists( 'Woo_Hide_Shipping_Methods' ) ) {
          * @access   protected
          * @var      string    $version    The current version of the plugin.
          */
-        protected  $version ;
+        protected $version;
+
         /**
          * Define the core functionality of the plugin.
          *
@@ -67,8 +69,7 @@ if ( !class_exists( 'Woo_Hide_Shipping_Methods' ) ) {
          *
          * @since    1.0.0
          */
-        public function __construct()
-        {
+        public function __construct() {
             $this->plugin_name = 'woo-hide-shipping-methods';
             $this->version = WOO_HIDE_SHIPPING_METHODS_VERSION;
             $this->load_dependencies();
@@ -78,12 +79,18 @@ if ( !class_exists( 'Woo_Hide_Shipping_Methods' ) ) {
             $prefix = ( is_network_admin() ? 'network_admin_' : '' );
             add_filter(
                 "{$prefix}plugin_action_links_" . WHSM_PLUGIN_BASENAME,
-                array( $this, 'plugin_action_links' ),
+                array($this, 'plugin_action_links'),
                 10,
                 4
             );
+            add_filter(
+                'plugin_row_meta',
+                array($this, 'plugin_row_meta_action_links'),
+                20,
+                3
+            );
         }
-        
+
         /**
          * Load the required dependencies for this plugin.
          *
@@ -100,8 +107,7 @@ if ( !class_exists( 'Woo_Hide_Shipping_Methods' ) ) {
          * @since    1.0.0
          * @access   private
          */
-        private function load_dependencies()
-        {
+        private function load_dependencies() {
             /**
              * The class responsible for orchestrating the actions and filters of the
              * core plugin.
@@ -123,7 +129,7 @@ if ( !class_exists( 'Woo_Hide_Shipping_Methods' ) ) {
             require_once plugin_dir_path( dirname( __FILE__ ) ) . 'public/class-woo-hide-shipping-methods-public.php';
             $this->loader = new Woo_Hide_Shipping_Methods_Loader();
         }
-        
+
         /**
          * Define the locale for this plugin for internationalization.
          *
@@ -133,13 +139,12 @@ if ( !class_exists( 'Woo_Hide_Shipping_Methods' ) ) {
          * @since    1.0.0
          * @access   private
          */
-        private function set_locale()
-        {
+        private function set_locale() {
             $plugin_i18n = new Woo_Hide_Shipping_Methods_i18n();
             $plugin_i18n->set_domain( $this->get_plugin_name() );
             $this->loader->add_action( 'plugins_loaded', $plugin_i18n, 'load_plugin_textdomain' );
         }
-        
+
         /**
          * Register all of the hooks related to the admin area functionality
          * of the plugin.
@@ -147,10 +152,9 @@ if ( !class_exists( 'Woo_Hide_Shipping_Methods' ) ) {
          * @since    1.0.0
          * @access   private
          */
-        private function define_admin_hooks()
-        {
+        private function define_admin_hooks() {
             $page = filter_input( INPUT_GET, 'page', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
-            $plugin_admin = new Woo_Hide_Shipping_Methods_Admin( $this->get_plugin_name(), $this->get_version() );
+            $plugin_admin = new Woo_Hide_Shipping_Methods_Admin($this->get_plugin_name(), $this->get_version());
             $this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'whsma_enqueue_styles' );
             $this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'whsma_enqueue_scripts' );
             $this->loader->add_action( 'admin_menu', $plugin_admin, 'whsma_dot_store_menu_shipping_method_pro' );
@@ -172,13 +176,21 @@ if ( !class_exists( 'Woo_Hide_Shipping_Methods' ) ) {
                 3
             );
             $this->loader->add_filter( 'admin_body_class', $plugin_admin, 'whsma_admin_body_class' );
-            if ( !empty($page) && false !== strpos( $page, 'whsm' ) ) {
+            if ( !empty( $page ) && false !== strpos( $page, 'whsm' ) ) {
                 $this->loader->add_filter( 'admin_footer_text', $plugin_admin, 'whsma_admin_footer_review' );
             }
             $this->loader->add_action( 'wp_ajax_whsm_plugin_setup_wizard_submit', $plugin_admin, 'whsm_plugin_setup_wizard_submit' );
             $this->loader->add_action( 'admin_init', $plugin_admin, 'whsm_send_wizard_data_after_plugin_activation' );
+            if ( !(whsm_fs()->is__premium_only() && whsm_fs()->can_use_premium_code()) ) {
+                $this->loader->add_action(
+                    'admin_init',
+                    $plugin_admin,
+                    'whsm_set_upgrade_to_pro_limit',
+                    10
+                );
+            }
         }
-        
+
         /**
          * Register all of the hooks related to the public-facing functionality
          * of the plugin.
@@ -186,10 +198,9 @@ if ( !class_exists( 'Woo_Hide_Shipping_Methods' ) ) {
          * @since    1.0.0
          * @access   private
          */
-        private function define_public_hooks()
-        {
+        private function define_public_hooks() {
             $whsm_hide_shipping_cart = get_option( 'whsm_hide_shipping_cart' );
-            $plugin_public = new Woo_Hide_Shipping_Methods_Public( $this->get_plugin_name(), $this->get_version() );
+            $plugin_public = new Woo_Hide_Shipping_Methods_Public($this->get_plugin_name(), $this->get_version());
             $this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'whsmp_enqueue_styles' );
             $this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'whsmp_enqueue_scripts' );
             $this->loader->add_filter(
@@ -216,7 +227,7 @@ if ( !class_exists( 'Woo_Hide_Shipping_Methods' ) ) {
                 );
             }
         }
-        
+
         /**
          * Return the plugin action links.  This will only be called if the plugin
          * is active.
@@ -225,29 +236,42 @@ if ( !class_exists( 'Woo_Hide_Shipping_Methods' ) ) {
          * @param array $actions associative array of action names to anchor tags
          * @return array associative array of plugin action links
          */
-        public function plugin_action_links( $actions )
-        {
+        public function plugin_action_links( $actions ) {
             $custom_actions = array(
                 'configure' => sprintf( '<a href="%s">%s</a>', esc_url( add_query_arg( array(
-                'page' => 'whsm-start-page',
-            ), admin_url( 'admin.php' ) ) ), __( 'Settings', 'woo-hide-shipping-methods' ) ),
+                    'page' => 'whsm-start-page',
+                ), admin_url( 'admin.php' ) ) ), __( 'Settings', 'woo-hide-shipping-methods' ) ),
                 'docs'      => sprintf( '<a href="%s" target="_blank">%s</a>', esc_url( 'https://docs.thedotstore.com/category/180-premium-plugin-settings' ), __( 'Docs', 'woo-hide-shipping-methods' ) ),
                 'support'   => sprintf( '<a href="%s" target="_blank">%s</a>', esc_url( 'thedotstore.com/support' ), __( 'Support', 'woo-hide-shipping-methods' ) ),
             );
             // add the links to the front of the actions list
             return array_merge( $custom_actions, $actions );
         }
-        
+
+        /**
+         * Add review stars in plugin row meta
+         *
+         * @since 1.0.0
+         */
+        public function plugin_row_meta_action_links( $plugin_meta, $plugin_file, $plugin_data ) {
+            if ( isset( $plugin_data['TextDomain'] ) && $plugin_data['TextDomain'] !== 'woo-hide-shipping-methods' ) {
+                return $plugin_meta;
+            }
+            $url = '';
+            $url = esc_url( 'https://wordpress.org/plugins/hide-shipping-method-for-woocommerce/#reviews' );
+            $plugin_meta[] = sprintf( '<a href="%s" target="_blank" style="color:#f5bb00;">%s</a>', $url, esc_html( '★★★★★' ) );
+            return $plugin_meta;
+        }
+
         /**
          * Run the loader to execute all of the hooks with WordPress.
          *
          * @since    1.0.0
          */
-        public function run()
-        {
+        public function run() {
             $this->loader->run();
         }
-        
+
         /**
          * The name of the plugin used to uniquely identify it within the context of
          * WordPress and to define internationalization functionality.
@@ -255,32 +279,30 @@ if ( !class_exists( 'Woo_Hide_Shipping_Methods' ) ) {
          * @since     1.0.0
          * @return    string    The name of the plugin.
          */
-        public function get_plugin_name()
-        {
+        public function get_plugin_name() {
             return $this->plugin_name;
         }
-        
+
         /**
          * The reference to the class that orchestrates the hooks with the plugin.
          *
          * @since     1.0.0
          * @return    Woo_Hide_Shipping_Methods_Loader    Orchestrates the hooks of the plugin.
          */
-        public function get_loader()
-        {
+        public function get_loader() {
             return $this->loader;
         }
-        
+
         /**
          * Retrieve the version number of the plugin.
          *
          * @since     1.0.0
          * @return    string    The version number of the plugin.
          */
-        public function get_version()
-        {
+        public function get_version() {
             return $this->version;
         }
-    
+
     }
+
 }

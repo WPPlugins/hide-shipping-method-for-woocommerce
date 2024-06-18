@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: Hide Shipping Method For WooCommerce Pro\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-10-25 16:42+0530\n"
-"PO-Revision-Date: 2023-08-02 13:41+0000\n"
+"PO-Revision-Date: 2024-06-13 10:49+0000\n"
 "Last-Translator: \n"
 "Language-Team: German\n"
 "Language: de_DE\n"
@@ -31,29 +31,29 @@ msgstr " um die Lizenz- und Nutzungsbedingungen anzuzeigen."
 msgid "+ Add Rule"
 msgstr "+ Regel hinzufügen"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:199
-#: admin/class-woo-hide-shipping-methods-admin.php:259
-#: admin/class-woo-hide-shipping-methods-admin.php:318
+#: admin/class-woo-hide-shipping-methods-admin.php:233
+#: admin/class-woo-hide-shipping-methods-admin.php:293
+#: admin/class-woo-hide-shipping-methods-admin.php:352
 msgid "0.00"
 msgstr "0.00"
 
-#: admin/partials/dots-upgrade-dashboard.php:22
-msgid "01"
-msgstr "01"
+#: admin/partials/dots-upgrade-dashboard.php:240
+msgid "1 site"
+msgstr "1 Seite"
 
-#: admin/partials/dots-upgrade-dashboard.php:27
-msgid "02"
-msgstr "02"
-
-#: admin/partials/dots-upgrade-dashboard.php:32
-msgid "03"
-msgstr "03"
-
-#: admin/class-woo-hide-shipping-methods-admin.php:200
-#: admin/class-woo-hide-shipping-methods-admin.php:260
-#: admin/class-woo-hide-shipping-methods-admin.php:319
+#: admin/class-woo-hide-shipping-methods-admin.php:234
+#: admin/class-woo-hide-shipping-methods-admin.php:294
+#: admin/class-woo-hide-shipping-methods-admin.php:353
 msgid "10"
 msgstr "10"
+
+#: admin/partials/dots-upgrade-dashboard.php:250
+msgid "14-Day money-back guarantee"
+msgstr "14 Tage Geld-zurück-Garantie"
+
+#: admin/partials/dots-upgrade-dashboard.php:253
+msgid "14-Day Satisfaction Guarantee"
+msgstr "14 Tage Zufriedenheitsgarantie"
 
 #: admin/partials/form-whsm.php:1102
 #| msgid ""
@@ -139,15 +139,25 @@ msgstr ""
 "<strong>Option 4: </strong>Bedingt Regeln für Versandart ausblenden (mit "
 "nicht kompatiblem Versand-Plugin)"
 
-#: admin/partials/header/plugin-header.php:196
+#: admin/class-woo-hide-shipping-methods-admin.php:2200
+msgid ""
+"<strong>We need your support</strong> to keep updating and improving the "
+"plugin. Please <a href=\"%1$s\" target=\"_blank\">help us by leaving a good "
+"review</a> :) Thanks!"
+msgstr ""
+"<strong>Wir brauchen Ihre Unterstützung</strong>, um das Plugin weiter zu "
+"aktualisieren und zu verbessern. Bitte <a href=\"%1$s\" target=\"_blank\">"
+"helfen Sie uns, indem Sie eine gute Bewertung hinterlassen</a> :) Danke!"
+
+#: admin/partials/header/plugin-header.php:168
 msgid "About"
 msgstr "Um"
 
-#: admin/partials/header/plugin-header.php:204
+#: admin/partials/header/plugin-header.php:176
 msgid "Account"
 msgstr "Konto"
 
-#: woo-hide-shipping-methods.php:295
+#: woo-hide-shipping-methods.php:296
 msgid "Activate Plugin"
 msgstr "Plugin aktivieren"
 
@@ -155,9 +165,14 @@ msgstr "Plugin aktivieren"
 msgid "Add Hide Shipping Rule"
 msgstr "Fügen Sie die Regel \"Versand ausblenden\" hinzu"
 
-#: admin/partials/class-whsm-shipping-method-page.php:782
+#: admin/partials/class-whsm-shipping-method-page.php:790
+#: admin/partials/class-whsm-shipping-method-page.php:795
 msgid "Add New"
 msgstr "Neue hinzufügen"
+
+#: admin/partials/class-whsm-shipping-method-page.php:786
+msgid "Add New 🔒"
+msgstr "Neu hinzufügen 🔒"
 
 #: admin/partials/form-whsm.php:567 admin/partials/form-whsm.php:662
 #: admin/partials/form-whsm.php:758
@@ -169,7 +184,7 @@ msgstr "Vorabregel"
 msgid "Advance settings"
 msgstr "Erweiterte Einstellungen"
 
-#: admin/partials/dots-upgrade-dashboard.php:223
+#: admin/partials/dots-upgrade-dashboard.php:137
 msgid "Advanced Hide Shipping Options"
 msgstr "Erweiterte Versandoptionen ausblenden"
 
@@ -185,6 +200,20 @@ msgstr ""
 "Nach dem Speichern der Einstellungen erscheint ein neues Menü namens "
 "\"Regeln verwalten\"."
 
+#: admin/partials/dots-upgrade-dashboard.php:260
+#| msgid ""
+#| "After trying out other similar plugins, this one just worked out of the "
+#| "box and is not complicated to configure. More than happy and please keep "
+#| "up the good work!"
+msgid ""
+"After trying out other similar plugins, this one just <strong>worked out of "
+"the box</strong> and is not complicated to configure. <strong>More than "
+"happy</strong> and please keep up the good work!"
+msgstr ""
+"Nachdem ich andere, ähnliche Plugins ausprobiert hatte, funktionierte dieses "
+"einfach <strong>sofort</strong> und ist nicht kompliziert zu konfigurieren. "
+"<strong>Mehr als zufrieden</strong> und bitte machen Sie weiter so!"
+
 #: admin/partials/form-whsm.php:433 admin/partials/form-whsm.php:785
 #: admin/partials/form-whsm.php:1532 admin/partials/form-whsm.php:1605
 #: admin/partials/form-whsm.php:1743 admin/partials/form-whsm.php:1883
@@ -193,7 +222,7 @@ msgstr ""
 msgid "All"
 msgstr "Alle"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:147
+#: admin/class-woo-hide-shipping-methods-admin.php:181
 msgid "Amount"
 msgstr "Betragen"
 
@@ -221,9 +250,9 @@ msgstr ""
 "Anwenden der Versandregeln zwischen Basic Shipping Hide und Advanced Hide "
 "Shipping"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:204
-#: admin/class-woo-hide-shipping-methods-admin.php:262
-#: admin/class-woo-hide-shipping-methods-admin.php:321
+#: admin/class-woo-hide-shipping-methods-admin.php:238
+#: admin/class-woo-hide-shipping-methods-admin.php:296
+#: admin/class-woo-hide-shipping-methods-admin.php:355
 msgid "Are you sure want to delete this rule?"
 msgstr "Möchten Sie diese Regel wirklich löschen?"
 
@@ -231,22 +260,22 @@ msgstr "Möchten Sie diese Regel wirklich löschen?"
 msgid "Astra"
 msgstr "Astra"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:249
-#: admin/class-woo-hide-shipping-methods-admin.php:308
-#: admin/partials/form-whsm.php:934 admin/partials/form-whsm.php:939
-#: admin/partials/form-whsm.php:1339 admin/partials/form-whsm.php:1346
-msgid "Attribute ( In Pro )"
-msgstr "Attribut (in Pro)"
-
-#: admin/class-woo-hide-shipping-methods-admin.php:171
-#: admin/class-woo-hide-shipping-methods-admin.php:248
-#: admin/class-woo-hide-shipping-methods-admin.php:307
+#: admin/class-woo-hide-shipping-methods-admin.php:205
+#: admin/class-woo-hide-shipping-methods-admin.php:282
+#: admin/class-woo-hide-shipping-methods-admin.php:341
 #: admin/partials/form-whsm.php:918 admin/partials/form-whsm.php:1322
 #: admin/partials/form-whsm.php:1338 admin/partials/form-whsm.php:1345
 msgid "Attribute Specific"
 msgstr "Attributspezifisch"
 
-#: admin/partials/dots-upgrade-dashboard.php:119
+#: admin/class-woo-hide-shipping-methods-admin.php:283
+#: admin/class-woo-hide-shipping-methods-admin.php:342
+#: admin/partials/form-whsm.php:934 admin/partials/form-whsm.php:939
+#: admin/partials/form-whsm.php:1339 admin/partials/form-whsm.php:1346
+msgid "Attribute 🔒"
+msgstr "Attribut 🔒"
+
+#: admin/partials/dots-upgrade-dashboard.php:89
 msgid "Attribute-Specific Hide Shipping"
 msgstr "Attributspezifisch Versand ausblenden"
 
@@ -274,90 +303,83 @@ msgstr "Sei unser Freund"
 msgid "below"
 msgstr "unter"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:2805
+#: admin/class-woo-hide-shipping-methods-admin.php:2835
 msgid "Blank .json file uploaded."
 msgstr "Leere .json-Datei hochgeladen."
 
-#: admin/partials/dots-upgrade-dashboard.php:33
-msgid "Boost Conversion and Sales"
-msgstr "Steigern Sie Conversion und Umsatz"
-
-#: admin/partials/header/plugin-header.php:174
-msgid "Buy Now"
-msgstr "Kaufe jetzt"
-
-#: admin/class-woo-hide-shipping-methods-admin.php:128
-#: admin/class-woo-hide-shipping-methods-admin.php:220
-#: admin/class-woo-hide-shipping-methods-admin.php:279
+#: admin/class-woo-hide-shipping-methods-admin.php:162
+#: admin/class-woo-hide-shipping-methods-admin.php:254
+#: admin/class-woo-hide-shipping-methods-admin.php:313
 #: admin/partials/form-whsm.php:889 admin/partials/form-whsm.php:1291
 msgid "Cart contains category's product"
 msgstr "Der Warenkorb enthält das Produkt der Kategorie"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:126
-#: admin/class-woo-hide-shipping-methods-admin.php:218
-#: admin/class-woo-hide-shipping-methods-admin.php:277
+#: admin/class-woo-hide-shipping-methods-admin.php:160
+#: admin/class-woo-hide-shipping-methods-admin.php:252
+#: admin/class-woo-hide-shipping-methods-admin.php:311
 #: admin/partials/form-whsm.php:869 admin/partials/form-whsm.php:1271
 msgid "Cart contains product"
 msgstr "Warenkorb enthält Produkt"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:131
-#: admin/partials/form-whsm.php:900 admin/partials/form-whsm.php:905
-#: admin/partials/form-whsm.php:911 admin/partials/form-whsm.php:1301
-#: admin/partials/form-whsm.php:1306 admin/partials/form-whsm.php:1312
+#: admin/class-woo-hide-shipping-methods-admin.php:165
+#: admin/partials/form-whsm.php:900 admin/partials/form-whsm.php:1301
 msgid "Cart contains product's quantity"
 msgstr "Der Warenkorb enthält die Produktmenge"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:130
+#: admin/partials/form-whsm.php:905 admin/partials/form-whsm.php:911
+#: admin/partials/form-whsm.php:1306 admin/partials/form-whsm.php:1312
+msgid "Cart contains product's quantity 🔒"
+msgstr "Der Warenkorb enthält die Produktmenge 🔒"
+
+#: admin/class-woo-hide-shipping-methods-admin.php:164
 #: admin/partials/form-whsm.php:898 admin/partials/form-whsm.php:1299
 msgid "Cart contains SKU's product"
 msgstr "Der Warenkorb enthält das Produkt von SKU"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:222
-#: admin/class-woo-hide-shipping-methods-admin.php:281
+#: admin/class-woo-hide-shipping-methods-admin.php:256
+#: admin/class-woo-hide-shipping-methods-admin.php:315
 #: admin/partials/form-whsm.php:904 admin/partials/form-whsm.php:910
 #: admin/partials/form-whsm.php:1305 admin/partials/form-whsm.php:1311
-#| msgid "Cart contains SKU's product"
-msgid "Cart contains SKU's product ( In Pro )"
-msgstr "Warenkorb enthält SKUs Produkt ( In Pro )"
+msgid "Cart contains SKU's product 🔒"
+msgstr "Der Warenkorb enthält das SKU-Produkt 🔒"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:129
-#: admin/class-woo-hide-shipping-methods-admin.php:221
-#: admin/class-woo-hide-shipping-methods-admin.php:280
+#: admin/class-woo-hide-shipping-methods-admin.php:163
+#: admin/class-woo-hide-shipping-methods-admin.php:255
+#: admin/class-woo-hide-shipping-methods-admin.php:314
 #: admin/partials/form-whsm.php:891 admin/partials/form-whsm.php:1293
 msgid "Cart contains tag's product"
 msgstr "Der Warenkorb enthält das Produkt des Tags"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:127
+#: admin/class-woo-hide-shipping-methods-admin.php:161
 #: admin/partials/form-whsm.php:875 admin/partials/form-whsm.php:1277
 msgid "Cart contains variable product"
 msgstr "Warenkorb enthält variable Produkte"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:219
-#: admin/class-woo-hide-shipping-methods-admin.php:278
+#: admin/class-woo-hide-shipping-methods-admin.php:253
+#: admin/class-woo-hide-shipping-methods-admin.php:312
 #: admin/partials/form-whsm.php:879 admin/partials/form-whsm.php:884
 #: admin/partials/form-whsm.php:1281 admin/partials/form-whsm.php:1286
-#| msgid "Cart contains variable product"
-msgid "Cart contains variable product ( In Pro )"
-msgstr "Warenkorb enthält variable Produkte ( In Pro )"
+msgid "Cart contains variable product 🔒"
+msgstr "Der Warenkorb enthält variable Produkte 🔒"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:155
+#: admin/class-woo-hide-shipping-methods-admin.php:189
 #: admin/partials/form-whsm.php:2504
 msgid "Cart Qty"
 msgstr "Warenkorb Menge"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:168
-#: admin/class-woo-hide-shipping-methods-admin.php:245
-#: admin/class-woo-hide-shipping-methods-admin.php:304
+#: admin/class-woo-hide-shipping-methods-admin.php:202
+#: admin/class-woo-hide-shipping-methods-admin.php:279
+#: admin/class-woo-hide-shipping-methods-admin.php:338
 #: admin/partials/form-whsm.php:969 admin/partials/form-whsm.php:1375
 msgid "Cart Specific"
 msgstr "Warenkorbspezifisch"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:159
+#: admin/class-woo-hide-shipping-methods-admin.php:193
 #: admin/partials/form-whsm.php:2754
 msgid "Cart Subtotal"
 msgstr "Warenkorb Zwischensumme"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:136
+#: admin/class-woo-hide-shipping-methods-admin.php:170
 msgid "Cart Subtotal (After Discount)"
 msgstr "Zwischensumme des Einkaufswagens (nach Rabatt)"
 
@@ -368,15 +390,14 @@ msgstr "Zwischensumme des Einkaufswagens (nach Rabatt)"
 msgid "Cart Subtotal (After Discount) "
 msgstr "Warenkorb-Zwischensumme (nach Rabatt)"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:226
-#: admin/class-woo-hide-shipping-methods-admin.php:285
-#| msgid "Cart Subtotal (After Discount)"
-msgid "Cart Subtotal (After Discount) ( In Pro )"
-msgstr "Warenkorb-Zwischensumme (nach Rabatt) (In Pro)"
+#: admin/class-woo-hide-shipping-methods-admin.php:260
+#: admin/class-woo-hide-shipping-methods-admin.php:319
+msgid "Cart Subtotal (After Discount) 🔒"
+msgstr "Zwischensumme des Warenkorbs (nach Rabatt) 🔒"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:135
-#: admin/class-woo-hide-shipping-methods-admin.php:225
-#: admin/class-woo-hide-shipping-methods-admin.php:284
+#: admin/class-woo-hide-shipping-methods-admin.php:169
+#: admin/class-woo-hide-shipping-methods-admin.php:259
+#: admin/class-woo-hide-shipping-methods-admin.php:318
 msgid "Cart Subtotal (Before Discount)"
 msgstr "Zwischensumme des Einkaufswagens (vor Rabatt)"
 
@@ -385,18 +406,19 @@ msgstr "Zwischensumme des Einkaufswagens (vor Rabatt)"
 msgid "Cart Subtotal (Before Discount) "
 msgstr "Warenkorb-Zwischensumme (vor Rabatt)"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:160
+#: admin/class-woo-hide-shipping-methods-admin.php:194
 msgid "Cart Total"
 msgstr "Warenkorb Gesamt"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:156
+#: admin/class-woo-hide-shipping-methods-admin.php:190
 #: admin/partials/form-whsm.php:2630
 msgid "Cart Weight"
 msgstr "Wagengewicht"
 
-#: admin/partials/dots-upgrade-dashboard.php:171
-msgid "Cart Weight-Based Shipping"
-msgstr "Warenkorbgewichtsbasierter Versand"
+#: admin/partials/dots-upgrade-dashboard.php:113
+#| msgid "Cart Weight-Based Shipping"
+msgid "Cart Weight-based Shipping"
+msgstr "Versand nach Warenkorbgewicht"
 
 #: admin/partials/form-whsm.php:2039 admin/partials/form-whsm.php:2187
 #: admin/partials/form-whsm.php:2335
@@ -426,9 +448,9 @@ msgstr "Kategorie-Zwischensumme"
 msgid "Category Weight"
 msgstr "Kategorie Gewicht"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:169
-#: admin/class-woo-hide-shipping-methods-admin.php:246
-#: admin/class-woo-hide-shipping-methods-admin.php:305
+#: admin/class-woo-hide-shipping-methods-admin.php:203
+#: admin/class-woo-hide-shipping-methods-admin.php:280
+#: admin/class-woo-hide-shipping-methods-admin.php:339
 #: admin/partials/form-whsm.php:1045 admin/partials/form-whsm.php:1449
 #| msgid "Cart Specific"
 msgid "Checkout Specific"
@@ -478,7 +500,6 @@ msgstr ""
 "möchten."
 
 #: admin/partials/form-whsm.php:635 admin/partials/form-whsm.php:731
-#, php-format
 #| msgid ""
 #| "Select time on which time shipping method will hide on the website. This "
 #| "rule match with current time which is set by wordpress <a href=\"%s\" "
@@ -503,21 +524,14 @@ msgstr ""
 "ausgeblendet werden soll. Diese Regel stimmt mit der aktuellen Zeit überein, "
 "die von Ihrer WordPress-<a href=\"%s\" target=\"_blank\">Zeitzone</a>.</p>"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:122
+#: admin/class-woo-hide-shipping-methods-admin.php:156
 #: admin/partials/form-whsm.php:840 admin/partials/form-whsm.php:1242
 msgid "City"
 msgstr "Stadt"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:214
-#: admin/class-woo-hide-shipping-methods-admin.php:273
-#: admin/partials/form-whsm.php:850 admin/partials/form-whsm.php:858
-#: admin/partials/form-whsm.php:1252 admin/partials/form-whsm.php:1260
-msgid "City ( In Pro )"
-msgstr "Stadt (In Pro)"
-
-#: admin/class-woo-hide-shipping-methods-admin.php:201
-#: admin/class-woo-hide-shipping-methods-admin.php:261
-#: admin/class-woo-hide-shipping-methods-admin.php:320
+#: admin/class-woo-hide-shipping-methods-admin.php:235
+#: admin/class-woo-hide-shipping-methods-admin.php:295
+#: admin/class-woo-hide-shipping-methods-admin.php:354
 msgid ""
 "City 1\n"
 "City 2"
@@ -525,19 +539,18 @@ msgstr ""
 "Stadt 1\n"
 "Stadt 2"
 
+#: admin/class-woo-hide-shipping-methods-admin.php:248
+#: admin/class-woo-hide-shipping-methods-admin.php:307
+#: admin/partials/form-whsm.php:850 admin/partials/form-whsm.php:858
+#: admin/partials/form-whsm.php:1252 admin/partials/form-whsm.php:1260
+msgid "City 🔒"
+msgstr "Stadt 🔒"
+
 #: admin/partials/whsm-information-page.php:40
 msgid "Click here"
 msgstr "Klicke hier"
 
-#: admin/partials/dots-upgrade-dashboard.php:49
-#: admin/partials/dots-upgrade-dashboard.php:74
-#: admin/partials/dots-upgrade-dashboard.php:100
-#: admin/partials/dots-upgrade-dashboard.php:126
-#: admin/partials/dots-upgrade-dashboard.php:152
-#: admin/partials/dots-upgrade-dashboard.php:178
-#: admin/partials/dots-upgrade-dashboard.php:204
-#: admin/partials/dots-upgrade-dashboard.php:230
-#: admin/partials/dots-upgrade-dashboard.php:256
+#: admin/partials/dots-upgrade-dashboard.php:183
 msgid "Close"
 msgstr "Schließen"
 
@@ -552,6 +565,14 @@ msgstr "Bedingt Versandart Regeln ausblenden"
 msgid "Continue"
 msgstr "Weitermachen"
 
+#: admin/partials/dots-upgrade-dashboard.php:66
+msgid ""
+"Control the display of shipping methods by setting specific start and end "
+"dates, days of the week, and time frames for hiding them."
+msgstr ""
+"Steuern Sie die Anzeige der Versandmethoden, indem Sie bestimmte Start- und "
+"Enddaten, Wochentage und Zeiträume für das Ausblenden festlegen."
+
 #: admin/partials/form-whsm.php:2443
 msgid "Cost on Total Cart Qty"
 msgstr "Kosten für die Gesamtmenge des Warenkorbs"
@@ -561,26 +582,30 @@ msgstr "Kosten für die Gesamtmenge des Warenkorbs"
 msgid "Cost on Total Cart Subtotal"
 msgstr "Kosten für die Zwischensumme des Gesamtwagens"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:121
-#: admin/class-woo-hide-shipping-methods-admin.php:213
-#: admin/class-woo-hide-shipping-methods-admin.php:272
+#: admin/class-woo-hide-shipping-methods-admin.php:155
+#: admin/class-woo-hide-shipping-methods-admin.php:247
+#: admin/class-woo-hide-shipping-methods-admin.php:306
 #: admin/partials/form-whsm.php:834 admin/partials/form-whsm.php:1236
 msgid "Country"
 msgstr "Land"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:143
+#: admin/class-woo-hide-shipping-methods-admin.php:177
 #: admin/partials/form-whsm.php:1017 admin/partials/form-whsm.php:1421
 msgid "Coupon"
 msgstr "Coupon"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:232
-#: admin/class-woo-hide-shipping-methods-admin.php:291
+#: admin/class-woo-hide-shipping-methods-admin.php:266
+#: admin/class-woo-hide-shipping-methods-admin.php:325
 #: admin/partials/form-whsm.php:1028 admin/partials/form-whsm.php:1039
 #: admin/partials/form-whsm.php:1432 admin/partials/form-whsm.php:1443
-msgid "Coupon ( In Pro )"
-msgstr "Gutschein (in Pro)"
+msgid "Coupon 🔒"
+msgstr "Gutschein 🔒"
 
-#: admin/partials/dots-upgrade-dashboard.php:80
+#: admin/partials/dots-upgrade-dashboard.php:267
+msgid "Customer Profile Image"
+msgstr "Kundenprofilbild"
+
+#: admin/partials/dots-upgrade-dashboard.php:69
 msgid ""
 "Customize shipping availability and fully control when shipping methods are "
 "displayed by setting specific start and end dates, days of the week, and "
@@ -590,7 +615,7 @@ msgstr ""
 "Versandarten angezeigt werden, indem Sie bestimmte Start- und Enddaten, "
 "Wochentage und Zeitrahmen festlegen."
 
-#: admin/partials/dots-upgrade-dashboard.php:238
+#: admin/partials/dots-upgrade-dashboard.php:144
 msgid ""
 "Customize shipping options based on the cart's subtotal, offering free "
 "shipping for orders above a certain value."
@@ -599,7 +624,7 @@ msgstr ""
 "Warenkorbs an und bieten Sie kostenlosen Versand für Bestellungen über einem "
 "bestimmten Wert an."
 
-#: admin/partials/dots-upgrade-dashboard.php:187
+#: admin/partials/dots-upgrade-dashboard.php:121
 msgid ""
 "Customize shipping options based on the cart's weight, ensuring accurate "
 "shipping choices for different order sizes."
@@ -608,19 +633,15 @@ msgstr ""
 "und stellen Sie so eine genaue Versandauswahl für verschiedene Bestellgrößen "
 "sicher."
 
-#: admin/partials/header/plugin-header.php:96
-msgid "Dashboard"
-msgstr "Armaturenbrett"
-
-#: admin/class-woo-hide-shipping-methods-admin.php:2567
+#: admin/class-woo-hide-shipping-methods-admin.php:2597
 msgid "Data has been Exported!"
 msgstr "Daten wurden exportiert!"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:2808
+#: admin/class-woo-hide-shipping-methods-admin.php:2838
 msgid "Data has been Imported!"
 msgstr "Daten wurden importiert!"
 
-#: admin/list-tables/class-wc-hide-shipping-methods-table.php:37
+#: admin/list-tables/class-wc-hide-shipping-methods-table.php:38
 msgid "Date"
 msgstr "Datum"
 
@@ -637,11 +658,11 @@ msgstr ""
 "Standardversandmethode und kompatibel mit dem Plugin Versandmethode "
 "ausblenden"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:154
-#: admin/class-woo-hide-shipping-methods-admin.php:241
-#: admin/class-woo-hide-shipping-methods-admin.php:300
-#: admin/list-tables/class-wc-hide-shipping-methods-table.php:237
-#: admin/list-tables/class-wc-hide-shipping-methods-table.php:349
+#: admin/class-woo-hide-shipping-methods-admin.php:188
+#: admin/class-woo-hide-shipping-methods-admin.php:275
+#: admin/class-woo-hide-shipping-methods-admin.php:334
+#: admin/list-tables/class-wc-hide-shipping-methods-table.php:239
+#: admin/list-tables/class-wc-hide-shipping-methods-table.php:351
 #: admin/partials/form-whsm.php:1215 admin/partials/form-whsm.php:1487
 #: admin/partials/form-whsm.php:1688 admin/partials/form-whsm.php:1828
 #: admin/partials/form-whsm.php:1968 admin/partials/form-whsm.php:2113
@@ -651,15 +672,23 @@ msgstr ""
 msgid "Delete"
 msgstr "Löschen"
 
-#: admin/list-tables/class-wc-hide-shipping-methods-table.php:347
+#: admin/list-tables/class-wc-hide-shipping-methods-table.php:349
 msgid "Disable"
 msgstr "Deaktivieren"
+
+#: admin/partials/dots-upgrade-dashboard.php:170
+msgid "Discover Our Top Key Features"
+msgstr "Entdecken Sie unsere wichtigsten Funktionen"
 
 #: admin/partials/dots-plugin-setup-wizard.php:91
 msgid "Do the Woo"
 msgstr "Do the Woo"
 
-#: includes/class-woo-hide-shipping-methods.php:217
+#: admin/partials/dots-upgrade-dashboard.php:294
+msgid "Do you offer support for the plugin? What’s it like?"
+msgstr "Bieten Sie Support für das Plugin an? Wie sieht dieser aus?"
+
+#: includes/class-woo-hide-shipping-methods.php:222
 msgid "Docs"
 msgstr "Dokumente"
 
@@ -667,24 +696,22 @@ msgstr "Dokumente"
 msgid "Done"
 msgstr "Erledigt"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:2175
-msgid "DotStore"
-msgstr "DotStore"
-
-#: admin/partials/dots-upgrade-dashboard.php:34
-msgid ""
-"Drive conversions and boost sales by strategically hiding shipping methods "
-"based on specific conditions for your WooCommerce store."
-msgstr ""
-"Fördern Sie Konversionen und steigern Sie den Umsatz, indem Sie "
-"Versandmethoden basierend auf den spezifischen Bedingungen Ihres WooCommerce-"
-"Shops strategisch ausblenden."
-
-#: admin/list-tables/class-wc-hide-shipping-methods-table.php:238
+#: admin/list-tables/class-wc-hide-shipping-methods-table.php:240
 msgid "Duplicate"
 msgstr "Duplikat"
 
-#: admin/partials/dots-upgrade-dashboard.php:132
+#: admin/partials/dots-upgrade-dashboard.php:90
+#| msgid ""
+#| "Effortlessly hide shipping methods based on product attributes, such as "
+#| "color and size, for a tailored shipping experience."
+msgid ""
+"Easily hide shipping methods based on product attributes like color and size "
+"for a customized shipping experience."
+msgstr ""
+"Blenden Sie Versandmethoden ganz einfach basierend auf Produktattributen wie "
+"Farbe und Größe aus, um ein individuelles Versanderlebnis zu ermöglichen."
+
+#: admin/partials/dots-upgrade-dashboard.php:93
 msgid ""
 "Easily hide shipping methods based on product attributes like color and size,"
 " providing customized shipping options."
@@ -692,17 +719,20 @@ msgstr ""
 "Verstecken Sie Versandmethoden ganz einfach anhand von Produktattributen wie "
 "Farbe und Größe und bieten Sie so individuelle Versandoptionen."
 
-#: admin/partials/dots-upgrade-dashboard.php:158
+#: admin/partials/dots-upgrade-dashboard.php:105
+#| msgid ""
+#| "Easily hide shipping methods based on various user roles like consumers, "
+#| "sellers, shop managers, and more to enhance the shipping experience for "
+#| "every user."
 msgid ""
-"Easily hide shipping methods based on various user roles like consumers, "
-"sellers, shop managers, and more to enhance the shipping experience for "
-"every user."
+"Easily hide shipping methods based on user roles like consumers, sellers, "
+"and shop managers to enhance the shipping experience for everyone."
 msgstr ""
-"Verstecken Sie ganz einfach Versandmethoden basierend auf verschiedenen "
-"Benutzerrollen wie Verbraucher, Verkäufer, Shop-Manager und mehr, um das "
-"Versanderlebnis für jeden Benutzer zu verbessern."
+"Blenden Sie Versandmethoden ganz einfach basierend auf Benutzerrollen wie "
+"Verbrauchern, Verkäufern und Shop-Managern aus, um das Versanderlebnis für "
+"alle zu verbessern."
 
-#: admin/partials/dots-upgrade-dashboard.php:147
+#: admin/partials/dots-upgrade-dashboard.php:102
 msgid ""
 "Easily hide shipping methods based on various user roles, including consumer,"
 " shop manager, customers, and more."
@@ -710,7 +740,7 @@ msgstr ""
 "Verstecken Sie ganz einfach Versandmethoden basierend auf verschiedenen "
 "Benutzerrollen, darunter Verbraucher, Shop-Manager, Kunden und mehr."
 
-#: admin/partials/dots-upgrade-dashboard.php:106
+#: admin/partials/dots-upgrade-dashboard.php:81
 msgid ""
 "Easily hide shipping methods for specific locations by utilizing precise "
 "options like city, state, postcode, and zone."
@@ -718,15 +748,7 @@ msgstr ""
 "Verstecken Sie ganz einfach Versandarten für bestimmte Standorte, indem Sie "
 "präzise Optionen wie Stadt, Bundesland, Postleitzahl und Zone verwenden."
 
-#: admin/partials/dots-upgrade-dashboard.php:262
-msgid ""
-"Easily import and export hide shipping rules, ensuring seamless data "
-"management and sharing in your WooCommerce store."
-msgstr ""
-"Importieren und exportieren Sie ganz einfach Versandregeln und sorgen Sie so "
-"für eine nahtlose Datenverwaltung und -freigabe in Ihrem WooCommerce-Shop."
-
-#: admin/partials/dots-upgrade-dashboard.php:251
+#: admin/partials/dots-upgrade-dashboard.php:150
 msgid ""
 "Easily import and export the hide shipping rules for seamless management and "
 "sharing of the data across your WooCommerce store."
@@ -735,7 +757,7 @@ msgstr ""
 "einfach, um die Daten nahtlos in Ihrem WooCommerce-Shop zu verwalten und zu "
 "teilen."
 
-#: admin/list-tables/class-wc-hide-shipping-methods-table.php:236
+#: admin/list-tables/class-wc-hide-shipping-methods-table.php:238
 msgid "Edit"
 msgstr "Bearbeiten"
 
@@ -743,15 +765,18 @@ msgstr "Bearbeiten"
 msgid "Edit Hide Shipping Rule"
 msgstr "Versandregel ausblenden bearbeiten"
 
-#: admin/partials/dots-upgrade-dashboard.php:121
+#: admin/partials/dots-upgrade-dashboard.php:153
+#| msgid ""
+#| "Easily import and export hide shipping rules, ensuring seamless data "
+#| "management and sharing in your WooCommerce store."
 msgid ""
-"Effortlessly hide shipping methods based on product attributes, such as "
-"color and size, for a tailored shipping experience."
+"Effortlessly import and export hidden shipping rules for smooth data "
+"management and sharing in your WooCommerce store."
 msgstr ""
-"Für ein individuelles Versanderlebnis können Sie Versandmethoden mühelos "
-"anhand von Produktattributen wie Farbe und Größe ausblenden."
+"Importieren und exportieren Sie versteckte Versandregeln mühelos für eine "
+"reibungslose Datenverwaltung und -freigabe in Ihrem WooCommerce-Shop."
 
-#: admin/list-tables/class-wc-hide-shipping-methods-table.php:348
+#: admin/list-tables/class-wc-hide-shipping-methods-table.php:350
 msgid "Enable"
 msgstr "Aktivieren"
 
@@ -776,31 +801,18 @@ msgstr ""
 msgid "End Date"
 msgstr "Endtermin"
 
-#: admin/partials/dots-upgrade-dashboard.php:29
+#: admin/partials/dots-upgrade-dashboard.php:78
+#| msgid ""
+#| "Enhance shipping control by enabling precise location options such as "
+#| "city, state, postcode, and zone to hide shipping methods for specific "
+#| "locations."
 msgid ""
-"Enhance satisfaction with personalized shipping options, eliminate "
-"irrelevant choices, save customers time, and increase loyalty."
-msgstr ""
-"Steigern Sie die Zufriedenheit mit personalisierten Versandoptionen, "
-"eliminieren Sie irrelevante Auswahlmöglichkeiten, sparen Sie Kunden Zeit und "
-"erhöhen Sie die Loyalität."
-
-#: admin/partials/dots-upgrade-dashboard.php:95
-msgid ""
-"Enhance shipping control by enabling precise location options such as city, "
-"state, postcode, and zone to hide shipping methods for specific locations."
+"Enhance shipping control by using precise location options like city, state, "
+"postcode, and zone to hide shipping methods for specific areas."
 msgstr ""
 "Verbessern Sie die Versandkontrolle, indem Sie präzise Standortoptionen wie "
-"Stadt, Bundesland, Postleitzahl und Zone aktivieren, um Versandmethoden für "
-"bestimmte Standorte auszublenden."
-
-#: admin/partials/dots-upgrade-dashboard.php:24
-msgid ""
-"Enhance the checkout experience by hiding unnecessary shipping methods, "
-"reducing confusion, and simplifying purchases."
-msgstr ""
-"Verbessern Sie das Checkout-Erlebnis, indem Sie unnötige Versandmethoden "
-"ausblenden, Verwirrung vermeiden und Einkäufe vereinfachen."
+"Stadt, Bundesland, Postleitzahl und Zone verwenden, um Versandmethoden für "
+"bestimmte Gebiete auszublenden."
 
 #: admin/partials/dots-plugin-setup-wizard.php:27
 msgid ""
@@ -964,9 +976,20 @@ msgstr ""
 "Geben Sie die Versandartenoptionen, die Sie im Frontend ausblenden möchten, "
 "durch Kommas getrennt ein. (Entfernen Sie alle zusätzlichen Leerzeichen)."
 
-#: admin/class-woo-hide-shipping-methods-admin.php:148
-#: admin/class-woo-hide-shipping-methods-admin.php:235
-#: admin/class-woo-hide-shipping-methods-admin.php:294
+#: admin/partials/dots-upgrade-dashboard.php:55
+#: admin/partials/dots-upgrade-dashboard.php:58
+msgid ""
+"Enter the values for any shipping method in the designated field to hide "
+"specific shipping options, ensuring seamless integration with popular "
+"shipping plugins."
+msgstr ""
+"Geben Sie die Werte für eine beliebige Versandmethode in das dafür "
+"vorgesehene Feld ein, um bestimmte Versandoptionen auszublenden und so eine "
+"nahtlose Integration mit gängigen Versand-Plugins sicherzustellen."
+
+#: admin/class-woo-hide-shipping-methods-admin.php:182
+#: admin/class-woo-hide-shipping-methods-admin.php:269
+#: admin/class-woo-hide-shipping-methods-admin.php:328
 #: admin/partials/form-whsm.php:1071 admin/partials/form-whsm.php:1087
 #: admin/partials/form-whsm.php:1474
 msgid "Equal to ( = )"
@@ -976,9 +999,9 @@ msgstr "Gleich ( = )"
 msgid "Error saving shipping method."
 msgstr "Fehler beim Speichern der Versandart."
 
-#: admin/list-tables/class-wc-hide-shipping-methods-table.php:254
-#: admin/list-tables/class-wc-hide-shipping-methods-table.php:294
-#: admin/list-tables/class-wc-hide-shipping-methods-table.php:317
+#: admin/list-tables/class-wc-hide-shipping-methods-table.php:256
+#: admin/list-tables/class-wc-hide-shipping-methods-table.php:296
+#: admin/list-tables/class-wc-hide-shipping-methods-table.php:319
 msgid "Everywhere"
 msgstr "Überall, überallhin, allerorts"
 
@@ -986,7 +1009,7 @@ msgstr "Überall, überallhin, allerorts"
 msgid "Export"
 msgstr "Export"
 
-#: admin/partials/dots-upgrade-dashboard.php:265
+#: admin/partials/dots-upgrade-dashboard.php:157
 msgid ""
 "Export hide shipping rules for backup purposes or to share them with "
 "colleagues or clients."
@@ -1010,16 +1033,9 @@ msgstr ""
 "Sie sicher, dass einfache Produkt- und Variationsprodukt-Slugs eindeutig "
 "sein müssen."
 
-#: admin/partials/dots-upgrade-dashboard.php:57
-msgid ""
-"For instance, if you use a third-party shipping plugin incompatible with "
-"ours, you can easily identify the shipping value (e.g., \"flat_rate:7\") "
-"from the front end and paste it into the specified field to hide."
-msgstr ""
-"Wenn Sie beispielsweise ein Versand-Plugin eines Drittanbieters verwenden, "
-"das mit unserem nicht kompatibel ist, können Sie den Versandwert (z. B. "
-"\"flat_rate:7\") einfach im Frontend ermitteln und ihn zum Ausblenden in das "
-"angegebene Feld einfügen."
+#: admin/partials/dots-upgrade-dashboard.php:290
+msgid "FAQs"
+msgstr "FAQs"
 
 #: admin/partials/header/plugin-header.php:14
 #: admin/partials/header/plugin-header.php:18
@@ -1039,31 +1055,13 @@ msgstr "Freitag"
 msgid "From:"
 msgstr "Von:"
 
-#: admin/partials/dots-upgrade-dashboard.php:173
-msgid ""
-"Gain control over shipping methods by enabling advanced cart-specific "
-"conditions such as weight, length, width, and more to hide shipping options."
-msgstr ""
-"Erhalten Sie die Kontrolle über die Versandmethoden, indem Sie erweiterte "
-"warenkorbspezifische Bedingungen wie Gewicht, Länge, Breite und mehr "
-"aktivieren, um Versandoptionen auszublenden."
-
-#: admin/partials/dots-upgrade-dashboard.php:69
-msgid ""
-"Gain control over when shipping methods are displayed by selecting specific "
-"start and end dates, days of the week, and time frames for hiding them."
-msgstr ""
-"Erhalten Sie die Kontrolle darüber, wann Versandarten angezeigt werden, "
-"indem Sie bestimmte Start- und Enddaten, Wochentage und Zeitrahmen für das "
-"Ausblenden auswählen."
-
-#: admin/class-woo-hide-shipping-methods-admin.php:1730
-#: admin/class-woo-hide-shipping-methods-admin.php:1737
+#: admin/class-woo-hide-shipping-methods-admin.php:1764
+#: admin/class-woo-hide-shipping-methods-admin.php:1771
 msgid "General Setting"
 msgstr "Allgemeine Einstellung"
 
-#: admin/partials/header/plugin-header.php:105
-#: admin/partials/header/plugin-header.php:111
+#: admin/partials/header/plugin-header.php:96
+#: admin/partials/header/plugin-header.php:102
 #: admin/partials/whsm-general-setting.php:19
 msgid "General Settings"
 msgstr "Allgemeine Einstellungen"
@@ -1083,23 +1081,31 @@ msgstr ""
 "helfen, das Plugin besser mit Ihrer Website kompatibel zu machen. Es werden "
 "keine personenbezogenen Daten erfasst oder gespeichert."
 
-#: admin/class-woo-hide-shipping-methods-admin.php:1731
-#: admin/class-woo-hide-shipping-methods-admin.php:1739
+#: admin/partials/header/plugin-header.php:140
+msgid "Get Premium"
+msgstr "Premium bekommen"
+
+#: admin/class-woo-hide-shipping-methods-admin.php:1765
+#: admin/class-woo-hide-shipping-methods-admin.php:1773
 msgid "Get Started"
 msgstr "Loslegen"
+
+#: admin/partials/dots-upgrade-dashboard.php:244
+#: admin/partials/dots-upgrade-dashboard.php:344
+msgid "Get The Premium Version"
+msgstr "Holen Sie sich die Premium-Version"
 
 #: admin/partials/whsm-get-started.php:11
 msgid "Getting Started"
 msgstr "Einstieg"
 
-#: admin/partials/dots-upgrade-dashboard.php:18
-msgid "Go Premium to Optimize Shipping and Boost Sales"
-msgstr ""
-"Nutzen Sie Premium, um den Versand zu optimieren und den Umsatz anzukurbeln"
+#: admin/partials/dots-upgrade-dashboard.php:241
+msgid "Great for website owners with a single WooCommerce Store"
+msgstr "Ideal für Websitebesitzer mit einem einzelnen WooCommerce-Store"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:152
-#: admin/class-woo-hide-shipping-methods-admin.php:239
-#: admin/class-woo-hide-shipping-methods-admin.php:298
+#: admin/class-woo-hide-shipping-methods-admin.php:186
+#: admin/class-woo-hide-shipping-methods-admin.php:273
+#: admin/class-woo-hide-shipping-methods-admin.php:332
 #: admin/partials/form-whsm.php:1077
 #| msgid "greater or Equal to ( >= )"
 msgid "Greater or Equal to ( >= )"
@@ -1110,15 +1116,15 @@ msgstr "Größer oder gleich ( >= )"
 msgid "Greater than ( > )"
 msgstr "Größer als ( > )"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:153
-#: admin/class-woo-hide-shipping-methods-admin.php:240
-#: admin/class-woo-hide-shipping-methods-admin.php:299
+#: admin/class-woo-hide-shipping-methods-admin.php:187
+#: admin/class-woo-hide-shipping-methods-admin.php:274
+#: admin/class-woo-hide-shipping-methods-admin.php:333
 #| msgid "greater then ( > )"
 msgid "Greater then ( > )"
 msgstr "Größer als ( > )"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:1102
-#: admin/class-woo-hide-shipping-methods-admin.php:1103
+#: admin/class-woo-hide-shipping-methods-admin.php:1136
+#: admin/class-woo-hide-shipping-methods-admin.php:1137
 msgid "Guest"
 msgstr "Gast"
 
@@ -1126,17 +1132,17 @@ msgstr "Gast"
 msgid "Guide Documentation"
 msgstr "Anleitungsdokumentation"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:141
+#: admin/class-woo-hide-shipping-methods-admin.php:175
 #: admin/partials/form-whsm.php:1013 admin/partials/form-whsm.php:1417
 msgid "Height %s"
 msgstr "Höhe %s"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:230
-#: admin/class-woo-hide-shipping-methods-admin.php:289
+#: admin/class-woo-hide-shipping-methods-admin.php:264
+#: admin/class-woo-hide-shipping-methods-admin.php:323
 #: admin/partials/form-whsm.php:1026 admin/partials/form-whsm.php:1037
 #: admin/partials/form-whsm.php:1430 admin/partials/form-whsm.php:1441
-msgid "Height %s ( In Pro )"
-msgstr "Höhe %s (In Pro)"
+msgid "Height %s 🔒"
+msgstr "Größe %s 🔒"
 
 #: admin/partials/header/plugin-header.php:66
 msgid "Help"
@@ -1174,7 +1180,17 @@ msgstr ""
 msgid "Hide all shipping methods?"
 msgstr "Alle Versandarten ausblenden?"
 
-#: admin/partials/dots-upgrade-dashboard.php:186
+#: admin/partials/dots-upgrade-dashboard.php:54
+#| msgid "Hide Non-Compatible Shipping"
+msgid "Hide Any Non-compatible Shipping"
+msgstr "Nicht kompatible Sendungen ausblenden"
+
+#: admin/partials/dots-upgrade-popup.php:58
+msgid "Hide any non-compatible shipping method by shipping value."
+msgstr ""
+"Blenden Sie alle nicht kompatiblen Versandmethoden nach Versandwert aus."
+
+#: admin/partials/dots-upgrade-dashboard.php:120
 msgid ""
 "Hide certain shipping methods for oversized items based on the cart's weight "
 "and dimensions."
@@ -1182,7 +1198,7 @@ msgstr ""
 "Blenden Sie bestimmte Versandmethoden für übergroße Artikel basierend auf "
 "dem Gewicht und den Abmessungen des Warenkorbs aus."
 
-#: admin/partials/dots-upgrade-dashboard.php:212
+#: admin/partials/dots-upgrade-dashboard.php:132
 msgid ""
 "Hide expensive shipping methods like international shipping when customers "
 "choose the \"Cash on Delivery\" payment option."
@@ -1190,40 +1206,18 @@ msgstr ""
 "Blenden Sie teure Versandmethoden wie internationalen Versand aus, wenn "
 "Kunden die Zahlungsoption \"Nachnahme\" wählen."
 
-#: admin/partials/dots-upgrade-dashboard.php:42
-msgid "Hide Non-Compatible Shipping"
-msgstr "Nicht kompatiblen Versand ausblenden"
-
-#: admin/partials/dots-upgrade-dashboard.php:44
-msgid ""
-"Hide non-compatible shipping methods by entering their values in the "
-"designated field, ensuring seamless integration with popular shipping "
-"plugins."
-msgstr ""
-"Blenden Sie nicht kompatible Versandmethoden aus, indem Sie deren Werte in "
-"das dafür vorgesehene Feld eingeben, um eine nahtlose Integration mit "
-"gängigen Versand-Plugins zu gewährleisten."
-
-#: admin/partials/dots-upgrade-dashboard.php:55
-msgid ""
-"Hide non-compatible shipping methods with our plugin by entering their "
-"values in the designated field, ensuring smooth integration with popular "
-"shipping plugins."
-msgstr ""
-"Verstecken Sie nicht kompatible Versandmethoden mit unserem Plugin, indem "
-"Sie deren Werte in das dafür vorgesehene Feld eingeben, um eine reibungslose "
-"Integration mit beliebten Versand-Plugins zu gewährleisten."
-
-#: admin/partials/header/plugin-header.php:164
-msgid "Hide non-compatible shipping methods."
-msgstr "Nicht kompatible Versandarten ausblenden."
-
-#: admin/partials/dots-upgrade-dashboard.php:197
+#: admin/partials/dots-upgrade-dashboard.php:125
 msgid "Hide Shipping Based on Payment"
 msgstr "Versand basierend auf Zahlung ausblenden"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:331
-#: admin/class-woo-hide-shipping-methods-admin.php:332
+#: admin/partials/dots-upgrade-popup.php:61
+msgid "Hide shipping based on specific areas, coupons, payments, etc."
+msgstr ""
+"Versand basierend auf bestimmten Gebieten, Gutscheinen, Zahlungen usw. "
+"ausblenden."
+
+#: admin/class-woo-hide-shipping-methods-admin.php:365
+#: admin/class-woo-hide-shipping-methods-admin.php:366
 msgid "Hide Shipping For WooCommerce"
 msgstr "Hide Shipping For WooCommerce"
 
@@ -1231,37 +1225,7 @@ msgstr "Hide Shipping For WooCommerce"
 msgid "Hide Shipping Method For WooCommerce"
 msgstr "Hide Shipping Method For WooCommerce"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:2175
-msgid "Hide Shipping Method For WooCommerce "
-msgstr "Hide Shipping Method For WooCommerce"
-
-#: admin/partials/header/plugin-header.php:166
-msgid "Hide shipping methods based on cities, states, postcodes, or zones."
-msgstr ""
-"Verstecken Sie Versandmethoden basierend auf Städten, Bundesstaaten, "
-"Postleitzahlen oder Zonen."
-
-#: admin/partials/header/plugin-header.php:167
-msgid "Hide shipping methods based on product attributes."
-msgstr "Verstecken Sie Versandmethoden basierend auf Produktattributen."
-
-#: admin/partials/header/plugin-header.php:165
-msgid "Hide shipping methods based on specific dates, days, or times."
-msgstr ""
-"Verstecken Sie Versandarten basierend auf bestimmten Daten, Tagen oder "
-"Uhrzeiten."
-
-#: admin/partials/header/plugin-header.php:169
-msgid "Hide shipping methods based on specific payment gateways."
-msgstr ""
-"Verstecken Sie Versandmethoden basierend auf bestimmten Zahlungsgateways."
-
-#: admin/partials/header/plugin-header.php:168
-msgid "Hide shipping methods based on specific user roles."
-msgstr ""
-"Verstecken Sie Versandmethoden basierend auf bestimmten Benutzerrollen."
-
-#: admin/partials/dots-upgrade-dashboard.php:210
+#: admin/partials/dots-upgrade-dashboard.php:129
 msgid ""
 "Hide shipping methods based on the payment method chosen by customers during "
 "checkout, ensuring a seamless shopping experience."
@@ -1270,7 +1234,7 @@ msgstr ""
 "gewählten Zahlungsmethode aus und sorgen Sie so für ein reibungsloses "
 "Einkaufserlebnis."
 
-#: admin/partials/dots-upgrade-dashboard.php:199
+#: admin/partials/dots-upgrade-dashboard.php:126
 msgid ""
 "Hide shipping methods based on the payment method selected by customers "
 "during checkout, optimizing the shipping experience."
@@ -1278,7 +1242,7 @@ msgstr ""
 "Blenden Sie Versandarten basierend auf der vom Kunden beim Bezahlvorgang "
 "ausgewählten Zahlungsmethode aus und optimieren Sie so das Versanderlebnis."
 
-#: admin/partials/dots-upgrade-dashboard.php:108
+#: admin/partials/dots-upgrade-dashboard.php:84
 msgid ""
 "Hide shipping methods for a specific city, ensuring accurate delivery "
 "options for local customers."
@@ -1286,7 +1250,7 @@ msgstr ""
 "Verstecken Sie die Versandmethoden für eine bestimmte Stadt und stellen Sie "
 "so genaue Lieferoptionen für lokale Kunden sicher."
 
-#: admin/partials/dots-upgrade-dashboard.php:83
+#: admin/partials/dots-upgrade-dashboard.php:73
 msgid ""
 "Hide shipping methods on weekends or outside of business hours when "
 "unavailable."
@@ -1294,23 +1258,23 @@ msgstr ""
 "Verstecken Sie die Versandarten an Wochenenden oder außerhalb der "
 "Geschäftszeiten, wenn diese nicht verfügbar sind."
 
-#: admin/class-woo-hide-shipping-methods-admin.php:1762
+#: admin/class-woo-hide-shipping-methods-admin.php:1796
 msgid "Hide shipping rule created."
 msgstr "Versandregel ausblenden erstellt."
 
-#: admin/class-woo-hide-shipping-methods-admin.php:1766
+#: admin/class-woo-hide-shipping-methods-admin.php:1800
 msgid "Hide shipping rule deleted."
 msgstr "Versandregel ausblenden gelöscht."
 
-#: admin/class-woo-hide-shipping-methods-admin.php:1770
+#: admin/class-woo-hide-shipping-methods-admin.php:1804
 msgid "Hide shipping rule disabled."
 msgstr "Versandregel ausblenden deaktiviert."
 
-#: admin/class-woo-hide-shipping-methods-admin.php:1768
+#: admin/class-woo-hide-shipping-methods-admin.php:1802
 msgid "Hide shipping rule duplicated."
 msgstr "Duplizierte Versandregel ausblenden."
 
-#: admin/class-woo-hide-shipping-methods-admin.php:1772
+#: admin/class-woo-hide-shipping-methods-admin.php:1806
 msgid "Hide shipping rule enabled."
 msgstr "Versandregel ausblenden aktiviert."
 
@@ -1319,13 +1283,19 @@ msgstr "Versandregel ausblenden aktiviert."
 msgid "Hide Shipping Rule Name"
 msgstr "Name der Versandregel ausblenden"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:1764
+#: admin/class-woo-hide-shipping-methods-admin.php:1798
 msgid "Hide shipping rule updated."
 msgstr "Versandregel ausblenden aktualisiert."
 
 #: admin/partials/class-whsm-shipping-method-page.php:778
 msgid "Hide Shipping Rules"
 msgstr "Versandregeln ausblenden"
+
+#: admin/partials/dots-upgrade-popup.php:60
+msgid "Hide shipping using extra advanced quantity range-based rules."
+msgstr ""
+"Verbergen Sie den Versand mithilfe besonders erweiterter, auf "
+"Mengenbereichen basierender Regeln."
 
 #: admin/partials/whsm-general-setting.php:51
 #: admin/partials/whsm-general-setting.php:86
@@ -1340,7 +1310,7 @@ msgstr ""
 "Bestimmte Versandart ausblenden, wenn \"Kostenloser Versand\" auf der "
 "Warenkorbseite verfügbar ist"
 
-#: admin/partials/dots-upgrade-dashboard.php:239
+#: admin/partials/dots-upgrade-dashboard.php:145
 msgid ""
 "Hide specific shipping methods for products in the \"Weak Items\" category "
 "based on their weight."
@@ -1348,7 +1318,7 @@ msgstr ""
 "Blenden Sie bestimmte Versandmethoden für Produkte in der Kategorie "
 "\"Schwäche Artikel\" basierend auf ihrem Gewicht aus."
 
-#: admin/partials/dots-upgrade-dashboard.php:134
+#: admin/partials/dots-upgrade-dashboard.php:96
 msgid ""
 "Hide specific shipping methods for products with the attribute \"Color = "
 "Red\" offering alternative shipping choices."
@@ -1356,9 +1326,9 @@ msgstr ""
 "Blenden Sie bestimmte Versandmethoden für Produkte mit dem Attribut \"Farbe "
 "= Rot\" aus und bieten Sie alternative Versandoptionen an."
 
-#: admin/class-woo-hide-shipping-methods-admin.php:2175
-msgid "If you like "
-msgstr "Wenn du möchtest"
+#: admin/partials/dots-upgrade-dashboard.php:327
+msgid "I have more questions…"
+msgstr "Ich habe weitere Fragen…"
 
 #: admin/partials/form-whsm.php:334 admin/partials/form-whsm.php:368
 #: admin/partials/form-whsm.php:403
@@ -1373,6 +1343,16 @@ msgstr ""
 "inkompatible-shipping-methods\" target=\"_blank\">Klicken Sie hier</a> für "
 "weitere Anweisungen."
 
+#: admin/partials/dots-upgrade-dashboard.php:61
+msgid ""
+"If you use an incompatible third-party shipping plugin, you can easily find "
+"the shipping value (e.g., \"flat_rate:7\") from the front end and paste it "
+"into the specified field to hide it."
+msgstr ""
+"Wenn Sie ein inkompatibles Versand-Plugin eines Drittanbieters verwenden, "
+"können Sie den Versandwert (z. B. \"flat_rate:7\") einfach im Frontend "
+"suchen und in das angegebene Feld einfügen, um ihn auszublenden."
+
 #: admin/partials/whsm-import-export.php:41
 msgid "Import"
 msgstr "Importieren"
@@ -1381,15 +1361,11 @@ msgstr "Importieren"
 msgid "Import & Export Hide Shipping Method Rule"
 msgstr "Import & Export Regel für Versandmethode ausblenden"
 
-#: admin/partials/header/plugin-header.php:191
+#: admin/partials/header/plugin-header.php:163
 msgid "Import / Export"
 msgstr "Import Export"
 
-#: admin/partials/header/plugin-header.php:170
-msgid "Import and export hide shipping rules."
-msgstr "Import und Export verbergen Versandregeln."
-
-#: admin/partials/dots-upgrade-dashboard.php:264
+#: admin/partials/dots-upgrade-dashboard.php:156
 msgid ""
 "Import hide shipping rules from a staging site to a production site with "
 "just one click, saving time and effort."
@@ -1410,42 +1386,42 @@ msgstr ""
 "Diese Datei erhalten Sie, indem Sie die Einstellungen auf einer anderen "
 "Website mithilfe des obigen Formulars exportieren."
 
-#: admin/partials/dots-upgrade-dashboard.php:28
-msgid "Increase Customer Satisfaction"
-msgstr "Erhöhen Sie die Kundenzufriedenheit"
-
 #: admin/partials/whsm-information-page.php:35
 msgid "Installed Version"
 msgstr "Installierte Version"
 
-#: public/class-woo-hide-shipping-methods-public.php:3983
+#: public/class-woo-hide-shipping-methods-public.php:4012
 msgid "Key %d does not contain scalar value"
 msgstr "Schlüssel %d enthält keinen Skalarwert"
 
-#: public/class-woo-hide-shipping-methods-public.php:3972
-#: public/class-woo-hide-shipping-methods-public.php:3979
+#: public/class-woo-hide-shipping-methods-public.php:4001
+#: public/class-woo-hide-shipping-methods-public.php:4008
 msgid "Key %d does not exist in array"
 msgstr "Schlüssel %d existiert nicht im Array"
+
+#: admin/partials/dots-upgrade-dashboard.php:301
+msgid "knowledge base"
+msgstr "Wissensbasis"
 
 #: admin/partials/dots-plugin-setup-wizard.php:88
 msgid "LearnWoo"
 msgstr "LearnWoo"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:139
+#: admin/class-woo-hide-shipping-methods-admin.php:173
 #: admin/partials/form-whsm.php:1009 admin/partials/form-whsm.php:1413
 msgid "Length %s"
 msgstr "Länge %s"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:228
-#: admin/class-woo-hide-shipping-methods-admin.php:287
+#: admin/class-woo-hide-shipping-methods-admin.php:262
+#: admin/class-woo-hide-shipping-methods-admin.php:321
 #: admin/partials/form-whsm.php:1024 admin/partials/form-whsm.php:1035
 #: admin/partials/form-whsm.php:1428 admin/partials/form-whsm.php:1439
-msgid "Length %s ( In Pro )"
-msgstr "Länge %s (In Pro)"
+msgid "Length %s 🔒"
+msgstr "Länge %s 🔒"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:150
-#: admin/class-woo-hide-shipping-methods-admin.php:237
-#: admin/class-woo-hide-shipping-methods-admin.php:296
+#: admin/class-woo-hide-shipping-methods-admin.php:184
+#: admin/class-woo-hide-shipping-methods-admin.php:271
+#: admin/class-woo-hide-shipping-methods-admin.php:330
 #: admin/partials/form-whsm.php:1073
 msgid "Less or Equal to ( <= )"
 msgstr "Kleiner oder gleich ( <= )"
@@ -1455,13 +1431,13 @@ msgstr "Kleiner oder gleich ( <= )"
 msgid "Less than ( < )"
 msgstr "Kleiner als ( < )"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:151
-#: admin/class-woo-hide-shipping-methods-admin.php:238
-#: admin/class-woo-hide-shipping-methods-admin.php:297
+#: admin/class-woo-hide-shipping-methods-admin.php:185
+#: admin/class-woo-hide-shipping-methods-admin.php:272
+#: admin/class-woo-hide-shipping-methods-admin.php:331
 msgid "Less then ( < )"
 msgstr "Weniger als ( < )"
 
-#: admin/partials/header/plugin-header.php:140
+#: admin/partials/header/plugin-header.php:131
 msgid "License"
 msgstr "Lizenz"
 
@@ -1469,7 +1445,7 @@ msgstr "Lizenz"
 msgid "License & Terms of use"
 msgstr "Lizenz & Nutzungsbedingungen"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:371
+#: admin/class-woo-hide-shipping-methods-admin.php:405
 msgid "List Per Page"
 msgstr "Liste pro Seite"
 
@@ -1477,31 +1453,31 @@ msgstr "Liste pro Seite"
 msgid "Localization"
 msgstr "Lokalisierung"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:165
-#: admin/class-woo-hide-shipping-methods-admin.php:242
-#: admin/class-woo-hide-shipping-methods-admin.php:301
+#: admin/class-woo-hide-shipping-methods-admin.php:199
+#: admin/class-woo-hide-shipping-methods-admin.php:276
+#: admin/class-woo-hide-shipping-methods-admin.php:335
 #: admin/partials/form-whsm.php:832 admin/partials/form-whsm.php:1234
 msgid "Location Specific"
 msgstr "Standortspezifisch"
 
-#: admin/partials/dots-upgrade-dashboard.php:93
+#: admin/partials/dots-upgrade-dashboard.php:77
 msgid "Location-Specific Hide Shipping"
 msgstr "Standortspezifisch Versand ausblenden"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:1738
+#: admin/class-woo-hide-shipping-methods-admin.php:1772
 msgid "Manage Conditional Hide Shipping Rules"
 msgstr "Bedingte Versandregeln ausblenden verwalten"
 
-#: admin/partials/header/plugin-header.php:118
+#: admin/partials/header/plugin-header.php:109
 msgid "Manage Rules"
 msgstr "Regeln verwalten"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:172
+#: admin/class-woo-hide-shipping-methods-admin.php:206
 #| msgid "Max qty should greater then min qty"
 msgid "Max qty should greater then min qty."
 msgstr "Die maximale Menge sollte größer als die minimale Menge sein."
 
-#: admin/class-woo-hide-shipping-methods-admin.php:146
+#: admin/class-woo-hide-shipping-methods-admin.php:180
 #: admin/partials/form-whsm.php:1626 admin/partials/form-whsm.php:2047
 #: admin/partials/form-whsm.php:2471
 msgid "Max Quantity"
@@ -1513,7 +1489,7 @@ msgstr "Maximale Menge"
 msgid "Max quantity"
 msgstr "Maximale Menge"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:162
+#: admin/class-woo-hide-shipping-methods-admin.php:196
 #: admin/partials/form-whsm.php:2720 admin/partials/form-whsm.php:2774
 msgid "Max Subtotal"
 msgstr "Maximale Zwischensumme"
@@ -1528,17 +1504,17 @@ msgstr "Maximale Zwischensumme"
 msgid "Max Subtotal "
 msgstr "Maximale Zwischensumme"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:174
+#: admin/class-woo-hide-shipping-methods-admin.php:208
 #| msgid "Max subtotal should greater then min subtotal"
 msgid "Max subtotal should greater then min subtotal."
 msgstr ""
 "Die maximale Zwischensumme sollte größer sein als die minimale Zwischensumme."
 
-#: admin/class-woo-hide-shipping-methods-admin.php:164
+#: admin/class-woo-hide-shipping-methods-admin.php:198
 msgid "Max Total"
 msgstr "Maximale Summe"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:158
+#: admin/class-woo-hide-shipping-methods-admin.php:192
 #: admin/partials/form-whsm.php:2597
 msgid "Max Weight"
 msgstr "Maximalgewicht"
@@ -1554,7 +1530,7 @@ msgstr "Maximalgewicht"
 msgid "Max Weight "
 msgstr "Maximalgewicht"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:173
+#: admin/class-woo-hide-shipping-methods-admin.php:207
 #| msgid "Max weight should greater then min weight"
 msgid "Max weight should greater then min weight."
 msgstr "Das maximale Gewicht sollte größer als das minimale Gewicht sein."
@@ -1563,7 +1539,7 @@ msgstr "Das maximale Gewicht sollte größer als das minimale Gewicht sein."
 msgid "Medium"
 msgstr "Medium"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:145
+#: admin/class-woo-hide-shipping-methods-admin.php:179
 msgid "Min Quantity"
 msgstr "Mindestmenge"
 
@@ -1583,7 +1559,7 @@ msgstr "Mindestmenge *"
 msgid "Min Quantity * "
 msgstr "Mindestmenge *"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:161
+#: admin/class-woo-hide-shipping-methods-admin.php:195
 #: admin/partials/form-whsm.php:2764
 msgid "Min Subtotal"
 msgstr "Min. Zwischensumme"
@@ -1599,11 +1575,11 @@ msgstr "Min. Zwischensumme"
 msgid "Min Subtotal *"
 msgstr "Min. Zwischensumme *"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:163
+#: admin/class-woo-hide-shipping-methods-admin.php:197
 msgid "Min Total"
 msgstr "Min. Gesamt"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:157
+#: admin/class-woo-hide-shipping-methods-admin.php:191
 msgid "Min Weight"
 msgstr "Mindestgewicht"
 
@@ -1623,6 +1599,10 @@ msgstr "Mindestgewicht *"
 msgid "Monday"
 msgstr "Montag"
 
+#: admin/partials/dots-upgrade-dashboard.php:235
+msgid "month"
+msgstr "month"
+
 #: admin/partials/header/plugin-header.php:73
 msgid "My Account"
 msgstr "Mein Konto"
@@ -1636,7 +1616,11 @@ msgstr "Verpassen Sie nie wieder ein wichtiges Update"
 msgid "No Extra Rule"
 msgstr "Keine zusätzliche Regel"
 
-#: admin/list-tables/class-wc-hide-shipping-methods-table.php:149
+#: admin/partials/dots-upgrade-dashboard.php:333
+msgid "No problem, we’re happy to help! Please reach out at %s."
+msgstr "Kein Problem, wir helfen Ihnen gerne! Wenden Sie sich bitte an %s."
+
+#: admin/list-tables/class-wc-hide-shipping-methods-table.php:152
 msgid "No rule found."
 msgstr "Keine Regel gefunden."
 
@@ -1646,9 +1630,9 @@ msgstr "Keine Regel gefunden."
 msgid "None Compatible with Hide shipping method plugin"
 msgstr "Keine Kompatibel mit dem Plug-in Versandmethode ausblenden“."
 
-#: admin/class-woo-hide-shipping-methods-admin.php:149
-#: admin/class-woo-hide-shipping-methods-admin.php:236
-#: admin/class-woo-hide-shipping-methods-admin.php:295
+#: admin/class-woo-hide-shipping-methods-admin.php:183
+#: admin/class-woo-hide-shipping-methods-admin.php:270
+#: admin/class-woo-hide-shipping-methods-admin.php:329
 #: admin/partials/form-whsm.php:1081 admin/partials/form-whsm.php:1089
 #: admin/partials/form-whsm.php:1476
 msgid "Not Equal to ( != )"
@@ -1658,14 +1642,14 @@ msgstr "Ungleich ( != )"
 msgid "Not Found Attribute"
 msgstr "Attribut nicht gefunden"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:179
-#: admin/class-woo-hide-shipping-methods-admin.php:250
-#: admin/class-woo-hide-shipping-methods-admin.php:309
+#: admin/class-woo-hide-shipping-methods-admin.php:213
+#: admin/class-woo-hide-shipping-methods-admin.php:284
+#: admin/class-woo-hide-shipping-methods-admin.php:343
 #: admin/partials/form-whsm.php:1112 admin/partials/form-whsm.php:1162
 msgid "Note: "
 msgstr "Notiz:"
 
-#: admin/partials/dots-upgrade-dashboard.php:213
+#: admin/partials/dots-upgrade-dashboard.php:133
 msgid ""
 "Offer free shipping to customers who choose credit card payments, and "
 "encourage them to use this convenient and secure payment method."
@@ -1674,7 +1658,7 @@ msgstr ""
 "kostenlosen Versand an und ermutigen Sie sie, diese bequeme und sichere "
 "Zahlungsmethode zu nutzen."
 
-#: admin/partials/dots-upgrade-dashboard.php:161
+#: admin/partials/dots-upgrade-dashboard.php:109
 msgid ""
 "Offer premium shipping options to customers, such as express delivery or "
 "free shipping, while hiding normal shipping methods."
@@ -1682,7 +1666,7 @@ msgstr ""
 "Bieten Sie Ihren Kunden Premium-Versandoptionen wie Expressversand oder "
 "kostenlosen Versand, während Sie normale Versandmethoden ausblenden."
 
-#: admin/partials/dots-upgrade-dashboard.php:249
+#: admin/partials/dots-upgrade-dashboard.php:149
 msgid "One Click Import & Export"
 msgstr "Importieren und Exportieren mit einem Klick"
 
@@ -1708,19 +1692,31 @@ msgstr "ODER"
 msgid "Others"
 msgstr "Others"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:170
+#: admin/partials/dots-upgrade-dashboard.php:236
+msgid "Pay $%s today. Renews in 12 months."
+msgstr "Zahlen Sie heute $%s. Verlängert sich in 12 Monaten."
+
+#: admin/class-woo-hide-shipping-methods-admin.php:204
 #: admin/partials/form-whsm.php:1050 admin/partials/form-whsm.php:1454
 msgid "Payment Method"
 msgstr "Bezahlverfahren"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:247
-#: admin/class-woo-hide-shipping-methods-admin.php:306
+#: admin/class-woo-hide-shipping-methods-admin.php:281
+#: admin/class-woo-hide-shipping-methods-admin.php:340
 #: admin/partials/form-whsm.php:1054 admin/partials/form-whsm.php:1059
 #: admin/partials/form-whsm.php:1458 admin/partials/form-whsm.php:1463
-msgid "Payment Method ( In Pro )"
-msgstr "Zahlungsmethode (in Pro)"
+msgid "Payment Method 🔒"
+msgstr "Zahlungsmethode 🔒"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:177
+#: admin/partials/dots-upgrade-dashboard.php:229
+msgid "Personal"
+msgstr "persönlich"
+
+#: admin/partials/dots-upgrade-dashboard.php:227
+msgid "Personal Plan"
+msgstr "Persönlicher Plan"
+
+#: admin/class-woo-hide-shipping-methods-admin.php:211
 #| msgid ""
 #| "Please add at least one rule in Advance rule OR Select \"No Extra Rule\" "
 #| "option from Apply Extra Rule "
@@ -1732,7 +1728,7 @@ msgstr ""
 "wählen Sie unter \"Zusätzliche Regel anwenden\" die Option \"Keine "
 "zusätzliche Regel\"."
 
-#: admin/class-woo-hide-shipping-methods-admin.php:175
+#: admin/class-woo-hide-shipping-methods-admin.php:209
 #| msgid ""
 #| "Please fill some required field in advance hide shipping rule section"
 msgid "Please fill some required field in advance hide shipping rule section."
@@ -1740,52 +1736,46 @@ msgstr ""
 "Bitte füllen Sie vorab einige Pflichtfelder aus, um den Abschnitt "
 "\"Versandregeln\" auszublenden."
 
-#: admin/class-woo-hide-shipping-methods-admin.php:182
+#: admin/class-woo-hide-shipping-methods-admin.php:216
 msgid "Please make sure to enter each city name on a separate line."
 msgstr ""
 "Bitte achten Sie darauf, jeden Städtenamen in einer separaten Zeile "
 "einzugeben."
 
-#: admin/class-woo-hide-shipping-methods-admin.php:181
+#: admin/class-woo-hide-shipping-methods-admin.php:215
 #: admin/partials/form-whsm.php:1113
 msgid "Please make sure to enter each postcode on a separate line."
 msgstr ""
 "Bitte achten Sie darauf, jede Postleitzahl in einer separaten Zeile "
 "einzugeben."
 
-#: admin/class-woo-hide-shipping-methods-admin.php:2590
+#: admin/class-woo-hide-shipping-methods-admin.php:2620
 msgid "Please upload a file to import"
 msgstr "Bitte laden Sie eine Datei zum Importieren hoch"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:2597
+#: admin/class-woo-hide-shipping-methods-admin.php:2627
 msgid "Please upload a valid .json file"
 msgstr "Bitte laden Sie eine gültige .json-Datei hoch"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:2175
-msgid "plugin, please leave us &#9733;&#9733;&#9733;&#9733;&#9733; ratings on "
-msgstr ""
-"Plugin, bitte hinterlassen Sie uns &#9733;&#9733;&#9733;&#9733;&#9733; "
-"Bewertungen auf"
-
-#: admin/class-woo-hide-shipping-methods-admin.php:124
+#: admin/class-woo-hide-shipping-methods-admin.php:158
 #: admin/partials/form-whsm.php:844 admin/partials/form-whsm.php:1246
 msgid "Postcode"
 msgstr "Postleitzahl"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:216
-#: admin/class-woo-hide-shipping-methods-admin.php:275
-#: admin/partials/form-whsm.php:852 admin/partials/form-whsm.php:860
-#: admin/partials/form-whsm.php:1254 admin/partials/form-whsm.php:1262
-msgid "Postcode ( In Pro )"
-msgstr "Postleitzahl (in Pro)"
-
-#: admin/class-woo-hide-shipping-methods-admin.php:202
+#: admin/class-woo-hide-shipping-methods-admin.php:236
 msgid ""
 "Postcode 1\n"
 "Postcode 2"
 msgstr ""
 "Postleitzahl 1\n"
 "Postleitzahl 2"
+
+#: admin/class-woo-hide-shipping-methods-admin.php:250
+#: admin/class-woo-hide-shipping-methods-admin.php:309
+#: admin/partials/form-whsm.php:852 admin/partials/form-whsm.php:860
+#: admin/partials/form-whsm.php:1254 admin/partials/form-whsm.php:1262
+msgid "Postcode 🔒"
+msgstr "Postleitzahl 🔒"
 
 #: admin/partials/header/plugin-header.php:11
 msgid "Pro"
@@ -1811,9 +1801,9 @@ msgstr "Produktname"
 msgid "Product Qty"
 msgstr "Produktmenge"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:166
-#: admin/class-woo-hide-shipping-methods-admin.php:243
-#: admin/class-woo-hide-shipping-methods-admin.php:302
+#: admin/class-woo-hide-shipping-methods-admin.php:200
+#: admin/class-woo-hide-shipping-methods-admin.php:277
+#: admin/class-woo-hide-shipping-methods-admin.php:336
 #: admin/partials/form-whsm.php:867 admin/partials/form-whsm.php:1269
 msgid "Product Specific"
 msgstr "Produktspezifisch"
@@ -1834,16 +1824,16 @@ msgstr "Produktart"
 msgid "Product Weight"
 msgstr "Produktgewicht"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:137
-#: admin/class-woo-hide-shipping-methods-admin.php:234
-#: admin/class-woo-hide-shipping-methods-admin.php:293
+#: admin/class-woo-hide-shipping-methods-admin.php:171
+#: admin/class-woo-hide-shipping-methods-admin.php:268
+#: admin/class-woo-hide-shipping-methods-admin.php:327
 #: admin/partials/form-whsm.php:1001 admin/partials/form-whsm.php:1405
 msgid "Quantity"
 msgstr "Menge"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:1732
-#: admin/class-woo-hide-shipping-methods-admin.php:1740
-#: admin/partials/header/plugin-header.php:197
+#: admin/class-woo-hide-shipping-methods-admin.php:1766
+#: admin/class-woo-hide-shipping-methods-admin.php:1774
+#: admin/partials/header/plugin-header.php:169
 #: admin/partials/whsm-information-page.php:23
 msgid "Quick info"
 msgstr "Schnelle Information"
@@ -1862,7 +1852,7 @@ msgstr "Schnelle Tour"
 msgid "Reset Time"
 msgstr "Zeit zurücksetzen"
 
-#: admin/partials/dots-upgrade-dashboard.php:160
+#: admin/partials/dots-upgrade-dashboard.php:108
 msgid ""
 "Restrict certain shipping methods for regular consumers while offering "
 "exclusive options for shop managers."
@@ -1870,7 +1860,7 @@ msgstr ""
 "Beschränken Sie bestimmte Versandmethoden für Stammkunden und bieten Sie "
 "gleichzeitig exklusive Optionen für Shop-Manager."
 
-#: admin/partials/dots-upgrade-dashboard.php:109
+#: admin/partials/dots-upgrade-dashboard.php:85
 msgid ""
 "Restrict shipping methods based on postcode to provide custom shipping "
 "choices for different areas."
@@ -1878,7 +1868,7 @@ msgstr ""
 "Beschränken Sie die Versandmethoden basierend auf der Postleitzahl, um "
 "individuelle Versandoptionen für verschiedene Gebiete bereitzustellen."
 
-#: admin/partials/dots-upgrade-dashboard.php:135
+#: admin/partials/dots-upgrade-dashboard.php:97
 msgid ""
 "Restrict shipping methods for products with the attribute \"Size = Medium\" "
 "providing relevant shipping choices."
@@ -1893,7 +1883,7 @@ msgstr ""
 msgid "rule match"
 msgstr "Regelübereinstimmung"
 
-#: admin/list-tables/class-wc-hide-shipping-methods-table.php:470
+#: admin/list-tables/class-wc-hide-shipping-methods-table.php:472
 msgid "Rule title"
 msgstr "Regeltitel"
 
@@ -1911,15 +1901,15 @@ msgstr "Änderungen speichern"
 msgid "Save changes"
 msgstr "Änderungen speichern"
 
+#: admin/partials/dots-upgrade-popup.php:65
+msgid "Save Now & Upgrade"
+msgstr "Jetzt sparen und upgraden"
+
 #: admin/partials/whsm-general-setting.php:138
 msgid "Save Settings"
 msgstr "Einstellungen speichern"
 
-#: admin/partials/dots-upgrade-dashboard.php:23
-msgid "Seamless Checkout Experience"
-msgstr "Nahtloses Checkout-Erlebnis"
-
-#: admin/partials/class-whsm-shipping-method-page.php:795
+#: admin/partials/class-whsm-shipping-method-page.php:810
 msgid "Search"
 msgstr "Suchen"
 
@@ -1927,14 +1917,13 @@ msgstr "Suchen"
 msgid "Search Engine"
 msgstr "Search Engine"
 
-#: admin/partials/class-whsm-shipping-method-page.php:787
-#, php-format
+#: admin/partials/class-whsm-shipping-method-page.php:802
 msgid "Search results for &#8220;%s&#8221;"
 msgstr "Suchergebnisse für &#8220;%s&#8221;"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:188
-#: admin/class-woo-hide-shipping-methods-admin.php:255
-#: admin/class-woo-hide-shipping-methods-admin.php:314
+#: admin/class-woo-hide-shipping-methods-admin.php:222
+#: admin/class-woo-hide-shipping-methods-admin.php:289
+#: admin/class-woo-hide-shipping-methods-admin.php:348
 #| msgid "Select category"
 msgid "Select a category"
 msgstr "Wählen Sie eine Kategorie"
@@ -1963,33 +1952,33 @@ msgstr ""
 "Wählen Sie eine Kategorie aus, um die Versandart auszublenden, wenn das "
 "Mindest- und Höchstgewicht erreicht ist."
 
-#: admin/class-woo-hide-shipping-methods-admin.php:190
-#: admin/class-woo-hide-shipping-methods-admin.php:256
-#: admin/class-woo-hide-shipping-methods-admin.php:315
+#: admin/class-woo-hide-shipping-methods-admin.php:224
+#: admin/class-woo-hide-shipping-methods-admin.php:290
+#: admin/class-woo-hide-shipping-methods-admin.php:349
 msgid "Select a country"
 msgstr "Wähle ein Land"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:197
+#: admin/class-woo-hide-shipping-methods-admin.php:231
 msgid "Select a coupon"
 msgstr "Wählen Sie einen Gutschein aus"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:198
+#: admin/class-woo-hide-shipping-methods-admin.php:232
 msgid "Select a payment method"
 msgstr "Wählen Sie eine Zahlungsmethode aus"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:187
-#: admin/class-woo-hide-shipping-methods-admin.php:254
-#: admin/class-woo-hide-shipping-methods-admin.php:313
+#: admin/class-woo-hide-shipping-methods-admin.php:221
+#: admin/class-woo-hide-shipping-methods-admin.php:288
+#: admin/class-woo-hide-shipping-methods-admin.php:347
 msgid "Select a product"
 msgstr "Wähle ein Produkt"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:194
+#: admin/class-woo-hide-shipping-methods-admin.php:228
 msgid "Select a product sku"
 msgstr "Wählen Sie eine Produkt-SKU aus"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:193
-#: admin/class-woo-hide-shipping-methods-admin.php:257
-#: admin/class-woo-hide-shipping-methods-admin.php:316
+#: admin/class-woo-hide-shipping-methods-admin.php:227
+#: admin/class-woo-hide-shipping-methods-admin.php:291
+#: admin/class-woo-hide-shipping-methods-admin.php:350
 msgid "Select a product tag"
 msgstr "Wählen Sie ein Produkt-Tag aus"
 
@@ -2017,29 +2006,29 @@ msgstr ""
 "Wählen Sie ein Produkt aus, um die Versandart auszublenden, wenn das Mindest-"
 " und Höchstgewicht erreicht ist."
 
-#: admin/class-woo-hide-shipping-methods-admin.php:189
+#: admin/class-woo-hide-shipping-methods-admin.php:223
 msgid "Select a shipping class"
 msgstr "Wählen Sie eine Versandklasse aus"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:191
+#: admin/class-woo-hide-shipping-methods-admin.php:225
 msgid "Select a state"
 msgstr "Wähle einen Staat"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:195
-#: admin/class-woo-hide-shipping-methods-admin.php:258
-#: admin/class-woo-hide-shipping-methods-admin.php:317
+#: admin/class-woo-hide-shipping-methods-admin.php:229
+#: admin/class-woo-hide-shipping-methods-admin.php:292
+#: admin/class-woo-hide-shipping-methods-admin.php:351
 msgid "Select a user"
 msgstr "Wählen Sie einen Benutzer aus"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:196
+#: admin/class-woo-hide-shipping-methods-admin.php:230
 msgid "Select a user role"
 msgstr "Wählen Sie eine Benutzerrolle aus"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:192
+#: admin/class-woo-hide-shipping-methods-admin.php:226
 msgid "Select a zone"
 msgstr "Wählen Sie eine Zone aus"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:203
+#: admin/class-woo-hide-shipping-methods-admin.php:237
 msgid "Select an attribute"
 msgstr "Wählen Sie ein Attribut aus"
 
@@ -2047,11 +2036,11 @@ msgstr "Wählen Sie ein Attribut aus"
 msgid "Select Category"
 msgstr "Kategorie wählen"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:1166
+#: admin/class-woo-hide-shipping-methods-admin.php:1200
 msgid "Select Class"
 msgstr "Klasse auswählen"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:185
+#: admin/class-woo-hide-shipping-methods-admin.php:219
 #: admin/partials/form-whsm.php:627 admin/partials/form-whsm.php:723
 #| msgid "Select days of the week"
 msgid "Select day of the week"
@@ -2067,9 +2056,9 @@ msgstr "Enddatum auswählen"
 msgid "Select One"
 msgstr "Select One"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:184
-#: admin/class-woo-hide-shipping-methods-admin.php:251
-#: admin/class-woo-hide-shipping-methods-admin.php:310
+#: admin/class-woo-hide-shipping-methods-admin.php:218
+#: admin/class-woo-hide-shipping-methods-admin.php:285
+#: admin/class-woo-hide-shipping-methods-admin.php:344
 #: admin/partials/form-whsm.php:419
 msgid "Select shipping method"
 msgstr "Versandart auswählen"
@@ -2095,29 +2084,28 @@ msgstr ""
 "Wählen Sie die Option \"Erweiterte Regel\", um erweiterte Regeln zum "
 "Ausblenden von Versandmethoden zu aktivieren."
 
-#: admin/partials/header/plugin-header.php:134
-#: includes/class-woo-hide-shipping-methods.php:216
+#: admin/partials/header/plugin-header.php:125
+#: includes/class-woo-hide-shipping-methods.php:221
 msgid "Settings"
 msgstr "Einstellungen"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:1784
+#: admin/class-woo-hide-shipping-methods-admin.php:1818
 msgid "Settings have been saved successfully."
 msgstr "Die Einstellungen wurden erfolgreich gespeichert."
 
-#: admin/class-woo-hide-shipping-methods-admin.php:144
+#: admin/class-woo-hide-shipping-methods-admin.php:178
 #: admin/partials/form-whsm.php:1019 admin/partials/form-whsm.php:1423
 msgid "Shipping Class"
 msgstr "Versandklasse"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:233
-#: admin/class-woo-hide-shipping-methods-admin.php:292
+#: admin/class-woo-hide-shipping-methods-admin.php:267
+#: admin/class-woo-hide-shipping-methods-admin.php:326
 #: admin/partials/form-whsm.php:1029 admin/partials/form-whsm.php:1040
 #: admin/partials/form-whsm.php:1433 admin/partials/form-whsm.php:1444
-#| msgid "Shipping Class"
-msgid "Shipping Class ( In Pro )"
-msgstr "Versandklasse ( In Pro )"
+msgid "Shipping Class 🔒"
+msgstr "Versandklasse 🔒"
 
-#: admin/list-tables/class-wc-hide-shipping-methods-table.php:35
+#: admin/list-tables/class-wc-hide-shipping-methods-table.php:36
 msgid "Shipping Method"
 msgstr "Versandart"
 
@@ -2127,11 +2115,11 @@ msgstr "Versandart"
 msgid "Shipping Method Option"
 msgstr "Option Versandart"
 
-#: admin/partials/header/plugin-header.php:210
+#: admin/partials/header/plugin-header.php:182
 msgid "Shop Plugins"
 msgstr "Shop-Plugins"
 
-#: admin/partials/dots-upgrade-dashboard.php:82
+#: admin/partials/dots-upgrade-dashboard.php:72
 msgid ""
 "Show shipping methods for seasonal promotions or limited-time offers only on "
 "specific dates."
@@ -2143,8 +2131,8 @@ msgstr ""
 msgid "Social Media"
 msgstr "Social Media"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:1429
-#: admin/class-woo-hide-shipping-methods-admin.php:1455
+#: admin/class-woo-hide-shipping-methods-admin.php:1463
+#: admin/class-woo-hide-shipping-methods-admin.php:1489
 msgid "Something went wrong"
 msgstr "Etwas ist schief gelaufen"
 
@@ -2153,24 +2141,24 @@ msgstr "Etwas ist schief gelaufen"
 msgid "Start Date"
 msgstr "Startdatum"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:123
+#: admin/class-woo-hide-shipping-methods-admin.php:157
 #: admin/partials/form-whsm.php:842 admin/partials/form-whsm.php:1244
 msgid "State"
 msgstr "Bundesland"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:215
-#: admin/class-woo-hide-shipping-methods-admin.php:274
+#: admin/class-woo-hide-shipping-methods-admin.php:249
+#: admin/class-woo-hide-shipping-methods-admin.php:308
 #: admin/partials/form-whsm.php:851 admin/partials/form-whsm.php:859
 #: admin/partials/form-whsm.php:1253 admin/partials/form-whsm.php:1261
-msgid "State ( In Pro )"
-msgstr "Zustand (In Pro)"
+msgid "State 🔒"
+msgstr "Staat 🔒"
 
-#: admin/list-tables/class-wc-hide-shipping-methods-table.php:36
+#: admin/list-tables/class-wc-hide-shipping-methods-table.php:37
 #: admin/partials/form-whsm.php:281
 msgid "Status"
 msgstr "Status"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:1453
+#: admin/class-woo-hide-shipping-methods-admin.php:1487
 msgid "Status changed successfully."
 msgstr "Status erfolgreich geändert."
 
@@ -2183,7 +2171,7 @@ msgid "Sunday"
 msgstr "Sonntag"
 
 #: admin/partials/header/plugin-header.php:60
-#: includes/class-woo-hide-shipping-methods.php:218
+#: includes/class-woo-hide-shipping-methods.php:223
 #| msgid "Quick Support"
 msgid "Support"
 msgstr "Unterstützung"
@@ -2192,7 +2180,11 @@ msgstr "Unterstützung"
 msgid "Support Forum"
 msgstr "Hilfeforum"
 
-#: admin/partials/dots-upgrade-dashboard.php:184
+#: admin/partials/dots-upgrade-dashboard.php:302
+msgid "support ticket"
+msgstr "Unterstüzungsticket"
+
+#: admin/partials/dots-upgrade-dashboard.php:117
 msgid ""
 "Take advantage of advanced cart-specific conditions like weight, length, "
 "width, and more to tailor shipping options to your customers' needs."
@@ -2201,20 +2193,29 @@ msgstr ""
 "Gewicht, Länge, Breite und mehr, um die Versandoptionen an die Bedürfnisse "
 "Ihrer Kunden anzupassen."
 
-#: admin/class-woo-hide-shipping-methods-admin.php:1775
+#: admin/partials/dots-upgrade-dashboard.php:114
+msgid ""
+"Take control of shipping methods by setting advanced cart-specific "
+"conditions like weight, length, and width to hide certain shipping options."
+msgstr ""
+"Übernehmen Sie die Kontrolle über die Versandmethoden, indem Sie erweiterte "
+"warenkorbspezifische Bedingungen wie Gewicht, Länge und Breite festlegen, um "
+"bestimmte Versandoptionen auszublenden."
+
+#: admin/class-woo-hide-shipping-methods-admin.php:1809
 msgid "There was an error with saving data."
 msgstr "Beim Speichern der Daten ist ein Fehler aufgetreten."
 
-#: admin/class-woo-hide-shipping-methods-admin.php:1777
-#: admin/class-woo-hide-shipping-methods-admin.php:1787
+#: admin/class-woo-hide-shipping-methods-admin.php:1811
+#: admin/class-woo-hide-shipping-methods-admin.php:1821
 msgid "There was an error with security check."
 msgstr "Bei der Sicherheitsprüfung ist ein Fehler aufgetreten."
 
-#: admin/class-woo-hide-shipping-methods-admin.php:180
+#: admin/class-woo-hide-shipping-methods-admin.php:214
 msgid "This rule will apply when you apply a coupon on the frontend."
 msgstr "Diese Regel gilt, wenn Sie einen Coupon im Frontend anwenden."
 
-#: admin/class-woo-hide-shipping-methods-admin.php:183
+#: admin/class-woo-hide-shipping-methods-admin.php:217
 #: admin/partials/form-whsm.php:1163
 msgid ""
 "This rule will only apply when all (width, height and length) has non-zero "
@@ -2223,17 +2224,13 @@ msgstr ""
 "Diese Regel gilt nur, wenn alle (Breite, Höhe und Länge) einen Wert ungleich "
 "Null haben."
 
-#: admin/class-woo-hide-shipping-methods-admin.php:132
+#: admin/class-woo-hide-shipping-methods-admin.php:166
 msgid ""
 "This rule will only work if you have selected any one Product Specific "
 "option. "
 msgstr ""
 "Diese Regel funktioniert nur, wenn Sie eine produktspezifische Option "
 "ausgewählt haben."
-
-#: admin/partials/dots-upgrade-dashboard.php:19
-msgid "Three Benefits of Upgrading to Premium"
-msgstr "Drei Vorteile eines Upgrades auf Premium"
 
 #: admin/partials/form-whsm.php:515
 msgid "Thursday"
@@ -2244,11 +2241,11 @@ msgstr "Donnerstag"
 msgid "Time"
 msgstr "Zeit"
 
-#: admin/partials/dots-upgrade-dashboard.php:67
+#: admin/partials/dots-upgrade-dashboard.php:65
 msgid "Time-Based Shipping Availability"
 msgstr "Zeitbasierte Versandverfügbarkeit"
 
-#: admin/list-tables/class-wc-hide-shipping-methods-table.php:34
+#: admin/list-tables/class-wc-hide-shipping-methods-table.php:35
 msgid "Title"
 msgstr "Titel"
 
@@ -2276,73 +2273,109 @@ msgstr "Summe Warenkorb Zwischensumme"
 msgid "Total Cart Weight"
 msgstr "Gesamtwagengewicht"
 
+#: admin/partials/dots-upgrade-dashboard.php:245
+msgid "Trusted by 100,000+ store owners and WP experts!"
+msgstr "Mehr als 100.000 Ladenbesitzer und WP-Experten vertrauen uns!"
+
 #: admin/partials/form-whsm.php:513
 msgid "Tuesday"
 msgstr "Dienstag"
 
-#: admin/partials/dots-upgrade-dashboard.php:225
+#: admin/partials/dots-upgrade-popup.php:56
+msgid ""
+"Unlock a world of possibilities for your WooCommerce store with our Premium "
+"Hide Shipping plugin!"
+msgstr ""
+"Erschließen Sie Ihrem WooCommerce-Shop mit unserem Premium Hide Shipping-"
+"Plugin eine Welt voller Möglichkeiten!"
+
+#: admin/partials/dots-upgrade-dashboard.php:138
+#| msgid ""
+#| "Unlock advanced hide shipping options to create customized ranges based "
+#| "on the specific product, category, cart quantity, weight, or subtotal."
 msgid ""
 "Unlock advanced hide shipping options to create customized ranges based on "
-"the specific product, category, cart quantity, weight, or subtotal."
+"the specific product, category, cart quantity, weight, subtotal, etc."
 msgstr ""
-"Schalten Sie erweiterte Optionen zum Ausblenden des Versands frei, um "
-"individuelle Sortimente basierend auf dem spezifischen Produkt, der "
-"Kategorie, der Warenkorbmenge, dem Gewicht oder der Zwischensumme zu "
+"Schalten Sie erweiterte Optionen zum Ausblenden von Versandoptionen frei, um "
+"benutzerdefinierte Bereiche basierend auf dem jeweiligen Produkt, der "
+"Kategorie, der Warenkorbmenge, dem Gewicht, dem Zwischenbetrag usw. zu "
 "erstellen."
 
-#: admin/partials/dots-upgrade-dashboard.php:39
-msgid "Unlock Premium Features"
-msgstr "Schalten Sie Premium-Funktionen frei"
+#: admin/partials/dots-upgrade-popup.php:52
+#| msgid "Unlock Premium Features!"
+msgid "Unlock Premium Features Today!"
+msgstr "Schalten Sie noch heute Premium-Funktionen frei!"
 
-#: admin/partials/header/plugin-header.php:159
-msgid "Unlock Premium Features!"
-msgstr "Schalten Sie Premium-Funktionen frei!"
+#: admin/partials/dots-upgrade-popup.php:48
+msgid "Unlock Premium Features with a %s%% Discount!"
+msgstr "Schalten Sie Premium-Funktionen mit einem %s%% Rabatt frei!"
 
 #: admin/partials/header/plugin-header.php:77
 #: admin/partials/header/plugin-header.php:82
 msgid "Upgrade"
 msgstr "Aktualisierung"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:1733
-#: admin/class-woo-hide-shipping-methods-admin.php:1741
+#: admin/class-woo-hide-shipping-methods-admin.php:1767
+#: admin/class-woo-hide-shipping-methods-admin.php:1775
 msgid "Upgrade Dashboard"
 msgstr "Upgrade-Dashboard"
 
-#: admin/partials/header/plugin-header.php:162
-msgid "Upgrade to Hide Shipping Premium"
-msgstr "Führen Sie ein Upgrade durch, um die Versandprämie auszublenden"
+#: admin/partials/dots-upgrade-dashboard.php:166
+msgid ""
+"Upgrade to premium for advanced features and optimized shipping options that "
+"delight customers!"
+msgstr ""
+"Upgraden Sie auf Premium für erweiterte Funktionen und optimierte "
+"Versandoptionen, die Kunden begeistern!"
 
-#: admin/partials/dots-upgrade-dashboard.php:277
-msgid "Upgrade to Premium"
-msgstr "Auf Premium upgraden"
+#: admin/partials/dots-upgrade-popup.php:41
+msgid "Upgrade to Pro"
+msgstr "Upgrade auf Pro"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:133
-#: admin/class-woo-hide-shipping-methods-admin.php:223
-#: admin/class-woo-hide-shipping-methods-admin.php:282
+#: admin/partials/dots-upgrade-dashboard.php:165
+msgid "Upgrade to Unlock Premium Features"
+msgstr "Upgrade zum Freischalten von Premium-Funktionen"
+
+#: admin/class-woo-hide-shipping-methods-admin.php:2896
+msgid ""
+"Usage limit reached: 10 hide shipping rules created. Upgrade to unlock "
+"unlimited access."
+msgstr ""
+"Nutzungslimit erreicht: 10 ausgeblendete Versandregeln erstellt. Upgrade, um "
+"unbegrenzten Zugriff freizuschalten."
+
+#: admin/partials/dots-upgrade-popup.php:59
+msgid "Use advanced rules to hide specific shipping methods."
+msgstr ""
+"Verwenden Sie erweiterte Regeln, um bestimmte Versandmethoden auszublenden."
+
+#: admin/class-woo-hide-shipping-methods-admin.php:167
+#: admin/class-woo-hide-shipping-methods-admin.php:257
+#: admin/class-woo-hide-shipping-methods-admin.php:316
 #: admin/partials/form-whsm.php:947 admin/partials/form-whsm.php:1354
 msgid "User"
 msgstr "Benutzer"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:134
+#: admin/class-woo-hide-shipping-methods-admin.php:168
 #: admin/partials/form-whsm.php:953 admin/partials/form-whsm.php:1360
 msgid "User Role"
 msgstr "Benutzer-Rolle"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:224
-#: admin/class-woo-hide-shipping-methods-admin.php:283
+#: admin/class-woo-hide-shipping-methods-admin.php:258
+#: admin/class-woo-hide-shipping-methods-admin.php:317
 #: admin/partials/form-whsm.php:957 admin/partials/form-whsm.php:962
 #: admin/partials/form-whsm.php:1364 admin/partials/form-whsm.php:1369
-#| msgid "User Role"
-msgid "User Role ( In Pro )"
-msgstr "Benutzerrolle (In Pro)"
+msgid "User Role 🔒"
+msgstr "Benutzerrolle 🔒"
 
-#: admin/partials/dots-upgrade-dashboard.php:145
+#: admin/partials/dots-upgrade-dashboard.php:101
 msgid "User Role-Based Hide Shipping"
 msgstr "Benutzerrollenbasierter Versand ausblenden"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:167
-#: admin/class-woo-hide-shipping-methods-admin.php:244
-#: admin/class-woo-hide-shipping-methods-admin.php:303
+#: admin/class-woo-hide-shipping-methods-admin.php:201
+#: admin/class-woo-hide-shipping-methods-admin.php:278
+#: admin/class-woo-hide-shipping-methods-admin.php:337
 #: admin/partials/form-whsm.php:945 admin/partials/form-whsm.php:1352
 msgid "User Specific"
 msgstr "Benutzerspezifisch"
@@ -2353,7 +2386,7 @@ msgstr ""
 "Mit diesem Plugin können Sie den Versand basierend auf den folgenden "
 "Optionen ausblenden:"
 
-#: admin/partials/dots-upgrade-dashboard.php:236
+#: admin/partials/dots-upgrade-dashboard.php:141
 msgid ""
 "Utilize advanced hide shipping rules to define specific ranges based on "
 "product, category, cart quantity, weight, or subtotal."
@@ -2362,17 +2395,33 @@ msgstr ""
 "basierend auf Produkt, Kategorie, Warenkorbmenge, Gewicht oder Zwischensumme "
 "zu definieren."
 
-#: admin/class-woo-hide-shipping-methods-admin.php:142
+#: admin/partials/dots-upgrade-dashboard.php:281
+msgid "Verified Customer"
+msgstr "Verifizierter Kunde"
+
+#: admin/partials/dots-upgrade-dashboard.php:258
+msgid "Very easy to use and does what it promises!"
+msgstr "Sehr einfach zu bedienen und hält was es verspricht!"
+
+#: admin/partials/dots-upgrade-dashboard.php:270
+msgid "Vineet Gray"
+msgstr "Vineet Gray"
+
+#: admin/class-woo-hide-shipping-methods-admin.php:176
 #: admin/partials/form-whsm.php:1015 admin/partials/form-whsm.php:1419
 msgid "Volume %s"
 msgstr "Volumen %s"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:231
-#: admin/class-woo-hide-shipping-methods-admin.php:290
+#: admin/class-woo-hide-shipping-methods-admin.php:265
+#: admin/class-woo-hide-shipping-methods-admin.php:324
 #: admin/partials/form-whsm.php:1027 admin/partials/form-whsm.php:1038
 #: admin/partials/form-whsm.php:1431 admin/partials/form-whsm.php:1442
-msgid "Volume %s ( In Pro )"
-msgstr "Volumen %s (In Pro)"
+msgid "Volume %s 🔒"
+msgstr "Lautstärke %s 🔒"
+
+#: admin/partials/dots-upgrade-dashboard.php:322
+msgid "We have a 14-day money-back guarantee."
+msgstr "Wir haben eine 14-tägige Geld-zurück-Garantie."
 
 #: admin/partials/form-whsm.php:514
 msgid "Wednesday"
@@ -2389,35 +2438,42 @@ msgstr "Gewicht"
 msgid "Weight "
 msgstr "Gewicht"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:138
+#: admin/class-woo-hide-shipping-methods-admin.php:172
 msgid "Weight %s"
 msgstr "Gewicht %s"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:227
-#: admin/class-woo-hide-shipping-methods-admin.php:286
-#| msgid "Weight (kg) ( In Pro )"
-msgid "Weight %s ( In Pro )"
-msgstr "Gewicht %s (In Pro)"
+#: admin/class-woo-hide-shipping-methods-admin.php:261
+#: admin/class-woo-hide-shipping-methods-admin.php:320
+msgid "Weight %s 🔒"
+msgstr "Gewichte %s 🔒"
 
 #: admin/partials/dots-plugin-setup-wizard.php:25
 msgid "Welcome! 🤗"
 msgstr "Willkommen! 🤗"
 
+#: admin/partials/dots-upgrade-dashboard.php:311
+msgid "What payment methods do you accept?"
+msgstr "Welche Zahlungsmethoden werden akzeptiert?"
+
+#: admin/partials/dots-upgrade-dashboard.php:319
+msgid "What’s your refund policy?"
+msgstr "Wie sind Ihre Rückerstattungsrichtlinien?"
+
 #: admin/partials/whsm-general-setting.php:25
 msgid "When \"Free Shipping\" is available during Checkout"
 msgstr "Wenn \"Kostenloser Versand\" während der Kasse verfügbar ist"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:140
+#: admin/class-woo-hide-shipping-methods-admin.php:174
 #: admin/partials/form-whsm.php:1011 admin/partials/form-whsm.php:1415
 msgid "Width %s"
 msgstr "Breite %s"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:229
-#: admin/class-woo-hide-shipping-methods-admin.php:288
+#: admin/class-woo-hide-shipping-methods-admin.php:263
+#: admin/class-woo-hide-shipping-methods-admin.php:322
 #: admin/partials/form-whsm.php:1025 admin/partials/form-whsm.php:1036
 #: admin/partials/form-whsm.php:1429 admin/partials/form-whsm.php:1440
-msgid "Width %s ( In Pro )"
-msgstr "Breite %s (In Pro)"
+msgid "Width %s 🔒"
+msgstr "Breite %s 🔒"
 
 #: admin/partials/whsm-general-setting.php:110
 #| msgid ""
@@ -2455,6 +2511,14 @@ msgstr "WPExplorer"
 msgid "WPLift"
 msgstr "WPLift"
 
+#: admin/partials/dots-upgrade-dashboard.php:300
+msgid ""
+"Yes! You can read our %s or submit a %s. We are very responsive and strive "
+"to do our best to help you."
+msgstr ""
+"Ja! Sie können unsere %s lesen oder eine %s senden. Wir reagieren schnell "
+"und tun unser Bestes, um Ihnen zu helfen."
+
 #: admin/partials/dots-plugin-setup-wizard.php:43
 #: admin/partials/dots-plugin-setup-wizard.php:51
 msgid "Yes, count me in!"
@@ -2464,7 +2528,26 @@ msgstr "Ja, zähl mich mit!"
 msgid "You are all set, almost!"
 msgstr "Sie sind fast fertig!"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:176
+#: admin/partials/dots-upgrade-dashboard.php:254
+msgid ""
+"You are fully protected by our 100% Satisfaction Guarantee. If over the next "
+"14 days you are unhappy with our plugin or have an issue that we are unable "
+"to resolve, we'll happily consider offering a 100% refund of your money."
+msgstr ""
+"Sie sind durch unsere 100% Zufriedenheitsgarantie vollständig geschützt. "
+"Wenn Sie innerhalb der nächsten 14 Tage mit unserem Plugin unzufrieden sind "
+"oder ein Problem haben, das wir nicht lösen können, erstatten wir Ihnen "
+"gerne 100% Ihres Geldes zurück."
+
+#: admin/partials/dots-upgrade-dashboard.php:314
+msgid ""
+"You can pay with your credit card using Stripe checkout. Or your PayPal "
+"account."
+msgstr ""
+"Sie können mit Ihrer Kreditkarte über Stripe Checkout bezahlen. Oder über "
+"Ihr PayPal-Konto."
+
+#: admin/class-woo-hide-shipping-methods-admin.php:210
 msgid ""
 "You need to select product specific option in Hide Shipping Rules for "
 "product based option."
@@ -2472,14 +2555,14 @@ msgstr ""
 "Sie müssen unter \"Versandregeln ausblenden\" eine produktspezifische Option "
 "für die produktbasierte Option auswählen."
 
-#: admin/class-woo-hide-shipping-methods-admin.php:125
+#: admin/class-woo-hide-shipping-methods-admin.php:159
 #: admin/partials/form-whsm.php:846 admin/partials/form-whsm.php:1248
 msgid "Zone"
 msgstr "Zone"
 
-#: admin/class-woo-hide-shipping-methods-admin.php:217
-#: admin/class-woo-hide-shipping-methods-admin.php:276
+#: admin/class-woo-hide-shipping-methods-admin.php:251
+#: admin/class-woo-hide-shipping-methods-admin.php:310
 #: admin/partials/form-whsm.php:853 admin/partials/form-whsm.php:861
 #: admin/partials/form-whsm.php:1255 admin/partials/form-whsm.php:1263
-msgid "Zone ( In Pro )"
-msgstr "Zone (in Pro)"
+msgid "Zone 🔒"
+msgstr "Zone 🔒"

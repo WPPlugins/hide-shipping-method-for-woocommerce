@@ -8,8 +8,8 @@ wp_nonce_field( 'whsm_save_general_setting_action', 'whsm_save_general_setting' 
 $hide_shipping_option = get_option( 'hide_shipping_option' );
 $whsm_hide_shipping_cart = get_option( 'whsm_hide_shipping_cart' );
 $hide_shipping_method_list = get_option( 'hide_shipping_method_list' );
-$whsm_hide_shipping_cart_checked = ( !empty($whsm_hide_shipping_cart) && 'on' === $whsm_hide_shipping_cart ? 'checked' : '' );
-$whsm_admin_object = new Woo_Hide_Shipping_Methods_Admin( '', '' );
+$whsm_hide_shipping_cart_checked = ( !empty( $whsm_hide_shipping_cart ) && 'on' === $whsm_hide_shipping_cart ? 'checked' : '' );
+$whsm_admin_object = new Woo_Hide_Shipping_Methods_Admin('', '');
 $allowed_tooltip_html = wp_kses_allowed_html( 'post' )['span'];
 require_once plugin_dir_path( __FILE__ ) . 'header/plugin-header.php';
 ?>
@@ -76,9 +76,9 @@ esc_html_e( 'Conditional Hide shipping method Rules', 'woo-hide-shipping-methods
 $html = sprintf( '%s<br>%s', esc_html__( 'With this option, you can create conditional hide shipping method rules based on your business needs.', 'woo-hide-shipping-methods' ), esc_html__( 'After saving the settings, a new menu will appear called "Manage Rules".', 'woo-hide-shipping-methods' ) );
 ?>
 					<?php 
-echo  wp_kses( wc_help_tip( $html ), array(
+echo wp_kses( wc_help_tip( $html ), array(
     'span' => $allowed_tooltip_html,
-) ) ;
+) );
 ?>
 				</label>
 				
@@ -95,7 +95,7 @@ esc_html_e( 'Hide all shipping methods?', 'woo-hide-shipping-methods' );
 			<td>
 				<input type="checkbox" name="whsm_hide_shipping_cart" id="whsm_hide_shipping_cart"
 				       value="off" <?php 
-echo  esc_attr( $whsm_hide_shipping_cart_checked ) ;
+echo esc_attr( $whsm_hide_shipping_cart_checked );
 ?>>
 				<p class="description" style="display: none;">
 					<?php 
@@ -103,9 +103,9 @@ $html = esc_html__( 'Enabling this option will hide all shipping methods from th
 ?>
 				</p>
 				<?php 
-echo  wp_kses( wc_help_tip( $html ), array(
+echo wp_kses( wc_help_tip( $html ), array(
     'span' => $allowed_tooltip_html,
-) ) ;
+) );
 ?>
 			</td>
 		</tr>

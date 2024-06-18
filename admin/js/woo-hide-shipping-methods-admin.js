@@ -51,13 +51,59 @@
         });
     }
 
-    
     function setAllAttributes(element, attributes) {
         Object.keys(attributes).forEach(function (key) {
             element.setAttribute(key, attributes[key]);
             // use val
         });
         return element;
+    }
+
+    // Set cookies
+    function setCookie(name, value, minutes) {
+        var expires = '';
+        if (minutes) {
+            var date = new Date();
+            date.setTime(date.getTime() + (minutes * 60 * 1000));
+            expires = '; expires=' + date.toUTCString();
+        }
+        document.cookie = name + '=' + (value || '') + expires + '; path=/';
+    }
+
+    // Get cookies
+    function getCookie(name) {
+        let nameEQ = name + '=';
+        let ca = document.cookie.split(';');
+        for (let i = 0; i < ca.length; i++) {
+            let c = ca[i].trim();
+            if (c.indexOf(nameEQ) === 0) {
+                return c.substring(nameEQ.length, c.length);
+            }
+        }
+        return null;
+    }
+
+    /** Script for Freemius upgrade popup */
+    function upgradeToProFreemius( couponCode ) {
+        let handler;
+        handler = FS.Checkout.configure({
+            plugin_id: '4743',
+            plan_id: '7621',
+            public_key:'pk_9edf804dccd14eabfd00ff503acaf',
+            image: 'https://www.thedotstore.com/wp-content/uploads/sites/1417/2023/09/Hide-Shipping-Method-Banner-1-New.png',
+            coupon: couponCode,
+        });
+        handler.open({
+            name: 'Hide Shipping Method For WooCommerce',
+            subtitle: 'Hide Shipping Method For WooCommerce',
+            licenses: jQuery('input[name="licence"]:checked').val(),
+            purchaseCompleted: function( response ) {
+                console.log (response);
+            },
+            success: function (response) {
+                console.log (response);
+            }
+        });
     }
 
     $(window).load(function () {
@@ -90,10 +136,8 @@
                 $('#custom_shipping_list_tr').show();
             }
         });
-        
-        
 
-
+        // Script for add new hide shipping rule
         var ele = $('#total_row').val();
         var count;
         if (ele > 2) {
@@ -190,7 +234,14 @@
         });
 
         $('body').on('change', '.product_fees_conditions_condition', function () {
-            condition_values(this);
+            let selectedOption = $(this).find(':selected');
+            if( selectedOption.hasClass('whsm_pro_condition') ){
+                $(this).find(':selected').prop('selected', false);
+                condition_values(this);
+                $('body').addClass('whsm-modal-visible');
+            } else {
+                condition_values(this);
+            }
         });
 
         /* description toggle */
@@ -198,8 +249,6 @@
             event.preventDefault();
             $(this).next('p.description').toggle();
         });
-
-        
 
         //remove tr on delete icon click
         $('body').on('click', '.delete-row', function () {
@@ -248,10 +297,10 @@
                         'attributes': {'label': coditional_vars.location_specific},
                         'options': [
                             {'name': coditional_vars.country, 'attributes': {'value': 'country'}},
-                            {'name': coditional_vars.city, 'attributes': {'value': '', 'disabled': 'disabled'}},
-                            {'name': coditional_vars.state, 'attributes': {'value': '', 'disabled': 'disabled'}},
-                            {'name': coditional_vars.postcode, 'attributes': {'value': '', 'disabled': 'disabled'}},
-                            {'name': coditional_vars.zone, 'attributes': {'value': '', 'disabled': 'disabled'}},
+                            {'name': coditional_vars.city, 'attributes': {'value': '', 'class': 'whsm_pro_condition'}},
+                            {'name': coditional_vars.state, 'attributes': {'value': '', 'class': 'whsm_pro_condition'}},
+                            {'name': coditional_vars.postcode, 'attributes': {'value': '', 'class': 'whsm_pro_condition'}},
+                            {'name': coditional_vars.zone, 'attributes': {'value': '', 'class': 'whsm_pro_condition'}},
                         ]
                     },
                     {
@@ -261,18 +310,18 @@
                             {'name': coditional_vars.cart_contains_product, 'attributes': {'value': 'product'}},
                             {
                                 'name': coditional_vars.cart_contains_variable_product,
-                                'attributes': {'value': '', 'disabled': 'disabled'}
+                                'attributes': {'value': '', 'class': 'whsm_pro_condition'}
                             },
                             {'name': coditional_vars.cart_contains_category_product, 'attributes': {'value': 'category'}},
                             {'name': coditional_vars.cart_contains_tag_product, 'attributes': {'value': 'tag'}},
-                            {'name': coditional_vars.cart_contains_sku_product, 'attributes': {'value': '', 'disabled': 'disabled'}},
+                            {'name': coditional_vars.cart_contains_sku_product, 'attributes': {'value': '', 'class': 'whsm_pro_condition'}},
                         ]
                     },
                     {
                         'type': 'optgroup',
                         'attributes': {'label': coditional_vars.attribute_specific},
                         'options': [
-                            {'name': coditional_vars.attribute_list, 'attributes': {'value': '', 'disabled': 'disabled'}},
+                            {'name': coditional_vars.attribute_list, 'attributes': {'value': '', 'class': 'whsm_pro_condition'}},
                         ]
                     },
                     {
@@ -280,7 +329,7 @@
                         'attributes': {'label': coditional_vars.user_specific},
                         'options': [
                             {'name': coditional_vars.user, 'attributes': {'value': 'user'}},
-                            {'name': coditional_vars.user_role, 'attributes': {'value': '', 'disabled': 'disabled'}}
+                            {'name': coditional_vars.user_role, 'attributes': {'value': '', 'class': 'whsm_pro_condition'}}
                         ]
                     },
                     {
@@ -290,16 +339,16 @@
                             {'name': coditional_vars.cart_subtotal_before_discount, 'attributes': {'value': 'cart_total'}},
                             {
                                 'name': coditional_vars.cart_subtotal_after_discount,
-                                'attributes': {'value': '', 'disabled': 'disabled'}
+                                'attributes': {'value': '', 'class': 'whsm_pro_condition'}
                             },
                             {'name': coditional_vars.quantity, 'attributes': {'value': 'quantity'}},
-                            {'name': coditional_vars.weight, 'attributes': {'value': '', 'disabled': 'disabled'}},
-                            {'name': coditional_vars.length, 'attributes': {'value': '', 'disabled': 'disabled'}},
-                            {'name': coditional_vars.width, 'attributes': {'value': '', 'disabled': 'disabled'}},
-                            {'name': coditional_vars.height, 'attributes': {'value': '', 'disabled': 'disabled'}},
-                            {'name': coditional_vars.volume, 'attributes': {'value': '', 'disabled': 'disabled'}},
-                            {'name': coditional_vars.coupon, 'attributes': {'value': '', 'disabled': 'disabled'}},
-                            {'name': coditional_vars.shipping_class, 'attributes': {'value': '', 'disabled': 'disabled'}}
+                            {'name': coditional_vars.weight, 'attributes': {'value': '', 'class': 'whsm_pro_condition'}},
+                            {'name': coditional_vars.length, 'attributes': {'value': '', 'class': 'whsm_pro_condition'}},
+                            {'name': coditional_vars.width, 'attributes': {'value': '', 'class': 'whsm_pro_condition'}},
+                            {'name': coditional_vars.height, 'attributes': {'value': '', 'class': 'whsm_pro_condition'}},
+                            {'name': coditional_vars.volume, 'attributes': {'value': '', 'class': 'whsm_pro_condition'}},
+                            {'name': coditional_vars.coupon, 'attributes': {'value': '', 'class': 'whsm_pro_condition'}},
+                            {'name': coditional_vars.shipping_class, 'attributes': {'value': '', 'class': 'whsm_pro_condition'}}
                         ]
                     },
                     {
@@ -308,7 +357,7 @@
                         'options': [
                             {
                                 'name': coditional_vars.payment_method,
-                                'attributes': {'value': '', 'disabled': 'disabled'}
+                                'attributes': {'value': '', 'class': 'whsm_pro_condition'}
                             },
                         ]
                     },
@@ -412,7 +461,6 @@
                     var condition_is = jQuery('.product_fees_conditions_is_' + count).get(0);
                     if (condition === 'cart_total'
                         || condition === 'quantity'
-                        
                     ) {
                         condition_is = insertOptions(condition_is, condition_types(true));
                     } else {
@@ -427,7 +475,6 @@
                         condition_values_id = 'product-filter-' + count;
                         extra_class = 'product_fees_conditions_values_product';
                     }
-                    
                     if ( condition === 'user' ) {
                         condition_values_id = 'user-filter-' + count;
                         extra_class = 'product_fees_conditions_values_user';
@@ -475,8 +522,6 @@
                     });
                     column.appendChild(input_node);
 
-                    
-
                     let searchAttribute = 'pa_';
                     if (condition.indexOf(searchAttribute) !== -1) {
                         $( '.multiselect2_' + count + '_' + condition ).select2({
@@ -490,9 +535,6 @@
                     }
 
                     productFilter();
-
-                    
-                    numberValidateForAdvanceRules();
                 }
             });
         }
@@ -566,8 +608,6 @@
         });
 
         productFilter();
-        
-        
     });
     $(document).ready(function() {
         // Enable/disable first row delete button
@@ -640,11 +680,11 @@
 
         /** Upgrade Dashboard Script START */
         // Dashboard features popup script
-        $(document).on('click', '.dotstore-upgrade-dashboard .unlock-premium-features .feature-box', function (event) {
+        $(document).on('click', '.dotstore-upgrade-dashboard .premium-key-fetures .premium-feature-popup', function (event) {
             let $trigger = $('.feature-explanation-popup, .feature-explanation-popup *');
             if(!$trigger.is(event.target) && $trigger.has(event.target).length === 0){
                 $('.feature-explanation-popup-main').not($(this).find('.feature-explanation-popup-main')).hide();
-                $(this).find('.feature-explanation-popup-main').show();
+                $(this).parents('li').find('.feature-explanation-popup-main').show();
                 $('body').addClass('feature-explanation-popup-visible');
             }
         });
@@ -719,17 +759,6 @@
         /** Plugin Setup Wizard Script End */
 
         /** Dynamic Promotional Bar START */
-        //set cookies
-        function setCookie(name, value, minutes) {
-            var expires = '';
-            if (minutes) {
-                var date = new Date();
-                date.setTime(date.getTime() + (minutes * 60 * 1000));
-                expires = '; expires=' + date.toUTCString();
-            }
-            document.cookie = name + '=' + (value || '') + expires + '; path=/';
-        }
-        
         $(document).on('click', '.dpbpop-close', function () {
             var popupName       = $(this).attr('data-popup-name');
             setCookie( 'banner_' + popupName, 'yes', 60 * 24 * 7);
@@ -766,14 +795,57 @@
             $('.whsm_advanced_setting_section').toggle();
         });
 
-        // script for updagrade to pro modal
-        $(document).on('click', '#dotsstoremain .whsm-pro-feature', function(){
+        // Script for updagrade to pro modal
+        $(document).on('click', '#dotsstoremain .whsm-pro-feature, .whsm-section-left .upgrade-now', function(){
             $('body').addClass('whsm-modal-visible');
         });
 
-        $(document).on('click', '#dotsstoremain .modal-close-btn', function(){
+        $(document).on('click', '.upgrade-to-pro-modal-main .modal-close-btn', function(){
             $('body').removeClass('whsm-modal-visible');
         });
+
+        /** Script for Freemius upgrade popup */
+        $(document).on('click', '.dots-header .dots-upgrade-btn, .dotstore-upgrade-dashboard .upgrade-now', function(e){
+            e.preventDefault();
+            upgradeToProFreemius( '' );
+        });
+        $(document).on('click', '.upgrade-to-pro-modal-main .upgrade-now', function(e){
+            e.preventDefault();
+            $('body').removeClass('whsm-modal-visible');
+            let couponCode = $('.upgrade-to-pro-discount-code').val();
+            upgradeToProFreemius( couponCode );
+        });
+
+        // Script for Beacon configuration
+        var helpBeaconCookie = getCookie( 'whsm-help-beacon-hide' );
+        if ( ! helpBeaconCookie ) {
+            Beacon('init', 'afe1c188-3c3b-4c5f-9dbd-87329301c920');
+            Beacon('config', {
+                display: {
+                    style: 'icon',
+                    iconImage: 'message',
+                    zIndex: '99999'
+                }
+            });
+
+            // Add plugin articles IDs to display in beacon
+            Beacon('suggest', ['5e05a2c02c7d3a7e9ae58938', '5e05b7882c7d3a7e9ae58984', '5e05c57604286364bc934169', '5e05ce8b04286364bc9341a4', '5e05dac32c7d3a7e9ae58a7c']);
+
+            // Add custom close icon form beacon
+            setTimeout(function() {
+                if ( $( '.hsds-beacon .BeaconFabButtonFrame' ).length > 0 ) {
+                    let newElement = document.createElement('span');
+                    newElement.classList.add('dashicons', 'dashicons-no-alt', 'dots-beacon-close');
+                    let container = document.getElementsByClassName('BeaconFabButtonFrame');
+                    container[0].appendChild( newElement );
+                }
+            }, 3000);
+
+            // Hide beacon
+            $(document).on('click', '.dots-beacon-close', function(){
+                Beacon('destroy');
+                setCookie( 'whsm-help-beacon-hide' , 'true', 24 * 60 );
+            });
+        }
     });
 })(jQuery);
-

@@ -10,271 +10,338 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+
 require_once( plugin_dir_path( __FILE__ ) . 'header/plugin-header.php' );
+
+// Get product details from Freemius via API
+$annual_plugin_price = '';
+$monthly_plugin_price = '';
+$plugin_details = array(
+    'product_id' => 43546,
+);
+
+$api_url = add_query_arg(wp_rand(), '', WHSM_STORE_URL . 'wp-json/dotstore-product-fs-data/v2/dotstore-product-fs-data');
+$final_api_url = add_query_arg($plugin_details, $api_url);
+
+if ( function_exists( 'vip_safe_wp_remote_get' ) ) {
+    $api_response = vip_safe_wp_remote_get( $final_api_url, 3, 1, 20 );
+} else {
+    $api_response = wp_remote_get( $final_api_url ); // phpcs:ignore
+}
+
+if ( ( !is_wp_error($api_response)) && (200 === wp_remote_retrieve_response_code( $api_response ) ) ) {
+	$api_response_body = wp_remote_retrieve_body($api_response);
+	$plugin_pricing = json_decode( $api_response_body, true );
+
+	if ( isset( $plugin_pricing ) && ! empty( $plugin_pricing ) ) {
+		$first_element = reset( $plugin_pricing );
+        if ( ! empty( $first_element['price_data'] ) ) {
+            $first_price = reset( $first_element['price_data'] )['annual_price'];
+        } else {
+            $first_price = "0";
+        }
+
+        if( "0" !== $first_price ){
+        	$annual_plugin_price = $first_price;
+        	$monthly_plugin_price = round( intval( $first_price  ) / 12 );
+        }
+	}
+}
+
+// Set plugin key features content
+$plugin_key_features = array(
+    array(
+        'title' => esc_html__( 'Hide Any Non-compatible Shipping', 'woo-hide-shipping-methods' ),
+        'description' => esc_html__( 'Enter the values for any shipping method in the designated field to hide specific shipping options, ensuring seamless integration with popular shipping plugins.', 'woo-hide-shipping-methods' ),
+        'popup_image' => esc_url( WHSM_PLUGIN_URL . 'admin/images/pro-features-img/feature-box-one-img.png' ),
+        'popup_content' => array(
+        	esc_html__( 'Enter the values for any shipping method in the designated field to hide specific shipping options, ensuring seamless integration with popular shipping plugins.', 'woo-hide-shipping-methods' )
+        ),
+        'popup_examples' => array(
+            esc_html__( 'If you use an incompatible third-party shipping plugin, you can easily find the shipping value (e.g., "flat_rate:7") from the front end and paste it into the specified field to hide it.', 'woo-hide-shipping-methods' ),
+        )
+    ),
+    array(
+        'title' => esc_html__( 'Time-Based Shipping Availability', 'woo-hide-shipping-methods' ),
+        'description' => esc_html__( 'Control the display of shipping methods by setting specific start and end dates, days of the week, and time frames for hiding them.', 'woo-hide-shipping-methods' ),
+        'popup_image' => esc_url( WHSM_PLUGIN_URL . 'admin/images/pro-features-img/feature-box-two-img.png' ),
+        'popup_content' => array(
+        	esc_html__( 'Customize shipping availability and fully control when shipping methods are displayed by setting specific start and end dates, days of the week, and time frames.', 'woo-hide-shipping-methods' ),
+        ),
+        'popup_examples' => array(
+            esc_html__( 'Show shipping methods for seasonal promotions or limited-time offers only on specific dates.', 'woo-hide-shipping-methods' ),
+            esc_html__( 'Hide shipping methods on weekends or outside of business hours when unavailable.', 'woo-hide-shipping-methods' )
+        )
+    ),
+    array(
+        'title' => esc_html__( 'Location-Specific Hide Shipping', 'woo-hide-shipping-methods' ),
+        'description' => esc_html__( 'Enhance shipping control by using precise location options like city, state, postcode, and zone to hide shipping methods for specific areas.', 'woo-hide-shipping-methods' ),
+        'popup_image' => esc_url( WHSM_PLUGIN_URL . 'admin/images/pro-features-img/feature-box-three-img.png' ),
+        'popup_content' => array(
+        	esc_html__( 'Easily hide shipping methods for specific locations by utilizing precise options like city, state, postcode, and zone.', 'woo-hide-shipping-methods' ),
+        ),
+        'popup_examples' => array(
+            esc_html__( 'Hide shipping methods for a specific city, ensuring accurate delivery options for local customers.', 'woo-hide-shipping-methods' ),
+            esc_html__( 'Restrict shipping methods based on postcode to provide custom shipping choices for different areas.', 'woo-hide-shipping-methods' )
+        )
+    ),
+    array(
+        'title' => esc_html__( 'Attribute-Specific Hide Shipping', 'woo-hide-shipping-methods' ),
+        'description' => esc_html__( 'Easily hide shipping methods based on product attributes like color and size for a customized shipping experience.', 'woo-hide-shipping-methods' ),
+        'popup_image' => esc_url( WHSM_PLUGIN_URL . 'admin/images/pro-features-img/feature-box-four-img.png' ),
+        'popup_content' => array(
+        	esc_html__( 'Easily hide shipping methods based on product attributes like color and size, providing customized shipping options.', 'woo-hide-shipping-methods' ),
+        ),
+        'popup_examples' => array(
+            esc_html__( 'Hide specific shipping methods for products with the attribute "Color = Red" offering alternative shipping choices.', 'woo-hide-shipping-methods' ),
+            esc_html__( 'Restrict shipping methods for products with the attribute "Size = Medium" providing relevant shipping choices.', 'woo-hide-shipping-methods' )
+        )
+    ),
+    array(
+        'title' => esc_html__( 'User Role-Based Hide Shipping', 'woo-hide-shipping-methods' ),
+        'description' => esc_html__( 'Easily hide shipping methods based on various user roles, including consumer, shop manager, customers, and more.', 'woo-hide-shipping-methods' ),
+        'popup_image' => esc_url( WHSM_PLUGIN_URL . 'admin/images/pro-features-img/feature-box-five-img.png' ),
+        'popup_content' => array(
+        	esc_html__( 'Easily hide shipping methods based on user roles like consumers, sellers, and shop managers to enhance the shipping experience for everyone.', 'woo-hide-shipping-methods' ),
+        ),
+        'popup_examples' => array(
+            esc_html__( 'Restrict certain shipping methods for regular consumers while offering exclusive options for shop managers.', 'woo-hide-shipping-methods' ),
+            esc_html__( 'Offer premium shipping options to customers, such as express delivery or free shipping, while hiding normal shipping methods.', 'woo-hide-shipping-methods' )
+        )
+    ),
+    array(
+        'title' => esc_html__( 'Cart Weight-based Shipping', 'woo-hide-shipping-methods' ),
+        'description' => esc_html__( 'Take control of shipping methods by setting advanced cart-specific conditions like weight, length, and width to hide certain shipping options.', 'woo-hide-shipping-methods' ),
+        'popup_image' => esc_url( WHSM_PLUGIN_URL . 'admin/images/pro-features-img/feature-box-six-img.png' ),
+        'popup_content' => array(
+        	esc_html__( 'Take advantage of advanced cart-specific conditions like weight, length, width, and more to tailor shipping options to your customers\' needs.', 'woo-hide-shipping-methods' ),
+        ),
+        'popup_examples' => array(
+            esc_html__( 'Hide certain shipping methods for oversized items based on the cart\'s weight and dimensions.', 'woo-hide-shipping-methods' ),
+            esc_html__( 'Customize shipping options based on the cart\'s weight, ensuring accurate shipping choices for different order sizes.', 'woo-hide-shipping-methods' )
+        )
+    ),
+    array(
+        'title' => esc_html__( 'Hide Shipping Based on Payment', 'woo-hide-shipping-methods' ),
+        'description' => esc_html__( 'Hide shipping methods based on the payment method selected by customers during checkout, optimizing the shipping experience.', 'woo-hide-shipping-methods' ),
+        'popup_image' => esc_url( WHSM_PLUGIN_URL . 'admin/images/pro-features-img/feature-box-seven-img.png' ),
+        'popup_content' => array(
+        	esc_html__( 'Hide shipping methods based on the payment method chosen by customers during checkout, ensuring a seamless shopping experience.', 'woo-hide-shipping-methods' ),
+        ),
+        'popup_examples' => array(
+            esc_html__( 'Hide expensive shipping methods like international shipping when customers choose the "Cash on Delivery" payment option.', 'woo-hide-shipping-methods' ),
+            esc_html__( 'Offer free shipping to customers who choose credit card payments, and encourage them to use this convenient and secure payment method.', 'woo-hide-shipping-methods' )
+        )
+    ),
+    array(
+        'title' => esc_html__( 'Advanced Hide Shipping Options', 'woo-hide-shipping-methods' ),
+        'description' => esc_html__( 'Unlock advanced hide shipping options to create customized ranges based on the specific product, category, cart quantity, weight, subtotal, etc.', 'woo-hide-shipping-methods' ),
+        'popup_image' => esc_url( WHSM_PLUGIN_URL . 'admin/images/pro-features-img/feature-box-eight-img.png' ),
+        'popup_content' => array(
+        	esc_html__( 'Utilize advanced hide shipping rules to define specific ranges based on product, category, cart quantity, weight, or subtotal.', 'woo-hide-shipping-methods' ),
+        ),
+        'popup_examples' => array(
+            esc_html__( 'Customize shipping options based on the cart\'s subtotal, offering free shipping for orders above a certain value.', 'woo-hide-shipping-methods' ),
+            esc_html__( 'Hide specific shipping methods for products in the "Weak Items" category based on their weight.', 'woo-hide-shipping-methods' )
+        )
+    ),
+    array(
+        'title' => esc_html__( 'One Click Import & Export', 'woo-hide-shipping-methods' ),
+        'description' => esc_html__( 'Easily import and export the hide shipping rules for seamless management and sharing of the data across your WooCommerce store.', 'woo-hide-shipping-methods' ),
+        'popup_image' => esc_url( WHSM_PLUGIN_URL . 'admin/images/pro-features-img/feature-box-nine-img.png' ),
+        'popup_content' => array(
+        	esc_html__( 'Effortlessly import and export hidden shipping rules for smooth data management and sharing in your WooCommerce store.', 'woo-hide-shipping-methods' ),
+        ),
+        'popup_examples' => array(
+            esc_html__( 'Import hide shipping rules from a staging site to a production site with just one click, saving time and effort.', 'woo-hide-shipping-methods' ),
+            esc_html__( 'Export hide shipping rules for backup purposes or to share them with colleagues or clients.', 'woo-hide-shipping-methods' )
+        )
+    ),
+);
 ?>
 	<div class="wcpfc-section-left">
 		<div class="dotstore-upgrade-dashboard">
 			<div class="premium-benefits-section">
-				<h2><?php esc_html_e( 'Go Premium to Optimize Shipping and Boost Sales', 'woo-hide-shipping-methods' ); ?></h2>
-				<p><?php esc_html_e( 'Three Benefits of Upgrading to Premium', 'woo-hide-shipping-methods' ); ?></p>
-				<div class="premium-features-boxes">
-					<div class="feature-box">
-						<span><?php esc_html_e('01', 'woo-hide-shipping-methods'); ?></span>
-						<h3><?php esc_html_e('Seamless Checkout Experience', 'woo-hide-shipping-methods'); ?></h3>
-						<p><?php esc_html_e('Enhance the checkout experience by hiding unnecessary shipping methods, reducing confusion, and simplifying purchases.', 'woo-hide-shipping-methods'); ?></p>
+				<h2><?php esc_html_e( 'Upgrade to Unlock Premium Features', 'woo-hide-shipping-methods' ); ?></h2>
+				<p><?php esc_html_e( 'Upgrade to premium for advanced features and optimized shipping options that delight customers!', 'woo-hide-shipping-methods' ); ?></p>
+			</div>
+			<div class="premium-plugin-details">
+				<div class="premium-key-fetures">
+					<h3><?php esc_html_e( 'Discover Our Top Key Features', 'woo-hide-shipping-methods' ) ?></h3>
+					<ul>
+						<?php 
+						if ( isset( $plugin_key_features ) && ! empty( $plugin_key_features ) ) {
+							foreach( $plugin_key_features as $key_feature ) {
+								?>
+								<li>
+									<h4><?php echo esc_html( $key_feature['title'] ); ?><span class="premium-feature-popup"></span></h4>
+									<p><?php echo esc_html( $key_feature['description'] ); ?></p>
+									<div class="feature-explanation-popup-main">
+										<div class="feature-explanation-popup-outer">
+											<div class="feature-explanation-popup-inner">
+												<div class="feature-explanation-popup">
+													<span class="dashicons dashicons-no-alt popup-close-btn" title="<?php esc_attr_e('Close', 'woo-hide-shipping-methods'); ?>"></span>
+													<div class="popup-body-content">
+														<div class="feature-content">
+															<h4><?php echo esc_html( $key_feature['title'] ); ?></h4>
+															<?php 
+															if ( isset( $key_feature['popup_content'] ) && ! empty( $key_feature['popup_content'] ) ) {
+																foreach( $key_feature['popup_content'] as $feature_content ) {
+																	?>
+																	<p><?php echo esc_html( $feature_content ); ?></p>
+																	<?php
+																}
+															}
+															?>
+															<ul>
+																<?php 
+																if ( isset( $key_feature['popup_examples'] ) && ! empty( $key_feature['popup_examples'] ) ) {
+																	foreach( $key_feature['popup_examples'] as $feature_example ) {
+																		?>
+																		<li><?php echo esc_html( $feature_example ); ?></li>
+																		<?php
+																	}
+																}
+																?>
+															</ul>
+														</div>
+														<div class="feature-image">
+															<img src="<?php echo esc_url( $key_feature['popup_image'] ); ?>" alt="<?php echo esc_attr( $key_feature['title'] ); ?>">
+														</div>
+													</div>
+												</div>		
+											</div>
+										</div>
+									</div>
+								</li>
+								<?php
+							}
+						}
+						?>
+					</ul>
+				</div>
+				<div class="premium-plugin-buy">
+					<div class="premium-buy-price-box">
+						<div class="price-box-top">
+							<div class="pricing-icon">
+								<img src="<?php echo esc_url( WHSM_PLUGIN_URL . 'admin/images/premium-upgrade-img/pricing-1.svg' ); ?>" alt="<?php esc_attr_e( 'Personal Plan', 'woo-hide-shipping-methods' ); ?>">
+							</div>
+							<h4><?php esc_html_e( 'Personal', 'woo-hide-shipping-methods' ) ?></h4>
+						</div>
+						<div class="price-box-middle">
+							<?php
+							if ( ! empty( $annual_plugin_price ) ) {
+								?>
+								<div class="monthly-price-wrap"><?php echo esc_html( '$' . $monthly_plugin_price ) ?><span class="seprater">/</span><span><?php esc_html_e( 'month', 'woo-hide-shipping-methods' ) ?></span></div>
+								<div class="yearly-price-wrap"><?php echo sprintf( esc_html__( 'Pay $%s today. Renews in 12 months.', 'woo-hide-shipping-methods' ), esc_html( $annual_plugin_price ) ); ?></div>
+								<?php	
+							}
+							?>
+							<span class="for-site"><?php esc_html_e( '1 site', 'woo-hide-shipping-methods' ) ?></span>
+							<p class="price-desc"><?php esc_html_e( 'Great for website owners with a single WooCommerce Store', 'woo-hide-shipping-methods' ) ?></p>
+						</div>
+						<div class="price-box-bottom">
+							<a href="javascript:void(0);" class="upgrade-now"><?php esc_html_e( 'Get The Premium Version', 'woo-hide-shipping-methods' ) ?></a>
+							<p class="trusted-by"><?php esc_html_e( 'Trusted by 100,000+ store owners and WP experts!', 'woo-hide-shipping-methods' ) ?></p>
+						</div>
 					</div>
-					<div class="feature-box">
-						<span><?php esc_html_e('02', 'woo-hide-shipping-methods'); ?></span>
-						<h3><?php esc_html_e('Increase Customer Satisfaction', 'woo-hide-shipping-methods'); ?></h3>
-						<p><?php esc_html_e('Enhance satisfaction with personalized shipping options, eliminate irrelevant choices, save customers time, and increase loyalty.', 'woo-hide-shipping-methods'); ?></p>
+					<div class="premium-satisfaction-guarantee premium-satisfaction-guarantee-2">
+						<div class="money-back-img">
+							<img src="<?php echo esc_url(WHSM_PLUGIN_URL . 'admin/images/premium-upgrade-img/14-Days-Money-Back-Guarantee.png'); ?>" alt="<?php esc_attr_e('14-Day money-back guarantee', 'woo-hide-shipping-methods'); ?>">
+						</div>
+						<div class="money-back-content">
+							<h2><?php esc_html_e( '14-Day Satisfaction Guarantee', 'woo-hide-shipping-methods' ) ?></h2>
+							<p><?php esc_html_e( 'You are fully protected by our 100% Satisfaction Guarantee. If over the next 14 days you are unhappy with our plugin or have an issue that we are unable to resolve, we\'ll happily consider offering a 100% refund of your money.', 'woo-hide-shipping-methods' ); ?></p>
+						</div>
 					</div>
-					<div class="feature-box">
-						<span><?php esc_html_e('03', 'woo-hide-shipping-methods'); ?></span>
-						<h3><?php esc_html_e('Boost Conversion and Sales', 'woo-hide-shipping-methods'); ?></h3>
-						<p><?php esc_html_e('Drive conversions and boost sales by strategically hiding shipping methods based on specific conditions for your WooCommerce store.', 'woo-hide-shipping-methods'); ?></p>
+					<div class="plugin-customer-review">
+						<h3><?php esc_html_e( 'Very easy to use and does what it promises!', 'woo-hide-shipping-methods' ) ?></h3>
+						<p>
+							<?php echo wp_kses( __( 'After trying out other similar plugins, this one just <strong>worked out of the box</strong> and is not complicated to configure. <strong>More than happy</strong> and please keep up the good work!', 'woo-hide-shipping-methods' ), array(
+					                'strong' => array(),
+					            ) ); 
+				            ?>
+			            </p>
+						<div class="review-customer">
+							<div class="customer-img">
+								<img src="<?php echo esc_url(WHSM_PLUGIN_URL . 'admin/images/premium-upgrade-img/customer-profile-img.jpeg'); ?>" alt="<?php esc_attr_e('Customer Profile Image', 'woo-hide-shipping-methods'); ?>">
+							</div>
+							<div class="customer-name">
+								<span><?php esc_html_e( 'Vineet Gray', 'woo-hide-shipping-methods' ) ?></span>
+								<div class="customer-rating-bottom">
+									<div class="customer-ratings">
+										<span class="dashicons dashicons-star-filled"></span>
+										<span class="dashicons dashicons-star-filled"></span>
+										<span class="dashicons dashicons-star-filled"></span>
+										<span class="dashicons dashicons-star-filled"></span>
+										<span class="dashicons dashicons-star-filled"></span>
+									</div>
+									<div class="verified-customer">
+										<span class="dashicons dashicons-yes-alt"></span>
+										<?php esc_html_e( 'Verified Customer', 'woo-hide-shipping-methods' ) ?>
+									</div>
+								</div>
+							</div>
+						</div>
 					</div>
 				</div>
 			</div>
-			<div class="premium-benefits-section unlock-premium-features">
-				<p><span><?php esc_html_e( 'Unlock Premium Features', 'woo-hide-shipping-methods' ); ?></span></p>
-				<div class="premium-features-boxes">
-					<div class="feature-box">
-						<h3><?php esc_html_e('Hide Non-Compatible Shipping', 'woo-hide-shipping-methods'); ?></h3>
-						<span><i class="fa fa-virus-slash"></i></span>
-						<p><?php esc_html_e('Hide non-compatible shipping methods by entering their values in the designated field, ensuring seamless integration with popular shipping plugins.', 'woo-hide-shipping-methods'); ?></p>
-						<div class="feature-explanation-popup-main">
-							<div class="feature-explanation-popup-outer">
-								<div class="feature-explanation-popup-inner">
-									<div class="feature-explanation-popup">
-										<span class="dashicons dashicons-no-alt popup-close-btn" title="<?php esc_attr_e('Close', 'woo-hide-shipping-methods'); ?>"></span>
-										<div class="popup-body-content">
-											<div class="feature-image">
-												<img src="<?php echo esc_url(WHSM_PLUGIN_URL . 'admin/images/pro-features-img/feature-box-one-img.png'); ?>" alt="<?php echo esc_attr('Hide Non-Compatible Shipping', 'woo-hide-shipping-methods'); ?>">
-											</div>
-											<div class="feature-content">
-												<p><?php esc_html_e('Hide non-compatible shipping methods with our plugin by entering their values in the designated field, ensuring smooth integration with popular shipping plugins.', 'woo-hide-shipping-methods'); ?></p>
-												<ul>
-													<li><?php esc_html_e('For instance, if you use a third-party shipping plugin incompatible with ours, you can easily identify the shipping value (e.g., "flat_rate:7") from the front end and paste it into the specified field to hide.', 'woo-hide-shipping-methods'); ?></li>
-												</ul>
-											</div>
-										</div>
-									</div>		
-								</div>
-							</div>
+			<div class="upgrade-to-pro-faqs">
+				<h2><?php esc_html_e( 'FAQs', 'woo-hide-shipping-methods' ); ?></h2>
+				<div class="upgrade-faqs-main">
+					<div class="upgrade-faqs-list">
+						<div class="upgrade-faqs-header">
+							<h3><?php esc_html_e( 'Do you offer support for the plugin? What’s it like?', 'woo-hide-shipping-methods' ); ?></h3>
+						</div>
+						<div class="upgrade-faqs-body">
+							<p>
+							<?php 
+								echo sprintf(
+								    esc_html__('Yes! You can read our %s or submit a %s. We are very responsive and strive to do our best to help you.', 'woo-hide-shipping-methods'),
+								    '<a href="' . esc_url('https://docs.thedotstore.com/collection/175-hide-shipping') . '" target="_blank">' . esc_html__('knowledge base', 'woo-hide-shipping-methods') . '</a>',
+								    '<a href="' . esc_url('https://www.thedotstore.com/support-ticket/') . '" target="_blank">' . esc_html__('support ticket', 'woo-hide-shipping-methods') . '</a>',
+								);
+
+							?>
+							</p>
 						</div>
 					</div>
-					<div class="feature-box">
-						<h3><?php esc_html_e('Time-Based Shipping Availability', 'woo-hide-shipping-methods'); ?></h3>
-						<span><i class="fa fa-clock"></i></span>
-						<p><?php esc_html_e('Gain control over when shipping methods are displayed by selecting specific start and end dates, days of the week, and time frames for hiding them.', 'woo-hide-shipping-methods'); ?></p>
-						<div class="feature-explanation-popup-main">
-							<div class="feature-explanation-popup-outer">
-								<div class="feature-explanation-popup-inner">
-									<div class="feature-explanation-popup">
-										<span class="dashicons dashicons-no-alt popup-close-btn" title="<?php esc_attr_e('Close', 'woo-hide-shipping-methods'); ?>"></span>
-										<div class="popup-body-content">
-											<div class="feature-image">
-												<img src="<?php echo esc_url(WHSM_PLUGIN_URL . 'admin/images/pro-features-img/feature-box-two-img.png'); ?>" alt="<?php echo esc_attr('Time-Based Shipping Availability', 'woo-hide-shipping-methods'); ?>">
-											</div>
-											<div class="feature-content">
-												<p><?php esc_html_e('Customize shipping availability and fully control when shipping methods are displayed by setting specific start and end dates, days of the week, and time frames.', 'woo-hide-shipping-methods'); ?></p>
-												<ul>
-													<li><?php esc_html_e('Show shipping methods for seasonal promotions or limited-time offers only on specific dates.', 'woo-hide-shipping-methods'); ?></li>
-													<li><?php esc_html_e('Hide shipping methods on weekends or outside of business hours when unavailable.', 'woo-hide-shipping-methods'); ?></li>
-												</ul>
-											</div>
-										</div>
-									</div>		
-								</div>
-							</div>
+					<div class="upgrade-faqs-list">
+						<div class="upgrade-faqs-header">
+							<h3><?php esc_html_e( 'What payment methods do you accept?', 'woo-hide-shipping-methods' ); ?></h3>
+						</div>
+						<div class="upgrade-faqs-body">
+							<p><?php esc_html_e( 'You can pay with your credit card using Stripe checkout. Or your PayPal account.', 'woo-hide-shipping-methods' ) ?></p>
 						</div>
 					</div>
-					<div class="feature-box">
-						<h3><?php esc_html_e('Location-Specific Hide Shipping', 'woo-hide-shipping-methods'); ?></h3>
-						<span><i class="fa fa-earth-americas"></i></span>
-						<p><?php esc_html_e('Enhance shipping control by enabling precise location options such as city, state, postcode, and zone to hide shipping methods for specific locations.', 'woo-hide-shipping-methods'); ?></p>
-						<div class="feature-explanation-popup-main">
-							<div class="feature-explanation-popup-outer">
-								<div class="feature-explanation-popup-inner">
-									<div class="feature-explanation-popup">
-										<span class="dashicons dashicons-no-alt popup-close-btn" title="<?php esc_attr_e('Close', 'woo-hide-shipping-methods'); ?>"></span>
-										<div class="popup-body-content">
-											<div class="feature-image">
-												<img src="<?php echo esc_url(WHSM_PLUGIN_URL . 'admin/images/pro-features-img/feature-box-three-img.png'); ?>" alt="<?php echo esc_attr('Location-Specific Hide Shipping', 'woo-hide-shipping-methods'); ?>">
-											</div>
-											<div class="feature-content">
-												<p><?php esc_html_e('Easily hide shipping methods for specific locations by utilizing precise options like city, state, postcode, and zone.', 'woo-hide-shipping-methods'); ?></p>
-												<ul>
-													<li><?php esc_html_e('Hide shipping methods for a specific city, ensuring accurate delivery options for local customers.', 'woo-hide-shipping-methods'); ?></li>
-													<li><?php esc_html_e('Restrict shipping methods based on postcode to provide custom shipping choices for different areas.', 'woo-hide-shipping-methods'); ?></li>
-												</ul>
-											</div>
-										</div>
-									</div>		
-								</div>
-							</div>
+					<div class="upgrade-faqs-list">
+						<div class="upgrade-faqs-header">
+							<h3><?php esc_html_e( 'What’s your refund policy?', 'woo-hide-shipping-methods' ); ?></h3>
+						</div>
+						<div class="upgrade-faqs-body">
+							<p><?php esc_html_e( 'We have a 14-day money-back guarantee.', 'woo-hide-shipping-methods' ) ?></p>
 						</div>
 					</div>
-					<div class="feature-box">
-						<h3><?php esc_html_e('Attribute-Specific Hide Shipping', 'woo-hide-shipping-methods'); ?></h3>
-						<span><i class="fa fa-box-archive"></i></span>
-						<p><?php esc_html_e('Effortlessly hide shipping methods based on product attributes, such as color and size, for a tailored shipping experience.', 'woo-hide-shipping-methods'); ?></p>
-						<div class="feature-explanation-popup-main">
-							<div class="feature-explanation-popup-outer">
-								<div class="feature-explanation-popup-inner">
-									<div class="feature-explanation-popup">
-										<span class="dashicons dashicons-no-alt popup-close-btn" title="<?php esc_attr_e('Close', 'woo-hide-shipping-methods'); ?>"></span>
-										<div class="popup-body-content">
-											<div class="feature-image">
-												<img src="<?php echo esc_url(WHSM_PLUGIN_URL . 'admin/images/pro-features-img/feature-box-four-img.png'); ?>" alt="<?php echo esc_attr('Attribute-Specific Hide Shipping', 'woo-hide-shipping-methods'); ?>">
-											</div>
-											<div class="feature-content">
-												<p><?php esc_html_e('Easily hide shipping methods based on product attributes like color and size, providing customized shipping options.', 'woo-hide-shipping-methods'); ?></p>
-												<ul>
-													<li><?php esc_html_e('Hide specific shipping methods for products with the attribute "Color = Red" offering alternative shipping choices.', 'woo-hide-shipping-methods'); ?></li>
-													<li><?php esc_html_e('Restrict shipping methods for products with the attribute "Size = Medium" providing relevant shipping choices.', 'woo-hide-shipping-methods'); ?></li>
-												</ul>
-											</div>
-										</div>
-									</div>		
-								</div>
-							</div>
+					<div class="upgrade-faqs-list">
+						<div class="upgrade-faqs-header">
+							<h3><?php esc_html_e( 'I have more questions…', 'woo-hide-shipping-methods' ); ?></h3>
 						</div>
-					</div>
-					<div class="feature-box">
-						<h3><?php esc_html_e('User Role-Based Hide Shipping', 'woo-hide-shipping-methods'); ?></h3>
-						<span><i class="fa fa-users"></i></span>
-						<p><?php esc_html_e('Easily hide shipping methods based on various user roles, including consumer, shop manager, customers, and more.', 'woo-hide-shipping-methods'); ?></p>
-						<div class="feature-explanation-popup-main">
-							<div class="feature-explanation-popup-outer">
-								<div class="feature-explanation-popup-inner">
-									<div class="feature-explanation-popup">
-										<span class="dashicons dashicons-no-alt popup-close-btn" title="<?php esc_attr_e('Close', 'woo-hide-shipping-methods'); ?>"></span>
-										<div class="popup-body-content">
-											<div class="feature-image">
-												<img src="<?php echo esc_url(WHSM_PLUGIN_URL . 'admin/images/pro-features-img/feature-box-five-img.png'); ?>" alt="<?php echo esc_attr('User Role-Based Hide Shipping', 'woo-hide-shipping-methods'); ?>">
-											</div>
-											<div class="feature-content">
-												<p><?php esc_html_e('Easily hide shipping methods based on various user roles like consumers, sellers, shop managers, and more to enhance the shipping experience for every user.', 'woo-hide-shipping-methods'); ?></p>
-												<ul>
-													<li><?php esc_html_e('Restrict certain shipping methods for regular consumers while offering exclusive options for shop managers.', 'woo-hide-shipping-methods'); ?></li>
-													<li><?php esc_html_e('Offer premium shipping options to customers, such as express delivery or free shipping, while hiding normal shipping methods.', 'woo-hide-shipping-methods'); ?></li>
-												</ul>
-											</div>
-										</div>
-									</div>		
-								</div>
-							</div>
-						</div>
-					</div>
-					<div class="feature-box">
-						<h3><?php esc_html_e('Cart Weight-Based Shipping', 'woo-hide-shipping-methods'); ?></h3>
-						<span><i class="fa fa-scale-unbalanced-flip"></i></span>
-						<p><?php esc_html_e('Gain control over shipping methods by enabling advanced cart-specific conditions such as weight, length, width, and more to hide shipping options.', 'woo-hide-shipping-methods'); ?></p>
-						<div class="feature-explanation-popup-main">
-							<div class="feature-explanation-popup-outer">
-								<div class="feature-explanation-popup-inner">
-									<div class="feature-explanation-popup">
-										<span class="dashicons dashicons-no-alt popup-close-btn" title="<?php esc_attr_e('Close', 'woo-hide-shipping-methods'); ?>"></span>
-										<div class="popup-body-content">
-											<div class="feature-image">
-												<img src="<?php echo esc_url(WHSM_PLUGIN_URL . 'admin/images/pro-features-img/feature-box-six-img.png'); ?>" alt="<?php echo esc_attr('Cart Weight-Based Shipping', 'woo-hide-shipping-methods'); ?>">
-											</div>
-											<div class="feature-content">
-												<p><?php esc_html_e('Take advantage of advanced cart-specific conditions like weight, length, width, and more to tailor shipping options to your customers\' needs.', 'woo-hide-shipping-methods'); ?></p>
-												<ul>
-													<li><?php esc_html_e('Hide certain shipping methods for oversized items based on the cart\'s weight and dimensions.', 'woo-hide-shipping-methods'); ?></li>
-													<li><?php esc_html_e('Customize shipping options based on the cart\'s weight, ensuring accurate shipping choices for different order sizes.', 'woo-hide-shipping-methods'); ?></li>
-												</ul>
-											</div>
-										</div>
-									</div>		
-								</div>
-							</div>
-						</div>
-					</div>
-					<div class="feature-box">
-						<h3><?php esc_html_e('Hide Shipping Based on Payment', 'woo-hide-shipping-methods'); ?></h3>
-						<span><i class="fa fa-credit-card"></i></span>
-						<p><?php esc_html_e('Hide shipping methods based on the payment method selected by customers during checkout, optimizing the shipping experience.', 'woo-hide-shipping-methods'); ?></p>
-						<div class="feature-explanation-popup-main">
-							<div class="feature-explanation-popup-outer">
-								<div class="feature-explanation-popup-inner">
-									<div class="feature-explanation-popup">
-										<span class="dashicons dashicons-no-alt popup-close-btn" title="<?php esc_attr_e('Close', 'woo-hide-shipping-methods'); ?>"></span>
-										<div class="popup-body-content">
-											<div class="feature-image">
-												<img src="<?php echo esc_url(WHSM_PLUGIN_URL . 'admin/images/pro-features-img/feature-box-seven-img.png'); ?>" alt="<?php echo esc_attr('Payment Method-Based Hide Shipping', 'woo-hide-shipping-methods'); ?>">
-											</div>
-											<div class="feature-content">
-												<p><?php esc_html_e('Hide shipping methods based on the payment method chosen by customers during checkout, ensuring a seamless shopping experience.', 'woo-hide-shipping-methods'); ?></p>
-												<ul>
-													<li><?php esc_html_e('Hide expensive shipping methods like international shipping when customers choose the "Cash on Delivery" payment option.', 'woo-hide-shipping-methods'); ?></li>
-													<li><?php esc_html_e('Offer free shipping to customers who choose credit card payments, and encourage them to use this convenient and secure payment method.', 'woo-hide-shipping-methods'); ?></li>
-												</ul>
-											</div>
-										</div>
-									</div>		
-								</div>
-							</div>
-						</div>
-					</div>
-					<div class="feature-box">
-						<h3><?php esc_html_e('Advanced Hide Shipping Options', 'woo-hide-shipping-methods'); ?></h3>
-						<span><i class="fa fa-cart-plus"></i></span>
-						<p><?php esc_html_e('Unlock advanced hide shipping options to create customized ranges based on the specific product, category, cart quantity, weight, or subtotal.', 'woo-hide-shipping-methods'); ?></p>
-						<div class="feature-explanation-popup-main">
-							<div class="feature-explanation-popup-outer">
-								<div class="feature-explanation-popup-inner">
-									<div class="feature-explanation-popup">
-										<span class="dashicons dashicons-no-alt popup-close-btn" title="<?php esc_attr_e('Close', 'woo-hide-shipping-methods'); ?>"></span>
-										<div class="popup-body-content">
-											<div class="feature-image">
-												<img src="<?php echo esc_url(WHSM_PLUGIN_URL . 'admin/images/pro-features-img/feature-box-eight-img.png'); ?>" alt="<?php echo esc_attr('Advanced Hide Shipping Options', 'woo-hide-shipping-methods'); ?>">
-											</div>
-											<div class="feature-content">
-												<p><?php esc_html_e('Utilize advanced hide shipping rules to define specific ranges based on product, category, cart quantity, weight, or subtotal.', 'woo-hide-shipping-methods'); ?></p>
-												<ul>
-													<li><?php esc_html_e('Customize shipping options based on the cart\'s subtotal, offering free shipping for orders above a certain value.', 'woo-hide-shipping-methods'); ?></li>
-													<li><?php esc_html_e('Hide specific shipping methods for products in the "Weak Items" category based on their weight.', 'woo-hide-shipping-methods'); ?></li>
-												</ul>
-											</div>
-										</div>
-									</div>		
-								</div>
-							</div>
-						</div>
-					</div>
-					<div class="feature-box">
-						<h3><?php esc_html_e('One Click Import & Export', 'woo-hide-shipping-methods'); ?></h3>
-						<span><i class="fa fa-file-arrow-down"></i></span>
-						<p><?php esc_html_e('Easily import and export the hide shipping rules for seamless management and sharing of the data across your WooCommerce store.', 'woo-hide-shipping-methods'); ?></p>
-						<div class="feature-explanation-popup-main">
-							<div class="feature-explanation-popup-outer">
-								<div class="feature-explanation-popup-inner">
-									<div class="feature-explanation-popup">
-										<span class="dashicons dashicons-no-alt popup-close-btn" title="<?php esc_attr_e('Close', 'woo-hide-shipping-methods'); ?>"></span>
-										<div class="popup-body-content">
-											<div class="feature-image">
-												<img src="<?php echo esc_url(WHSM_PLUGIN_URL . 'admin/images/pro-features-img/feature-box-nine-img.png'); ?>" alt="<?php echo esc_attr('One Click Import & Export', 'woo-hide-shipping-methods'); ?>">
-											</div>
-											<div class="feature-content">
-												<p><?php esc_html_e('Easily import and export hide shipping rules, ensuring seamless data management and sharing in your WooCommerce store.', 'woo-hide-shipping-methods'); ?></p>
-												<ul>
-													<li><?php esc_html_e('Import hide shipping rules from a staging site to a production site with just one click, saving time and effort.', 'woo-hide-shipping-methods'); ?></li>
-													<li><?php esc_html_e('Export hide shipping rules for backup purposes or to share them with colleagues or clients.', 'woo-hide-shipping-methods'); ?></li>
-												</ul>
-											</div>
-										</div>
-									</div>		
-								</div>
-							</div>
+						<div class="upgrade-faqs-body">
+							<p>
+							<?php 
+								echo sprintf(
+								    esc_html__('No problem, we’re happy to help! Please reach out at %s.', 'woo-hide-shipping-methods'),
+								    '<a href="' . esc_url('mailto:hello@thedotstore.com') . '" target="_blank">' . esc_html('hello@thedotstore.com') . '</a>',
+								);
+
+							?>
+							</p>
 						</div>
 					</div>
 				</div>
 			</div>
 			<div class="upgrade-to-premium-btn">
-				<a href="<?php echo esc_url('https://bit.ly/44ZswGY') ?>" target="_blank" class="button button-primary"><?php esc_html_e('Upgrade to Premium', 'woo-hide-shipping-methods'); ?><svg id="Group_52548" data-name="Group 52548" xmlns="http://www.w3.org/2000/svg" width="22" height="20" viewBox="0 0 27.263 24.368"><path id="Path_199491" data-name="Path 199491" d="M333.833,428.628a1.091,1.091,0,0,1-1.092,1.092H316.758a1.092,1.092,0,1,1,0-2.183h15.984a1.091,1.091,0,0,1,1.091,1.092Z" transform="translate(-311.117 -405.352)" fill="#fff"></path><path id="Path_199492" data-name="Path 199492" d="M312.276,284.423h0a1.089,1.089,0,0,0-1.213-.056l-6.684,4.047-4.341-7.668a1.093,1.093,0,0,0-1.9,0l-4.341,7.668-6.684-4.047a1.091,1.091,0,0,0-1.623,1.2l3.366,13.365a1.091,1.091,0,0,0,1.058.825h18.349a1.09,1.09,0,0,0,1.058-.825l3.365-13.365A1.088,1.088,0,0,0,312.276,284.423Zm-4.864,13.151H290.764l-2.509-9.964,5.373,3.253a1.092,1.092,0,0,0,1.515-.4l3.944-6.969,3.945,6.968a1.092,1.092,0,0,0,1.515.4l5.373-3.253Z" transform="translate(-285.455 -280.192)" fill="#fff"></path></svg></a>
+				<a href="javascript:void(0);" target="_blank" class="upgrade-now"><?php esc_html_e( 'Get The Premium Version', 'woo-hide-shipping-methods' ) ?><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="crown" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512" class="svg-inline--fa fa-crown fa-w-20 fa-3x" width="22" height="20"><path fill="#000" d="M528 448H112c-8.8 0-16 7.2-16 16v32c0 8.8 7.2 16 16 16h416c8.8 0 16-7.2 16-16v-32c0-8.8-7.2-16-16-16zm64-320c-26.5 0-48 21.5-48 48 0 7.1 1.6 13.7 4.4 19.8L476 239.2c-15.4 9.2-35.3 4-44.2-11.6L350.3 85C361 76.2 368 63 368 48c0-26.5-21.5-48-48-48s-48 21.5-48 48c0 15 7 28.2 17.7 37l-81.5 142.6c-8.9 15.6-28.9 20.8-44.2 11.6l-72.3-43.4c2.7-6 4.4-12.7 4.4-19.8 0-26.5-21.5-48-48-48S0 149.5 0 176s21.5 48 48 48c2.6 0 5.2-.4 7.7-.8L128 416h384l72.3-192.8c2.5.4 5.1.8 7.7.8 26.5 0 48-21.5 48-48s-21.5-48-48-48z" class=""></path></svg></a>
 			</div>
 		</div>
 	</div>

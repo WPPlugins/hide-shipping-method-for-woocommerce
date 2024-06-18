@@ -3,14 +3,15 @@ Plugin URI: https://www.thedotstore.com/hide-shipping-method-for-woocommerce
 Author: Thedotstore
 Author URI: https://www.thedotstore.com/
 Contributors: dots, jitendrabanjara1991, jariwalasagar
-Stable tag: 1.4.1
-Tags: free shipping, hide shipping method, free shipping, local pickup, WooCommerce
+Stable tag: 1.5.0
+Tags: hide, hide shipping methods, free shipping, local pickup, woocommerce
 Requires PHP: 5.3
 Requires at least: 5.0
-Tested up to: 6.4.2
-WC tested up to: 8.3.1
+Tested up to: 6.5.4
+WC tested up to: 8.9.3
 Donate link: https://www.thedotstore.com/
-Copyright: (c) 2015-2019 Thedotstore all rights reserved (support@thedotstore.com)
+License: GPL-2.0+
+License URI: http://www.gnu.org/licenses/gpl-2.0.txt
 
 Allows store owners to hide shipping methods based on specific conditions!
 
@@ -158,10 +159,12 @@ In the search field type Hide Shipping Method For WooCommerce and click Search P
 2. Activate the plugin in your WordPress admin area.
 
 == Screenshots ==
-1. Hide WooCommerce Shipping Methods when Free Shipping is available
-2. Hide WooCommerce Shipping Methods - General Setting
-3. Hide WooCommerce Shipping Methods - Rules List
-4. Hide WooCommerce Shipping Methods - Edit Rule
+1. 
+2. 
+3. 
+4. 
+5. 
+6. 
 
 == Frequently Asked Questions ==
 
@@ -216,6 +219,11 @@ Certainly! We pride ourselves on top-of-the-line customer support. Our team is r
 Automatic updates should work great for you.  As always, though, we recommend backing up your site prior to making any updates just to be sure nothing goes wrong.
 
 == Changelog ==
+= 1.5.0 - 13-06-2024 =
+* [Enhancement] Plugin UI enhancement
+* [Enhancement] Compatible with WooCommerce 8.9.x
+* [Enhancement] Compatible with WordPress 6.5.x
+
 = 1.4.1 - 12-12-2023 =
 * [Bug Fix] Minor fixes related to the compatibility issue with Flat Rate Shipping plugin
 * [Enhancement] Plugin compatibility with the Per Product Shipping by WooCommerce
