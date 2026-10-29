@@ -3,12 +3,12 @@ Plugin URI: https://www.thedotstore.com/hide-shipping-method-for-woocommerce
 Author: Thedotstore
 Author URI: https://www.thedotstore.com/
 Contributors: dots, jitendrabanjara1991, jariwalasagar
-Stable tag: 1.5.2
+Stable tag: 1.5.5
 Tags: free shipping, hide shipping methods, hide, local pickup, woocommerce
 Requires PHP: 5.3
 Requires at least: 5.0
-Tested up to: 6.7.2
-WC tested up to: 9.6.1
+Tested up to: 7.1.1
+WC tested up to: 11.1.1
 Donate link: https://www.thedotstore.com/
 License: GPL-2.0+
 License URI: http://www.gnu.org/licenses/gpl-2.0.txt
@@ -17,7 +17,7 @@ Allows store owners to hide shipping methods based on specific conditions!
 
 == Description ==
 
-Struggling with unwanted shipping options cluttering your WooCommerce checkout? Clean up your checkout page with our <a href ="https://bit.ly/2Jmj9gc" target="_blank">Hide Shipping Method For WooCommerce plugin!</a>
+Struggling with unwanted shipping options cluttering your WooCommerce checkout? Clean up your checkout page with our <a href ="https://www.thedotstore.com/hide-shipping-method-for-woocommerce/?utm_source=wporg&utm_medium=freepluginlink&utm_campaign=hide_shipping_free&utm_term=wporg_free_to_pro" target="_blank">Hide Shipping Method For WooCommerce plugin!</a>
 
 This powerful plugin gives you the ability <strong>to hide shipping methods based on custom conditions,</strong> providing a streamlined checkout experience for your customers. Upgrade your checkout process today!
 
@@ -75,13 +75,13 @@ We at Dotstore firm focus on producing WooCommerce plugins that don't just solve
 With Dotstore, your WooCommerce store's success is our mission!
 
 
-== 📣 PREMIUM: Hide Shipping Methods —  <a href ="https://bit.ly/2Jmj9gc" target="_blank">Try Pro Version Today!</a> ==
+== 📣 PREMIUM: Hide Shipping Methods —  <a href ="https://www.thedotstore.com/hide-shipping-method-for-woocommerce/?utm_source=wporg&utm_medium=freepluginlink&utm_campaign=hide_shipping_free&utm_term=wporg_free_to_pro" target="_blank">Try Pro Version Today!</a> ==
 
 
 == ✅ NEED EVEN MORE FEATURES? ==
 
 
-Upgrade to <a href ="https://bit.ly/2Jmj9gc" target="_blank">Hide Shipping Method For WooCommerce PRO</a> to get all the advanced features.
+Upgrade to <a href ="https://www.thedotstore.com/hide-shipping-method-for-woocommerce/?utm_source=wporg&utm_medium=freepluginlink&utm_campaign=hide_shipping_free&utm_term=wporg_free_to_pro" target="_blank">Hide Shipping Method For WooCommerce PRO</a> to get all the advanced features.
 
 
 * Hide Specific Shipping Methods when Free Shipping is enabled
@@ -92,6 +92,7 @@ Upgrade to <a href ="https://bit.ly/2Jmj9gc" target="_blank">Hide Shipping Metho
 * Hide shipping method by User Specific Rule – It could be related to the user or user role.
 * Hide shipping method by Cart Specific Rule – It could be related to cart subtotal (before or after discount), cart quantity, cart weight (in kilograms), shipping class or coupon.
 * You can set advanced rules (Min Quantity, Max Quantity & unique hide shipping) related to the following parameters – (Product Qty Product Weight Product Subtotal Category Subtotal Category Weight Total Cart Qty Total Cart Weight Total Cart Subtotal)
+
 
 == 💁 How to’s Plugin Guide ==
 
@@ -104,7 +105,7 @@ Upgrade to <a href ="https://bit.ly/2Jmj9gc" target="_blank">Hide Shipping Metho
 🔖 <a href ="https://www.thedotstore.com/hide-woocommerce-shipping-methods/" target="_blank">How to Hide WooCommerce Shipping Methods?</a>
 
 
-== 📣 PREMIUM: Hide Shipping Methods —  <a href ="https://bit.ly/2Jmj9gc" target="_blank">Try Pro Version Today!</a> ==
+== 📣 PREMIUM: Hide Shipping Methods —  <a href ="https://www.thedotstore.com/hide-shipping-method-for-woocommerce/?utm_source=wporg&utm_medium=freepluginlink&utm_campaign=hide_shipping_free&utm_term=wporg_free_to_pro" target="_blank">Try Pro Version Today!</a> ==
 
 
 == ☎️ CONTACT US ==
@@ -114,11 +115,6 @@ Upgrade to <a href ="https://bit.ly/2Jmj9gc" target="_blank">Hide Shipping Metho
  <li><strong>Pro Plugin:</strong>  PRE-SALE Questions - <a href ="https://www.thedotstore.com/support/" target="_blank">Click here</a> or <a href ="https://docs.thedotstore.com/category/178-introduction-getting-started" target="_blank">Review Help Document</a></li>
 </ul>
 
-== 🎯 Supercharge Your Store Performance ==
-
-Gain access to <strong>50 expert tips</strong> covering everything from <strong>site speed</strong> and <strong>user experience</strong> to advanced sales strategies, each with impact scores to help you prioritize what truly drives results.
-
-<a href ="https://www.thedotstore.com/?popup_id=76452&utm_source=freeplugin&utm_medium=content&utm_id=ebook1_hide_shipping" target="_blank">Download Free eBook</a>
 
 == 💎 EXPLORE OUR OTHER PLUGINS TO SUPERCHARGE YOUR WEBSITE ==
 
@@ -223,6 +219,24 @@ Certainly! We pride ourselves on top-of-the-line customer support. Our team is r
 Automatic updates should work great for you.  As always, though, we recommend backing up your site prior to making any updates just to be sure nothing goes wrong.
 
 == Changelog ==
+= 1.5.5 - 22-09-2026 =
+* [Bug Fix] Quick fixes related to the security vulnerability
+* [Bug Fix] Minor fixes related to the shipping method rule validation
+* [Enhancement] Compatible with WooCommerce 11.1.x
+* [Enhancement] Compatible with WordPress 7.1.1
+
+= 1.5.4 - 8-01-2026 =
+* [Bug Fix] Minor bug fixes
+* [Enhancement] Compatible with WooCommerce 10.4.x
+* [Enhancement] Compatible with WordPress 6.9
+
+= 1.5.3 - 1-08-2025 =
+* [Bug Fix] Minor fixes related to Inclusive tax option and subtotal
+* [Bug Fix] Minor fixes related to Bulk actions
+* [Enhancement] Freemius update to 2.12.1
+* [Enhancement] Compatible with WooCommerce 10.0.x
+* [Enhancement] Compatible with WordPress 6.8.x
+
 = 1.5.2 - 13-02-2025 =
 * [Bug Fix] Quick fixes related to the security patch
 
